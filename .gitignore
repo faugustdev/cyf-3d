@@ -21,3 +21,10 @@ supabase/.temp/
 # que se coloquen dentro son locales y no se versionan.
 public/modelos/*
 !public/modelos/.gitkeep
+
+# Preview temporal de assets (auditoría de catálogo)
+.preview/
+
+# Cache de npm y wrangler (sandbox)
+.npm-cache/
+.wrangler-logs/
