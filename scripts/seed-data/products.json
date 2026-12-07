@@ -1,0 +1,32 @@
+{
+  "products": [
+    {
+      "name": "Franela sencilla",
+      "category": "franelas",
+      "base_price": 0,
+      "description": "",
+      "print_techniques": ["DTF"],
+      "tags": [],
+      "min_order_qty": 1
+    },
+    {
+      "name": "Taza",
+      "category": "tazas",
+      "base_price": 0,
+      "description": "",
+      "print_techniques": [],
+      "tags": [],
+      "min_order_qty": 1
+    },
+    {
+      "name": "Termo",
+      "category": "termos",
+      "base_price": 0,
+      "description": "",
+      "print_techniques": [],
+      "tags": [],
+      "min_order_qty": 1
+    }
+  ],
+  "sizes": []
+}

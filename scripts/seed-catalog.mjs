@@ -45,6 +45,30 @@ async function main() {
     process.exit(1);
   }
 
+  // Categorías del catálogo (taxonomía cerrada de 12 ranuras): se resuelven
+  // por slug contra catalog_categories. Una categoría sin fila NO es un
+  // fallo: el item se siembra con category_id NULL y se avisa, para que el
+  // catálogo se pueda sembrar igual (spec §5.1.1).
+  const { data: categories, error: categoriesError } = await supabase
+    .from('catalog_categories')
+    .select('id, slug');
+  if (categoriesError) throw categoriesError;
+  const categoryIdBySlug = new Map((categories ?? []).map((row) => [row.slug, row.id]));
+
+  const unknownCategories = new Set(
+    raw
+      .map((entry) => entry.category)
+      .filter(
+        (slug) => typeof slug === 'string' && slug !== '' && !categoryIdBySlug.has(slug),
+      ),
+  );
+  if (unknownCategories.size > 0) {
+    console.warn(
+      `Categorías sin fila en catalog_categories: ${[...unknownCategories].join(', ')}. ` +
+        `Los items afectados se siembran con category_id NULL.`,
+    );
+  }
+
   // Upsert por slug: al reejecutarlo actualiza en vez de duplicar.
   // mockup_url / artwork_url guardan la CLAVE RELATIVA (`na/<slug>.<ext>`),
   // no una URL absoluta: el dominio se decide en el despliegue con
@@ -58,6 +82,8 @@ async function main() {
     product_id: entry.product_id ?? null,
     design_id: entry.design_id ?? null,
     price_cents: entry.price_cents ?? null,
+    category_id: entry.category ? (categoryIdBySlug.get(entry.category) ?? null) : null,
+    tags: entry.tags ?? null,
     sizes: entry.sizes ?? null,
     sort_order: entry.sort_order ?? 0,
     is_public: entry.is_public ?? true,
