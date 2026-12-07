@@ -1,3 +1,5 @@
+import type { Section } from './sections';
+
 export type Json =
   | string
   | number
@@ -61,86 +63,6 @@ export type Database = {
           updated_at?: string | null
         }
         Relationships: []
-      }
-      calculator_rates: {
-        Row: {
-          currency: string | null
-          id: string
-          labor_cost: number
-          markup_percentage: number
-          material_cost: number
-          module_name: string
-          updated_at: string | null
-        }
-        Insert: {
-          currency?: string | null
-          id?: string
-          labor_cost?: number
-          markup_percentage?: number
-          material_cost?: number
-          module_name: string
-          updated_at?: string | null
-        }
-        Update: {
-          currency?: string | null
-          id?: string
-          labor_cost?: number
-          markup_percentage?: number
-          material_cost?: number
-          module_name?: string
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      calculator_rates_history: {
-        Row: {
-          change_reason: string | null
-          changed_at: string | null
-          id: string
-          module_name: string
-          new_labor_cost: number | null
-          new_markup_percentage: number | null
-          new_material_cost: number | null
-          old_labor_cost: number | null
-          old_markup_percentage: number | null
-          old_material_cost: number | null
-          rate_id: string | null
-        }
-        Insert: {
-          change_reason?: string | null
-          changed_at?: string | null
-          id?: string
-          module_name: string
-          new_labor_cost?: number | null
-          new_markup_percentage?: number | null
-          new_material_cost?: number | null
-          old_labor_cost?: number | null
-          old_markup_percentage?: number | null
-          old_material_cost?: number | null
-          rate_id?: string | null
-        }
-        Update: {
-          change_reason?: string | null
-          changed_at?: string | null
-          id?: string
-          module_name?: string
-          new_labor_cost?: number | null
-          new_markup_percentage?: number | null
-          new_material_cost?: number | null
-          old_labor_cost?: number | null
-          old_markup_percentage?: number | null
-          old_material_cost?: number | null
-          rate_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "calculator_rates_history_rate_id_fkey"
-            columns: ["rate_id"]
-            isOneToOne: false
-            referencedRelation: "calculator_rates"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       exchange_rates: {
         Row: {
@@ -391,6 +313,210 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      product_categories: {
+        Row: {
+          created_at: string | null
+          icon: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          icon?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          icon?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      product_models: {
+        Row: {
+          category_id: string
+          created_at: string | null
+          description: string
+          id: string
+          is_active: boolean
+          model_url: string
+          name: string
+          sections: Section[]
+          slug: string
+          sort_order: number
+          thumbnail_url: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          category_id: string
+          created_at?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          model_url: string
+          name: string
+          sections?: Section[]
+          slug: string
+          sort_order?: number
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          category_id?: string
+          created_at?: string | null
+          description?: string
+          id?: string
+          is_active?: boolean
+          model_url?: string
+          name?: string
+          sections?: Section[]
+          slug?: string
+          sort_order?: number
+          thumbnail_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_models_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      catalog_items: {
+        Row: {
+          artwork_url: string | null
+          created_at: string | null
+          design_id: string | null
+          folder_id: string | null
+          id: string
+          is_public: boolean
+          mockup_url: string
+          price_cents: number | null
+          product_id: string | null
+          sizes: string[] | null
+          slug: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          artwork_url?: string | null
+          created_at?: string | null
+          design_id?: string | null
+          folder_id?: string | null
+          id?: string
+          is_public?: boolean
+          mockup_url: string
+          price_cents?: number | null
+          product_id?: string | null
+          sizes?: string[] | null
+          slug: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          artwork_url?: string | null
+          created_at?: string | null
+          design_id?: string | null
+          folder_id?: string | null
+          id?: string
+          is_public?: boolean
+          mockup_url?: string
+          price_cents?: number | null
+          product_id?: string | null
+          sizes?: string[] | null
+          slug?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "catalog_items_design_id_fkey"
+            columns: ["design_id"]
+            isOneToOne: false
+            referencedRelation: "saved_designs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "catalog_items_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "design_folders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "catalog_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_info: {
+        Row: {
+          address: string
+          bank_rif: string | null
+          created_at: string | null
+          email: string
+          facebook_url: string | null
+          id: string
+          instagram_url: string | null
+          name: string
+          phone: string
+          slogan: string
+          updated_at: string | null
+          whatsapp_message_template: string
+          zelle_email: string | null
+        }
+        Insert: {
+          address?: string
+          bank_rif?: string | null
+          created_at?: string | null
+          email?: string
+          facebook_url?: string | null
+          id?: string
+          instagram_url?: string | null
+          name: string
+          phone?: string
+          slogan?: string
+          updated_at?: string | null
+          whatsapp_message_template?: string
+          zelle_email?: string | null
+        }
+        Update: {
+          address?: string
+          bank_rif?: string | null
+          created_at?: string | null
+          email?: string
+          facebook_url?: string | null
+          id?: string
+          instagram_url?: string | null
+          name?: string
+          phone?: string
+          slogan?: string
+          updated_at?: string | null
+          whatsapp_message_template?: string
+          zelle_email?: string | null
+        }
+        Relationships: []
       }
       products: {
         Row: {
