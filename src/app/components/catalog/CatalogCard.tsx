@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Palette, ShoppingCart } from 'lucide-react';
+import { catalogCode, catalogPriceLabel } from '../../lib/catalogCode';
 import type { CatalogItem } from '../../lib/catalog';
 
 interface CatalogCardProps {
@@ -11,16 +12,22 @@ interface CatalogCardProps {
  *
  * El mockup se recorta a 4:5 con object-center porque el diseño va en el
  * pecho de la prenda: un recorte anclado arriba lo decapitaría.
+ *
+ * La tarjeta es un `<article>` y el nombre del diseño es el enlace (§8 de la
+ * spec): el `<Link>` se estira sobre la tarjeta con `after:inset-0`, así toda
+ * la card es pulsable y sigue habiendo un único enlace navegable por teclado.
+ *
+ * El precio sale de `catalogPriceLabel`: si el diseño no tiene precio, la
+ * etiqueta es `null` y no se pinta nada — nunca «$0,00» ni «Consultar precio».
+ * El código corto (`NA-26389`) se deriva del slug, nunca se inventa.
  */
 export function CatalogCard({ item }: CatalogCardProps) {
   const hasPersonalization = Boolean(item.artworkUrl || item.designId);
-  const hasPrice = typeof item.priceCents === 'number';
+  const priceLabel = catalogPriceLabel(item.priceCents);
+  const code = catalogCode(item.slug);
 
   return (
-    <Link
-      to={`/catalogo/${item.slug}`}
-      className="group block bg-card rounded-2xl overflow-hidden border border-border shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-    >
+    <article className="group relative block h-full bg-card rounded-2xl overflow-hidden border border-border shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
       <div className="relative aspect-[4/5] overflow-hidden bg-muted">
         <img
           src={item.mockupUrl}
@@ -44,20 +51,29 @@ export function CatalogCard({ item }: CatalogCardProps) {
       </div>
 
       <div className="p-4">
-        <h3 className="text-base font-bold text-foreground group-hover:underline underline-offset-2 line-clamp-1">
-          {item.title}
-        </h3>
-        <div className="mt-2 flex items-center justify-between">
-          {hasPrice ? (
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="min-w-0 text-base font-bold text-foreground line-clamp-1 group-hover:underline underline-offset-2">
+            <Link
+              to={`/catalogo/${item.slug}`}
+              className="after:absolute after:inset-0 after:content-[''] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+            >
+              {item.title}
+            </Link>
+          </h3>
+          <span className="shrink-0 rounded-md bg-muted px-1.5 py-0.5 font-mono text-[11px] leading-4 text-muted-foreground">
+            {code}
+          </span>
+        </div>
+
+        <div className="mt-2 flex items-center justify-between gap-2">
+          {priceLabel && (
             <span className="text-lg font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-              ${((item.priceCents ?? 0) / 100).toFixed(2)}
+              {priceLabel}
             </span>
-          ) : (
-            <span className="text-sm font-medium text-muted-foreground">Consultar precio</span>
           )}
           {item.productId && <ShoppingCart size={16} className="text-muted-foreground" aria-hidden />}
         </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -1,14 +1,38 @@
 import { useEffect, useState } from 'react';
-import { Palette, Sparkles, Clock } from 'lucide-react';
+import { Palette, Sparkles, Clock, PackageOpen } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
-import { Database } from '../types/supabase';
+import { formatMoney } from '../lib/money';
+import type { Database } from '../types/supabase';
 import { Badge } from './ui/badge';
 import { Skeleton } from './ui/skeleton';
 
 type Product = Database['public']['Tables']['products']['Row'];
 type Availability = Product['availability'];
+
+/**
+ * Copy del estado vacío de la sección.
+ *
+ * El namespace `landing` no tiene una clave para este estado y el fichero de
+ * copy (`src/i18n/locales/es/landing.json`) no es de esta tarea, así que el
+ * texto vive aquí, centralizado como en `catalog/CatalogEmpty.tsx`.
+ */
+const EMPTY_COPY = {
+  title: 'Todavía no hay prendas publicadas',
+  text: 'Estamos preparando la colección. Mientras tanto, mira los diseños disponibles en el catálogo.',
+};
+
+/**
+ * Importe del precio de un producto, listo para el copy de «Desde $…».
+ *
+ * `formatMoney` formatea en es-VE y escribe la moneda delante («USD 20,00»):
+ * aquí se deja solo el número porque el símbolo y la palabra «Desde» ya
+ * vienen en el copy (`products.fromPrice`).
+ */
+function priceAmount(price: number): string {
+  return formatMoney(price, 'USD').replace(/\s?USD\s?/g, '').trim();
+}
 
 // ─── Availability config ───────────────────────────────────────────────────
 
@@ -52,6 +76,7 @@ function ProductCardSkeleton() {
 // ─── Product card ──────────────────────────────────────────────────────────
 
 function ProductCard({ product, onCustomize }: { product: Product; onCustomize: () => void }) {
+  const { t } = useTranslation('landing');
   const availConfig = AVAILABILITY_CONFIG[product.availability ?? 'available'];
 
   // Ocultar productos discontinuados
@@ -59,6 +84,20 @@ function ProductCard({ product, onCustomize }: { product: Product; onCustomize: 
 
   const isUnavailable = product.availability === 'out_of_stock';
   const isMadeToOrder = product.availability === 'made_to_order';
+
+  // Solo se ofrece la personalización si el producto la admite de verdad: el
+  // configurador solo tiene franela, así que una taza llevaría a un
+  // configurador que no la representa. `is_customizable` es nullable y su
+  // valor por defecto en la base de datos es `true`: solo el `false` explícito
+  // esconde el CTA.
+  const isCustomizable = product.is_customizable !== false;
+
+  // `base_price` está en dólares. Mientras el negocio no lo confirme vale 0 y
+  // no se pinta precio: «Desde $0,00» sería un precio falso (§7 de la spec).
+  const hasPrice = product.base_price > 0;
+
+  const actionClass =
+    'flex items-center gap-2 px-4 py-2 rounded-lg text-white font-semibold transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100';
 
   return (
     <div
@@ -111,20 +150,33 @@ function ProductCard({ product, onCustomize }: { product: Product; onCustomize: 
           </p>
         )}
 
-        <div className="flex items-center justify-between">
-          <span className="text-lg font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-            Desde ${product.base_price.toFixed(2)}
-          </span>
+        <div className="flex items-center justify-between gap-3">
+          {hasPrice && (
+            <span className="text-lg font-bold" style={{ color: 'var(--vibrant-orange)' }}>
+              {t('products.fromPrice', { price: priceAmount(product.base_price) })}
+            </span>
+          )}
 
-          <button
-            onClick={isUnavailable ? undefined : onCustomize}
-            disabled={isUnavailable}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-white font-semibold transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-            style={{ backgroundColor: 'var(--electric-blue)' }}
-          >
-            <Palette size={18} />
-            {isUnavailable ? 'Agotado' : 'Personalizar'}
-          </button>
+          {isUnavailable ? (
+            <button
+              type="button"
+              disabled
+              className={`ml-auto ${actionClass}`}
+              style={{ backgroundColor: 'var(--electric-blue)' }}
+            >
+              Agotado
+            </button>
+          ) : isCustomizable ? (
+            <button
+              type="button"
+              onClick={onCustomize}
+              className={`ml-auto ${actionClass}`}
+              style={{ backgroundColor: 'var(--electric-blue)' }}
+            >
+              <Palette size={18} />
+              {t('products.customize')}
+            </button>
+          ) : null}
         </div>
       </div>
     </div>
@@ -177,13 +229,35 @@ export function ProductGrid() {
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)
-            : products.map((product) => (
-                <ProductCard key={product.id} product={product} onCustomize={handleCustomize} />
-              ))}
-        </div>
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : products.length === 0 ? (
+          // Ninguna sección queda pelada: sin prendas publicadas se explica y
+          // se ofrece el catálogo, no un encabezado solo.
+          <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card px-6 py-12 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
+              <PackageOpen size={24} style={{ color: 'var(--primary)' }} aria-hidden />
+            </div>
+            <h3 className="mt-5 text-xl font-bold text-foreground">{EMPTY_COPY.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">{EMPTY_COPY.text}</p>
+            <Link
+              to="/catalogo"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3 font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {t('designs.ctaAll')}
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} onCustomize={handleCustomize} />
+            ))}
+          </div>
+        )}
 
         {/* CTA */}
         <div className="mt-16 text-center">
