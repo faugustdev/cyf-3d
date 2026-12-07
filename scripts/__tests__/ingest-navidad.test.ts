@@ -209,6 +209,50 @@ describe('ingest-navidad (CLI)', () => {
     });
   });
 
+  it('avisa del arte plano sin mockup equivalente en vez de perderlo en silencio', async () => {
+    await withTempDir(async (dir) => {
+      // Un mockup y un PNG cuyo id final no corresponde a ningun mockup.
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      await writeFile(path.join(dir, 'photo_2026-01-01_00-00-00_99999.png'), 'arte-suelto');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      const { stderr } = await execFileAsync(
+        process.execPath,
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        { cwd: REPO_ROOT },
+      );
+
+      // El aviso nombra el fichero huérfano: no se pierde en silencio.
+      expect(stderr).toContain('arte plano sin mockup equivalente');
+      expect(stderr).toContain('photo_2026-01-01_00-00-00_99999.png');
+
+      // El PNG huérfano no genera entrada propia.
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      expect(manifest).toHaveLength(1);
+      expect(manifest[0].slug).toBe('navidad-26389');
+      expect(manifest[0].artwork_url).toBeNull();
+    });
+  });
+
+  it('falla con error explicito cuando dos arte planos comparten slug', async () => {
+    await withTempDir(async (dir) => {
+      // Dos PNG con el mismo id final y distinto contenido: solo cabe uno en
+      // art/<slug>.png, el otro se perderia en silencio.
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-a');
+      await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_26389.png'), 'arte-b');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      await expect(
+        execFileAsync(
+          process.execPath,
+          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+          { cwd: REPO_ROOT },
+        ),
+      ).rejects.toThrow(/arte plano duplicado/i);
+    });
+  });
+
   it('falla con error explicito cuando dos ficheros unicos comparten slug', async () => {
     await withTempDir(async (dir) => {
       // Mismo id final, distinto contenido: el slug seria duplicado y

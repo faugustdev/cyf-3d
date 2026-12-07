@@ -57,7 +57,7 @@ El esquema y las semillas no se pierden: viven en las 14 migraciones de `supabas
 
 `~/Google Drive/My Drive/JGraficos-Groups/navidad/`
 
-- **350 JPG**, 8.1 MB en total (mediana 180 KB, máx 400 KB).
+- **350 JPG**, 69,8 MB en total (mediana 176 KB, máx 390 KB).
 - **292 únicos** — 58 duplicados exactos (mismo MD5, nombres distintos). Se deduplican por checksum.
 - Resoluciones mezcladas: 1275×1014, 1024×1280, 1280×1280, 800×800, 1254×1254, 1000×1000.
   La retícula debe tolerar proporciones distintas (sin `aspect-square` duro).
@@ -214,7 +214,7 @@ en `src/app/App.tsx`, siguiendo el patrón exacto de `/product/:id` y `/juntos-a
 ### 3.4 Dónde viven las imágenes
 
 ```
-R2:  cyf-catalog/na/<slug>.<ext>      mockups de venta (8.1 MB → ~290 tras deduplicar)
+R2:  cyf-catalog/na/<slug>.<ext>      mockups de venta (69,8 MB → ~290 tras deduplicar)
 R2:  cyf-catalog/art/<slug>.png       arte plano con alfa (solo los ~25 que existen)
 URL: {VITE_CATALOG_ASSET_BASE}/catalog/na/<slug>.<ext>
 ```
@@ -240,7 +240,7 @@ export function catalogAsset(path: string): string {
 ```
 
 **El catálogo no tiene fallback al bundle**, a diferencia de la campaña: las 292 imágenes sumarían
-8.1 MB a cada build de Vercel y el repo ya establece que `public/` está reservado para assets
+69,8 MB a cada build de Vercel y el repo ya establece que `public/` está reservado para assets
 pequeños (9 archivos). Si `VITE_CATALOG_ASSET_BASE` no está definido, la página degrada a un
 estado vacío con mensaje explícito, no a imágenes rotas.
 
@@ -250,11 +250,13 @@ Script de Node (`scripts/ingest-navidad.mjs`), ejecutable bajo demanda, no en el
 
 1. Lee `navidad/` del Drive (ruta configurable por flag).
 2. Calcula MD5 → deduplica (350 → 292).
-3. Sube el archivo original a R2 con `wrangler r2 object put` (mismo patrón que
+3. Sube el archivo original a R2 con `wrangler r2 object put --remote` (mismo patrón que
    `upload-campaign-r2.sh`), con `cache-control: public, max-age=31536000, immutable`
    (el nombre del archivo lleva el id, así que la URL cambia cuando cambia el contenido).
+   **El flag `--remote` es obligatorio**: sin él, wrangler 4 escribe en el store local
+   (`.wrangler/state/v3/r2/`) y sale con código 0 sin subir nada a la nube.
    **Los derivados por tamaño (WebP, thumbnail de 600 px) quedan para una ronda
-   posterior**: los originales son JPEG de mediana 180 KB y 8.1 MB en total, que
+   posterior**: los originales son JPEG de mediana 176 KB y 69,8 MB en total, que
    R2 sirve bien; añadir una cadena de conversión sin `sharp`/`cwebp` instalados
    añadiría una dependencia del sistema a cambio de poco.
 4. Genera un slug estable desde el nombre del archivo (`photo_2026-10-05_06-33-34_26389` →

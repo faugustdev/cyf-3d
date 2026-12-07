@@ -62,7 +62,7 @@ Experimentos ya ejecutados y medidos, con su efecto:
 ### Reglas de assets (R2)
 
 - Bucket previsto: `cyf-catalog`. Prefijos: `catalog/na/<slug>.<ext>` (mockups) y `catalog/art/<slug>.png` (arte plano).
-- `wrangler r2 object put` es el mecanismo, igual que `scripts/upload-campaign-r2.sh:26-33`.
+- `wrangler r2 object put` es el mecanismo, igual que `scripts/upload-campaign-r2.sh:34-44`. **Siempre con `--remote`**: en wrangler 4 el default es el modo LOCAL, que escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con código 0 sin subir nada a la nube.
 - `cache-control: public, max-age=31536000, immutable` — el nombre del archivo incluye el hash del contenido, así que la URL cambia al cambiar el contenido.
 - **Cloudflare R2 requiere autenticación.** `wrangler login` es interactivo: el usuario debe ejecutarlo en su terminal con la cuenta `cyfcustom@gmail.com`. El plan NO puede completarlo solo.
 - El CLI de Supabase también necesita `supabase login` o `SUPABASE_ACCESS_TOKEN`.
@@ -71,7 +71,7 @@ Experimentos ya ejecutados y medidos, con su efecto:
 
 - **Las imágenes NO se commitean en `public/`.** El repo ya tiene el precedente: `public/` contiene 9 archivos, y `public/modelos/*` está en `.gitignore` con un `.gitkeep` (`.gitignore:19-23`) precisamente para que el build de Vercel no falle con ENOENT (commit `8aef136`).
 - Un symlink en `public/` reintroduce exactamente el bug que se acaba de corregir. **Prohibido.**
-- El catálogo **no tiene fallback al bundle**: 8.1 MB en cada build de Vercel es inaceptable. Si `VITE_CATALOG_ASSET_BASE` falta, la página muestra un estado vacío explicativo, no imágenes rotas.
+- El catálogo **no tiene fallback al bundle**: 69,8 MB en cada build de Vercel es inaceptable. Si `VITE_CATALOG_ASSET_BASE` falta, la página muestra un estado vacío explicativo, no imágenes rotas.
 
 ### Formato de los mockups
 
@@ -503,7 +503,7 @@ propio. El único artefacto versionable de esa parte es la migración.
   - El archivo `catalog-items.navidad.json` en la raíz del repo.
 
 **Contexto crítico de los datos:**
-- 350 archivos, 8.1 MB, **292 únicos** (58 duplicados exactos por MD5).
+- 350 archivos, 69,8 MB (mediana 176 KB, máx 390 KB), **292 únicos** (58 duplicados exactos por MD5).
 - Los nombres siguen el patrón `photo_<YYYY-MM-DD>_<HH-MM-SS>_<id>[ (n)].jpg`.
 - El sufijo ` (1)` aparece en nombres duplicados (p. ej. `photo_2026-11-11_11-37-45_27088 (1).jpg`).
 
@@ -582,29 +582,46 @@ Expected: FAIL con "Cannot find module '../ingest-navidad.mjs'".
 ```js
 #!/usr/bin/env node
 /**
- * Ingest the Navidad catalog assets into Cloudflare R2.
+ * Ingesta los mockups del catálogo de Navidad en Cloudflare R2.
  *
- * Idempotent: it deduplicates by MD5, so re-running it only uploads what is
- * new. Safe to run against the same folder as many times as needed.
+ * Deduplica por MD5, de modo que reejecutarlo solo sube lo que falta. Es
+ * seguro ejecutar contra la misma carpeta tantas veces como haga falta.
  *
- * Usage:
+ * Uso:
  *   node scripts/ingest-navidad.mjs \
  *     --src "$HOME/Google Drive/My Drive/JGraficos-Groups/navidad" \
- *     [--bucket cyf-catalog] [--dry-run]
+ *     [--bucket cyf-catalog] [--dry-run] [--manifest catalog-items.navidad.json]
  *
- * Requires an authenticated wrangler (wrangler login) — the script cannot
- * authenticate on its own.
+ * Requiere un wrangler autenticado (`wrangler login`): el script no puede
+ * autenticarse por su cuenta.
+ *
+ * Antes de hashear y subir, los ficheros de origen se copian a un directorio
+ * temporal local. La carpeta de origen está en Google Drive, que es I/O de
+ * red: hashear los 350 ficheros directamente tarda minutos y puede agotar el
+ * tiempo del proceso. El temporal vive fuera del repo y se borra al
+ * terminar, así que no hay forma de commitear imágenes por accidente.
+ *
+ * El manifiesto guarda CLAVES RELATIVAS (`na/<slug>.<ext>`), no URLs
+ * absolutas: el dominio del bucket todavía no existe y se decide en el
+ * despliegue con VITE_CATALOG_ASSET_BASE. La app las resuelve con
+ * catalogAsset(path) -> `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
  */
 import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { copyFile, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const execFileAsync = promisify(execFile);
 
 const DEFAULT_BUCKET = 'cyf-catalog';
-const MANIFEST_PATH = 'catalog-items.navidad.json';
+const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
+// Prefijos de clave DENTRO del bucket R2 (no son rutas de URL).
+const MOCKUP_PREFIX = 'catalog/na';
+const ARTWORK_PREFIX = 'catalog/art';
 
 // ─── Pure helpers (exported for tests) ─────────────────────────────────────
 
@@ -640,7 +657,13 @@ export function parseManifest(json) {
   let raw;
   try {
     raw = JSON.parse(json);
-  } catch {
+  } catch (error) {
+    // Contrato explícito: un manifiesto ilegible se trata como vacío, no como
+    // un error fatal. Es la razón de existir de esta función. El error no se
+    // silencia: se reporta por stderr antes de devolver el array vacío.
+    console.warn(
+      `[ingest-navidad] Manifiesto ilegible (${error instanceof Error ? error.message : String(error)}); se trata como vacío.`,
+    );
     return [];
   }
   if (!Array.isArray(raw)) return [];
@@ -653,19 +676,29 @@ export function parseManifest(json) {
 // ─── CLI ────────────────────────────────────────────────────────────────────
 
 function parseArgs(argv) {
-  const args = { src: '', bucket: DEFAULT_BUCKET, dryRun: false };
+  const args = {
+    src: '',
+    bucket: DEFAULT_BUCKET,
+    dryRun: false,
+    manifestPath: DEFAULT_MANIFEST_PATH,
+  };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--src') args.src = argv[++i] ?? '';
     else if (a === '--bucket') args.bucket = argv[++i] ?? DEFAULT_BUCKET;
+    else if (a === '--manifest') args.manifestPath = argv[++i] ?? DEFAULT_MANIFEST_PATH;
     else if (a === '--dry-run') args.dryRun = true;
+    else throw new Error(`Argumento desconocido: ${a}`);
   }
   return args;
 }
 
+/** MD5 del fichero, leído en streaming para no cargar el archivo en memoria. */
 async function checksum(filePath) {
-  const buf = await readFile(filePath);
-  return createHash('md5').update(buf).digest('hex');
+  const hash = createHash('md5');
+  const stream = createReadStream(filePath);
+  for await (const chunk of stream) hash.update(chunk);
+  return hash.digest('hex');
 }
 
 async function main() {
@@ -675,72 +708,163 @@ async function main() {
     process.exit(1);
   }
 
-  const files = (await readdir(args.src)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+  // Orden explícito: readdir no garantiza orden entre máquinas, y de él
+  // depende sort_order. El sort por defecto (orden de bytes UTF-16) es
+  // determinista y no depende de la configuración regional del sistema.
+  const files = (await readdir(args.src))
+    .filter((f) => /\.(jpe?g|png)$/i.test(f))
+    .sort();
   console.log(`Found ${files.length} files in ${args.src}`);
 
-  const withChecksums = [];
-  for (const file of files) {
-    const filePath = path.join(args.src, file);
-    const info = await stat(filePath);
-    withChecksums.push({
-      file,
-      filePath,
-      bytes: info.size,
-      checksum: await checksum(filePath),
-    });
+  // Copia local: hashear y subir contra Google Drive es I/O de red.
+  const stageDir = await mkdtemp(path.join(tmpdir(), 'cyf-ingest-navidad-'));
+  try {
+    const withChecksums = [];
+    for (const file of files) {
+      const stagedPath = path.join(stageDir, file);
+      await copyFile(path.join(args.src, file), stagedPath);
+      const info = await stat(stagedPath);
+      withChecksums.push({
+        file,
+        bytes: info.size,
+        checksum: await checksum(stagedPath),
+      });
+    }
+
+    const unique = dedupeByChecksum(withChecksums);
+    const uniqueMockups = unique.filter((f) => /\.(jpe?g)$/i.test(f.file));
+    const uniqueArtwork = unique.filter((f) => /\.png$/i.test(f.file));
+    console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
+    console.log(`${uniqueMockups.length} mockups, ${uniqueArtwork.length} flat artwork`);
+
+    // El arte plano se empareja por slug: un PNG con el mismo id final que un
+    // mockup es el arte plano de ese design.
+    const mockupSlugs = new Set(uniqueMockups.map((f) => slugFromFilename(f.file)));
+    const artworkBySlug = new Map();
+    for (const artwork of uniqueArtwork) {
+      const slug = slugFromFilename(artwork.file);
+      const previous = artworkBySlug.get(slug);
+      if (previous) {
+        // Dos PNG con el mismo id final y distinto contenido: solo cabe uno
+        // en `art/<slug>.png`, el otro se perdería en silencio.
+        throw new Error(
+          `Arte plano duplicado "${slug}": ${previous.file} y ${artwork.file} ` +
+          `tienen contenido distinto pero el mismo id final.`,
+        );
+      }
+      artworkBySlug.set(slug, artwork);
+    }
+    // Arte plano sin mockup equivalente: no hay entrada de catálogo donde
+    // colgarlo, así que se avisa en vez de descartarlo en silencio.
+    const orphanArtwork = uniqueArtwork.filter((f) => !mockupSlugs.has(slugFromFilename(f.file)));
+    if (orphanArtwork.length > 0) {
+      console.warn(
+        `[ingest-navidad] ${orphanArtwork.length} fichero(s) de arte plano sin mockup equivalente, se omiten: ` +
+        orphanArtwork.map((f) => f.file).join(', '),
+      );
+    }
+
+    const entries = [];
+    for (const [index, item] of uniqueMockups.entries()) {
+      const slug = slugFromFilename(item.file);
+      const ext = path.extname(item.file).toLowerCase();
+      // Clave del objeto en R2: no cambia. El prefijo `catalog/` es el del
+      // bucket; el manifiesto guarda la clave RELATIVA a ese prefijo.
+      const key = `${MOCKUP_PREFIX}/${slug}${ext}`;
+      // El manifiesto guarda la clave relativa, no una URL absoluta: el
+      // dominio del bucket aún no existe y se decide en Vercel con
+      // VITE_CATALOG_ASSET_BASE. La app resuelve con catalogAsset(path) ->
+      // `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
+      const assetKey = `na/${slug}${ext}`;
+      const artwork = artworkBySlug.get(slug);
+      entries.push({
+        slug,
+        title: slug,
+        mockup_key: key,
+        mockup_url: assetKey,
+        artwork_url: artwork ? `art/${slug}.png` : null,
+        artwork_key: artwork ? `${ARTWORK_PREFIX}/${slug}.png` : null,
+        product_id: null,
+        design_id: null,
+        price_cents: null,
+        sizes: null,
+        sort_order: index,
+        is_public: true,
+        bytes: item.bytes,
+        checksum: item.checksum,
+        // Campos internos: no forman parte del manifiesto.
+        file: item.file,
+        // Ruta local ya copiada: se sube desde aquí, no desde Google Drive.
+        stagedPath: path.join(stageDir, item.file),
+        artworkStagedPath: artwork ? path.join(stageDir, artwork.file) : null,
+      });
+    }
+
+    // catalog_items.slug es UNIQUE en la base de datos: dos ficheros distintos
+    // con el mismo id final producirían el mismo slug y el seed los
+    // sobrescribiría en silencio, perdiendo un design.
+    const bySlug = new Map();
+    for (const entry of entries) {
+      const previous = bySlug.get(entry.slug);
+      if (previous) {
+        throw new Error(
+          `Slug duplicado "${entry.slug}": ${previous.file} y ${entry.file} ` +
+          `tienen contenido distinto pero el mismo id final.`,
+        );
+      }
+      bySlug.set(entry.slug, entry);
+    }
+
+    const manifest = entries.map(
+      ({ mockup_key, artwork_key, bytes, checksum, file, stagedPath, artworkStagedPath, ...rest }) => rest,
+    );
+
+    if (args.dryRun) {
+      // El manifiesto describe los ficheros de origen, no el estado de R2, así
+      // que se puede emitir sin subir nada.
+      await writeFile(args.manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+      console.log(JSON.stringify(manifest.slice(0, 3), null, 2));
+      console.log(`Dry run: ${entries.length} entries would be uploaded.`);
+      console.log(`Wrote ${args.manifestPath} with ${manifest.length} entries.`);
+      return;
+    }
+
+    for (const entry of entries) {
+      const uploads = [
+        { key: entry.mockup_key, filePath: entry.stagedPath, contentType: 'image/jpeg' },
+      ];
+      if (entry.artwork_key && entry.artworkStagedPath) {
+        uploads.push({ key: entry.artwork_key, filePath: entry.artworkStagedPath, contentType: 'image/png' });
+      }
+      for (const upload of uploads) {
+        try {
+          // `--remote` es obligatorio: en wrangler 4 el default es el modo LOCAL,
+          // que escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con
+          // código 0 sin subir nada a la nube. Sin este flag, la subida "tiene
+          // éxito" y todas las mockup_url del manifiesto dan 404.
+          await execFileAsync('wrangler', [
+            'r2', 'object', 'put', `${args.bucket}/${upload.key}`,
+            '--file', upload.filePath,
+            '--content-type', upload.contentType,
+            '--cache-control', 'public, max-age=31536000, immutable',
+            '--remote',
+          ]);
+        } catch (error) {
+          throw new Error(`No se pudo subir ${upload.key} al bucket ${args.bucket}: ${error.message}`);
+        }
+      }
+      process.stdout.write('.');
+    }
+    process.stdout.write('\n');
+
+    await writeFile(args.manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    console.log(`Wrote ${args.manifestPath} with ${manifest.length} entries.`);
+  } finally {
+    await rm(stageDir, { recursive: true, force: true });
   }
-
-  const unique = dedupeByChecksum(withChecksums);
-  console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
-
-  const entries = [];
-  for (const [index, item] of unique.entries()) {
-    const slug = slugFromFilename(item.file);
-    const ext = path.extname(item.file).toLowerCase();
-    const key = `catalog/na/${slug}${ext}`;
-    entries.push({
-      slug,
-      title: slug,
-      mockup_key: key,
-      mockup_url: `na/${slug}${ext}`,
-      artwork_url: null,
-      product_id: null,
-      design_id: null,
-      price_cents: null,
-      sizes: null,
-      sort_order: index,
-      is_public: true,
-      bytes: item.bytes,
-      checksum: item.checksum,
-    });
-  }
-
-  if (args.dryRun) {
-    console.log(JSON.stringify(entries.slice(0, 3), null, 2));
-    console.log(`Dry run: ${entries.length} entries would be uploaded.`);
-    return;
-  }
-
-  for (const entry of entries) {
-    // The local filename may differ from the slug; resolve it from the source list.
-    const source = unique.find((u) => slugFromFilename(u.file) === entry.slug);
-    if (!source) continue;
-    await execFileAsync('wrangler', [
-      'r2', 'object', 'put', `${args.bucket}/${entry.mockup_key}`,
-      '--file', source.filePath,
-      '--content-type', source.filePath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
-      '--cache-control', 'public, max-age=31536000, immutable',
-    ]);
-    process.stdout.write('.');
-  }
-  process.stdout.write('\n');
-
-  const manifest = entries.map(({ mockup_key, bytes, checksum, ...rest }) => rest);
-  await writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${MANIFEST_PATH} with ${manifest.length} entries.`);
 }
 
-const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   main().catch((err) => {
     console.error(err);
@@ -874,7 +998,7 @@ Expected: FAIL — "Cannot find module './catalogAssets'".
  * Base URL for the catalog assets hosted on Cloudflare R2.
  *
  * Unlike the campaign assets (public/campaign/), the catalog has NO bundle
- * fallback: the 292 Navidad mockups weigh 8.1 MB, which would be copied into
+ * fallback: the 292 Navidad mockups weigh 69.8 MB, which would be copied into
  * every Vercel build. The repo's precedent is explicit — public/ is reserved
  * for small assets and public/modelos/* is gitignored precisely because a
  * symlink there broke the Vercel build (commit 8aef136).
@@ -911,7 +1035,7 @@ Añade al final del archivo:
 ```
 # Opcional: base URL del bucket R2 con los assets del catálogo (sin barra final).
 # Vacío = el catálogo muestra un estado vacío explicativo (no hay fallback al bundle:
-# las imágenes del catálogo pesan 8.1 MB y no deben entrar en el build de Vercel).
+# las imágenes del catálogo pesan 69.8 MB y no deben entrar en el build de Vercel).
 # Ejemplo: VITE_CATALOG_ASSET_BASE=https://cdn.cyfcustom.site
 VITE_CATALOG_ASSET_BASE=
 ```
@@ -1142,7 +1266,7 @@ git add src/app/lib/catalogAssets.ts src/app/lib/catalogAssets.test.ts .env.exam
 git commit -m "feat(catalog): adds R2 asset resolution and the missing Supabase types
 
 catalogAssets mirrors campaignAssets.ts but with no bundle fallback: the 292
-Navidad mockups weigh 8.1 MB and must not enter every Vercel build. When
+Navidad mockups weigh 69.8 MB and must not enter every Vercel build. When
 VITE_CATALOG_ASSET_BASE is unset the catalog shows an explanatory empty
 state instead of broken images.
 

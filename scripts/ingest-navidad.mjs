@@ -157,8 +157,24 @@ async function main() {
 
     // El arte plano se empareja por slug: un PNG con el mismo id final que un
     // mockup es el arte plano de ese design.
-    const artworkBySlug = new Map(uniqueArtwork.map((f) => [slugFromFilename(f.file), f]));
-    const orphanArtwork = uniqueArtwork.filter((f) => !artworkBySlug.has(slugFromFilename(f.file)));
+    const mockupSlugs = new Set(uniqueMockups.map((f) => slugFromFilename(f.file)));
+    const artworkBySlug = new Map();
+    for (const artwork of uniqueArtwork) {
+      const slug = slugFromFilename(artwork.file);
+      const previous = artworkBySlug.get(slug);
+      if (previous) {
+        // Dos PNG con el mismo id final y distinto contenido: solo cabe uno
+        // en `art/<slug>.png`, el otro se perdería en silencio.
+        throw new Error(
+          `Arte plano duplicado "${slug}": ${previous.file} y ${artwork.file} ` +
+          `tienen contenido distinto pero el mismo id final.`,
+        );
+      }
+      artworkBySlug.set(slug, artwork);
+    }
+    // Arte plano sin mockup equivalente: no hay entrada de catálogo donde
+    // colgarlo, así que se avisa en vez de descartarlo en silencio.
+    const orphanArtwork = uniqueArtwork.filter((f) => !mockupSlugs.has(slugFromFilename(f.file)));
     if (orphanArtwork.length > 0) {
       console.warn(
         `[ingest-navidad] ${orphanArtwork.length} fichero(s) de arte plano sin mockup equivalente, se omiten: ` +
