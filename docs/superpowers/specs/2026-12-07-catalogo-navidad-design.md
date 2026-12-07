@@ -243,17 +243,18 @@ Script de Node (`scripts/ingest-navidad.mjs`), ejecutable bajo demanda, no en el
 
 1. Lee `navidad/` del Drive (ruta configurable por flag).
 2. Calcula MD5 → deduplica (350 → 292).
-3. Determina la extensión y **optimiza**: recodifica a WebP (`sips` no hace WebP; se usa `sharp` o
-   `cwebp`, ambos opcionales) y genera un thumbnail de 600 px. Fallback: si no hay conversor, sube
-   el JPG original sin tocar.
+3. Sube el archivo original a R2 con `wrangler r2 object put` (mismo patrón que
+   `upload-campaign-r2.sh`), con `cache-control: public, max-age=31536000, immutable`
+   (el nombre del archivo lleva el id, así que la URL cambia cuando cambia el contenido).
+   **Los derivados por tamaño (WebP, thumbnail de 600 px) quedan para una ronda
+   posterior**: los originales son JPEG de mediana 180 KB y 8.1 MB en total, que
+   R2 sirve bien; añadir una cadena de conversión sin `sharp`/`cwebp` instalados
+   añadiría una dependencia del sistema a cambio de poco.
 4. Genera un slug estable desde el nombre del archivo (`photo_2026-10-05_06-33-34_26389` →
    `navidad-26389`).
-5. Sube a R2 con `wrangler r2 object put` (mismo patrón que `upload-campaign-r2.sh`), con
-   `cache-control: public, max-age=31536000, immutable` (el nombre del archivo lleva el hash, así
-   que la URL cambia cuando cambia el contenido).
-6. Emite `catalog-items.navidad.json` — el manifiesto con slug, título, mockup_url, sort_order y
+5. Emite `catalog-items.navidad.json` — el manifiesto con slug, título, mockup_url, sort_order y
    flags (`has_artwork`, `has_product`, `has_design`).
-7. Con `--seed` opcionalmente hace `INSERT` de las filas en `catalog_items` vía la service-role key
+6. Con `--seed` opcionalmente hace `INSERT` de las filas en `catalog_items` vía la service-role key
    (nunca en el repo: variable de entorno).
 
 **Los metadatos no se inventan.** `title` sale del nombre del archivo; si el nombre no lo describe
@@ -292,7 +293,10 @@ visual**, no por nombre:
 - Cada pareja validada se materializa como un `saved_designs` (capa = PNG plano, `preview_url` =
   mockup) para que el `applyDesign` funcione sin cambios.
 
-Este emparejamiento es un **paso opcional y aparte**: el catálogo con (a) y (b) no lo necesita.
+Este emparejamiento es un **paso opcional y aparte, fuera de esta ronda**: el catálogo con
+(a) y (b) no lo necesita. Los ~25 designs con arte plano se cargarán en el configurador en
+cuanto se haga el emparejamiento; hasta entonces, el CTA (c) simplemente no aparece para ellos,
+que es el comportamiento correcto y ya está diseñado.
 
 ### 3.8 La web en R2 vs. la web en Supabase
 
