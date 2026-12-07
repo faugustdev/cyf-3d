@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useCatalog } from '../hooks/useCatalog';
+import { useFeaturedCatalog } from '../hooks/useFeaturedCatalog';
 import { isCatalogConfigured } from '../lib/catalogAssets';
 import { CatalogGrid } from '../components/catalog/CatalogGrid';
 import { CatalogEmpty } from '../components/catalog/CatalogEmpty';
@@ -7,13 +7,25 @@ import { CatalogFilters, type CatalogFiltersValue } from '../components/catalog/
 import { useCompanyInfo } from '../hooks/useCompanyInfo';
 
 /**
+ * Designs que la página carga de una vez.
+ *
+ * Es el mismo techo que la capa de datos (`listCatalogItemsWithTotal`): con
+ * los 292 designs públicos de la colección, la página los ve todos y el
+ * filtrado en el cliente es exacto.
+ */
+const CATALOG_LIMIT = 500;
+
+/** Filtros sin aplicar: sin categoría y sin filtro de personalizables. */
+const NO_FILTERS: CatalogFiltersValue = { categorySlug: '', hasArtwork: false };
+
+/**
  * Página pública del catálogo.
  *
- * Carga todos los ítems publicados y filtra en el cliente. Si no hay assets
- * configurados, si la tabla está vacía, si el filtro activo no deja
- * resultados o si el backend falla, muestra el estado vacío explicativo con
- * un CTA de WhatsApp: la web es estática y no puede romperse porque Supabase
- * esté caído.
+ * Carga los ítems publicados y las categorías reales en una sola consulta y
+ * filtra en el cliente. Si no hay assets configurados, si la tabla está vacía,
+ * si el filtro activo no deja resultados o si el backend falla, muestra el
+ * estado vacío explicativo con un CTA de WhatsApp: la web es estática y no
+ * puede romperse porque Supabase esté caído.
  *
  * Sin VITE_CATALOG_ASSET_BASE no se renderizan ni la retícula ni los
  * filtros: los mockups no se pueden cargar y el visitante vería tarjetas
@@ -21,11 +33,10 @@ import { useCompanyInfo } from '../hooks/useCompanyInfo';
  */
 export function CatalogPage() {
   const { info } = useCompanyInfo();
-  const [filters, setFilters] = useState<CatalogFiltersValue>({
-    collection: '',
-    hasArtwork: false,
-  });
-  const { items, loading, error } = useCatalog();
+  const [filters, setFilters] = useState<CatalogFiltersValue>(NO_FILTERS);
+  // Items, categorías y contadores salen del mismo hook: el número del chip
+  // y el número de designs que deja el filtro no pueden discrepar.
+  const { items, categories, loading, error } = useFeaturedCatalog(CATALOG_LIMIT);
 
   const whatsappUrl = useMemo(() => {
     const message = encodeURIComponent(
@@ -34,14 +45,18 @@ export function CatalogPage() {
     return `https://wa.me/${info.phone}?text=${message}`;
   }, [info.phone]);
 
-  const visibleItems = useMemo(() => {
-    if (!filters.collection && !filters.hasArtwork) return items;
-    return items.filter((item) => {
-      if (filters.collection && !item.slug.startsWith(`${filters.collection}-`)) return false;
-      if (filters.hasArtwork && !item.artworkUrl && !item.designId) return false;
-      return true;
-    });
-  }, [items, filters]);
+  // El filtro es por categoría real (`categorySlug` de `catalog_categories`).
+  // El prefijo del slug (`navidad-`) desapareció: todos los designs lo
+  // comparten, así que nunca filtraba nada.
+  const visibleItems = useMemo(
+    () =>
+      items.filter((item) => {
+        if (filters.categorySlug && item.categorySlug !== filters.categorySlug) return false;
+        if (filters.hasArtwork && !item.artworkUrl && !item.designId) return false;
+        return true;
+      }),
+    [items, filters],
+  );
 
   const catalogConfigured = isCatalogConfigured();
 
@@ -73,7 +88,12 @@ export function CatalogPage() {
 
           {catalogConfigured && items.length > 0 && (
             <div className="mb-8">
-              <CatalogFilters items={items} value={filters} onChange={setFilters} />
+              <CatalogFilters
+                categories={categories}
+                items={items}
+                value={filters}
+                onChange={setFilters}
+              />
             </div>
           )}
 
@@ -81,11 +101,11 @@ export function CatalogPage() {
             <CatalogEmpty reason="not-configured" whatsappUrl={whatsappUrl} />
           ) : loading ? (
             <CatalogGrid items={[]} loading />
-          ) : visibleItems.length === 0 ? (
+          ) : error || visibleItems.length === 0 ? (
             <CatalogEmpty
               reason={emptyReason}
               whatsappUrl={whatsappUrl}
-              onResetFilters={() => setFilters({ collection: '', hasArtwork: false })}
+              onResetFilters={() => setFilters(NO_FILTERS)}
             />
           ) : (
             <CatalogGrid items={visibleItems} loading={false} />
