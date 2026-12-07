@@ -1,7 +1,7 @@
 import { supabase } from './supabase';
 import type { Section } from '../types/sections';
 import type { Layer, SceneBackground } from '../store/atoms';
-import type { Database } from '../types/supabase';
+import type { Database, Json } from '../types/supabase';
 
 // ───────────────────────────────────────────────────────────────────────────
 // Design library (Supabase-backed).
@@ -94,7 +94,7 @@ export function toSavedDesign(row: SavedDesignRow): SavedDesign {
     sections?: Section[];
     background?: SceneBackground | null;
   };
-  const layers = (Array.isArray(row.layers) ? row.layers : []) as Layer[];
+  const layers = (Array.isArray(row.layers) ? row.layers : []) as unknown as Layer[];
   return {
     id: row.id,
     name: row.name,
@@ -344,8 +344,8 @@ export async function saveDesign(input: SaveDesignInput): Promise<SavedDesign> {
       configuration: {
         sections: input.sections,
         background: input.background ?? null,
-      },
-      layers: uploadedLayers,
+      } as unknown as Json,
+      layers: uploadedLayers as unknown as Json,
       preview_url: previewUrl,
     })
     .select('*')

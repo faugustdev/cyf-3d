@@ -7,7 +7,6 @@
 import { atom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
 import type {
-  CalculatorType,
   CalculatorState,
   VinylCalculatorState,
   LabelsCalculatorState,
@@ -127,10 +126,13 @@ export const hydrateSublimationFromSupabaseAtom = atom(null, async (get, set) =>
     const config = await fetchActiveConfig('sublimation');
 
     if (config) {
-      const directCosts = config.direct_costs as DirectCostItem[];
-      const depreciation = config.depreciation as DepreciationItem[];
-      const laborCosts = config.labor_costs as LaborCosts | null;
-      const financials = config.financials as FinancialSettings;
+      // `calculator_configs` guarda estos campos como JSONB: el tipo `Json` de
+      // Supabase no tiene relación con los modelos del dominio, así que el
+      // cast pasa por `unknown` de forma explícita.
+      const directCosts = config.direct_costs as unknown as DirectCostItem[];
+      const depreciation = config.depreciation as unknown as DepreciationItem[];
+      const laborCosts = config.labor_costs as unknown as LaborCosts | null;
+      const financials = config.financials as unknown as FinancialSettings;
 
       set(sublimationStateAtom, {
         directCosts,
@@ -313,6 +315,44 @@ export const shippingTotalsAtom = atom((get) => {
 // ============================================================================
 
 /**
+ * Fusiona un parche parcial sobre un item de depreciación preservando el
+ * discriminante `mode`.
+ *
+ * Un spread directo (`{ ...item, ...patch }`) sobre la unión
+ * `DepreciationItem` pierde el discriminante: el resultado mezclaría campos
+ * de las dos variantes (`mode: 'month'` con `lifeUnits`, o `mode: 'life'` con
+ * `unitsPerMonth`) y ya no encajaría en ninguna de ellas. Aquí la variante la
+ * decide el `mode` del item original y solo se aplican los campos propios de
+ * esa variante.
+ */
+function mergeDepreciationItem(
+  item: DepreciationItem,
+  patch: Partial<DepreciationItem>
+): DepreciationItem {
+  if (item.mode === 'month') {
+    const monthPatch = patch as Partial<Extract<DepreciationItem, { mode: 'month' }>>;
+    return {
+      id: item.id,
+      label: monthPatch.label ?? item.label,
+      enabled: monthPatch.enabled ?? item.enabled,
+      mode: 'month',
+      price: monthPatch.price ?? item.price,
+      unitsPerMonth: monthPatch.unitsPerMonth ?? item.unitsPerMonth,
+    };
+  }
+
+  const lifePatch = patch as Partial<Extract<DepreciationItem, { mode: 'life' }>>;
+  return {
+    id: item.id,
+    label: lifePatch.label ?? item.label,
+    enabled: lifePatch.enabled ?? item.enabled,
+    mode: 'life',
+    price: lifePatch.price ?? item.price,
+    lifeUnits: lifePatch.lifeUnits ?? item.lifeUnits,
+  };
+}
+
+/**
  * Update direct cost item in Stationery
  */
 export const updateStationeryDirectCostAtom = atom(
@@ -338,7 +378,7 @@ export const updateStationeryDepreciationAtom = atom(
     set(stationeryStateAtom, {
       ...state,
       depreciation: state.depreciation!.map((item) =>
-        item.id === update.id ? { ...item, ...update.patch } : item
+        item.id === update.id ? mergeDepreciationItem(item, update.patch) : item
       ),
     });
   }
@@ -466,7 +506,7 @@ export function createCalculatorUpdaters<T extends CalculatorState>(
         set(stateAtom, {
           ...state,
           depreciation: state.depreciation?.map((item) =>
-            item.id === update.id ? { ...item, ...update.patch } : item
+            item.id === update.id ? mergeDepreciationItem(item, update.patch) : item
           ),
         });
       }
@@ -543,7 +583,11 @@ export const CALCULATOR_ATOMS_MAP = {
 
 /**
  * Get calculator atoms by type
+ *
+ * El genérico resuelve `.default` al tipo concreto de la calculadora pedida
+ * (p. ej. `getCalculatorAtoms('vinyl').default` → `VinylCalculatorState`) en
+ * vez de a la unión de todos los defaults del mapa.
  */
-export function getCalculatorAtoms(type: CalculatorType) {
+export function getCalculatorAtoms<T extends keyof typeof CALCULATOR_ATOMS_MAP>(type: T) {
   return CALCULATOR_ATOMS_MAP[type];
 }

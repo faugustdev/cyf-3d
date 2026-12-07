@@ -16,7 +16,9 @@ export function SublimationDepreciationCard({ items, onChange, readOnly = false 
   const perItem = useMemo(() => {
     return items.map((it) => {
       const monthly = it.price / 24;
-      const perUnit = it.unitsPerMonth > 0 ? monthly / it.unitsPerMonth : 0;
+      // Solo el modo 'month' reparte la amortización sobre la producción mensual.
+      const units = it.mode === 'month' ? it.unitsPerMonth : 0;
+      const perUnit = units > 0 ? monthly / units : 0;
       return { id: it.id, perUnit };
     });
   }, [items]);
@@ -59,7 +61,7 @@ export function SublimationDepreciationCard({ items, onChange, readOnly = false 
                 inputMode="numeric"
                 step="1"
                 min="1"
-                value={item.unitsPerMonth}
+                value={item.mode === 'month' ? item.unitsPerMonth : 0}
                 onChange={(e) => onChange(item.id, { unitsPerMonth: parseMoney(e.target.value) || 1 })}
                 disabled={readOnly}
               />

@@ -15,7 +15,7 @@ export function SublimationSummaryCard({ totals, onReset }: Props) {
       `${t('summaryLabels.directPerUnit')}: ${formatMoney(totals.perUnit.direct)}`,
       `${t('summaryLabels.depreciationPerUnit')}: ${formatMoney(totals.perUnit.depreciation)}`,
       `${t('summaryLabels.laborPerUnit')}: ${formatMoney(totals.perUnit.labor)}`,
-      `${t('summaryLabels.subtotalNoGITotal')}: ${formatMoney(totals.subtotalBeforeFinancials)}`,
+      `${t('summaryLabels.subtotalNoGITotal')}: ${formatMoney(totals.subtotalBeforeProfitAndTax)}`,
       `${t('summaryLabels.profitTotal')}: ${formatMoney(totals.totalProfit)}`,
       `${t('summaryLabels.taxTotal')}: ${formatMoney(totals.totalTax)}`,
       `${t('summaryLabels.total')}: ${formatMoney(totals.total)}`,
@@ -37,7 +37,7 @@ export function SublimationSummaryCard({ totals, onReset }: Props) {
         <Info label={t('summaryLabels.directPerUnit')} value={formatMoney(totals.perUnit.direct)} />
         <Info label={t('summaryLabels.depreciationPerUnit')} value={formatMoney(totals.perUnit.depreciation)} />
         <Info label={t('summaryLabels.laborPerUnit')} value={formatMoney(totals.perUnit.labor)} />
-        <Info label={t('summaryLabels.subtotalNoGI')} value={formatMoney(totals.perUnit.base)} />
+        <Info label={t('summaryLabels.subtotalNoGI')} value={formatMoney(totals.perUnit.subtotalBeforeProfitAndTax)} />
         <Info label={t('summaryLabels.profitPerUnit')} value={formatMoney(totals.perUnit.profit)} />
         <Info label={t('summaryLabels.taxPerUnit')} value={formatMoney(totals.perUnit.tax)} />
       </div>

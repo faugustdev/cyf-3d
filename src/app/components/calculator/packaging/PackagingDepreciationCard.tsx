@@ -13,7 +13,8 @@ export function PackagingDepreciationCard({
 }) {
   const { t } = useTranslation('calculator');
   const perMonth = item.price / 24;
-  const perUnit = perMonth / Math.max(1, item.unitsPerMonth);
+  // La amortización sobre producción mensual solo aplica al modo 'month'.
+  const perUnit = item.mode === 'month' ? perMonth / Math.max(1, item.unitsPerMonth) : 0;
 
   return (
     <div className="card bg-card border border-border rounded-2xl shadow-sm p-6 space-y-4">

@@ -50,6 +50,11 @@ interface FolderChipDef {
  */
 export function DesignLibrary({ modelSlug, modelName, sections, takeScreenshot }: DesignLibraryProps) {
   const { t } = useTranslation('configurator');
+  // El prop `t` de `DesignRow` espera una clave de traducción libre
+  // (`(k: string, opts?: object) => string`) mientras que el `t` de i18next
+  // está tipado con las claves de su namespace. En runtime i18next acepta
+  // cualquier clave, así que solo se adapta el tipo.
+  const translateRow = t as unknown as (k: string, opts?: object) => string;
   const layers = useAtomValue(layersAtom);
   const folder = useAtomValue(activeFolderAtom);
   const setFolder = useSetAtom(activeFolderAtom);
@@ -215,21 +220,22 @@ export function DesignLibrary({ modelSlug, modelName, sections, takeScreenshot }
               </span>
               {chips.map(chip => {
                 const active = isFolderActive(chip.folder);
+                const customFolder = chip.customFolder;
                 return (
                   <FolderChip
                     key={chip.key}
                     label={chip.label}
                     active={active}
-                    custom={chip.customFolder}
+                    custom={customFolder}
                     onClick={() => setFolder(chip.folder)}
-                    onTogglePublic={chip.customFolder
-                      ? () => setFolderPublic(chip.customFolder.id, !chip.customFolder.isPublic)
+                    onTogglePublic={customFolder
+                      ? () => setFolderPublic(customFolder.id, !customFolder.isPublic)
                       : undefined}
-                    onDelete={chip.customFolder
+                    onDelete={customFolder
                       ? () => {
-                          if (!window.confirm(t('designLibrary.deleteFolderConfirm', { name: chip.customFolder!.name }))) return;
-                          deleteFolder(chip.customFolder.id);
-                          if (folder.type === 'custom' && folder.folderId === chip.customFolder.id) {
+                          if (!window.confirm(t('designLibrary.deleteFolderConfirm', { name: customFolder.name }))) return;
+                          deleteFolder(customFolder.id);
+                          if (folder.type === 'custom' && folder.folderId === customFolder.id) {
                             setFolder({ type: 'all' });
                           }
                         }
@@ -296,7 +302,7 @@ export function DesignLibrary({ modelSlug, modelName, sections, takeScreenshot }
                     onLoad={() => handleLoad(d.id)}
                     onDelete={() => handleDelete(d.id)}
                     onToggleFolder={(folderId) => toggleDesignInFolder(folderId, d.id)}
-                    t={t}
+                    t={translateRow}
                   />
                 ))}
               </div>

@@ -36,6 +36,16 @@ const sectionDefs = [
   { id: 'summary', labelKey: 'calculator:modules.summary.name' },
 ] as const;
 
+type SectionId = (typeof sectionDefs)[number]['id'];
+
+/**
+ * El dashboard entrega el id de la calculadora como `string`; se valida
+ * contra las secciones reales antes de activar una.
+ */
+function isSectionId(id: string): id is SectionId {
+  return sectionDefs.some((s) => s.id === id);
+}
+
 export function CalculatorSuitePage() {
   const { t } = useTranslation(['calculator', 'common']);
   const sections = sectionDefs.map((s) => ({
@@ -115,7 +125,7 @@ export function CalculatorSuitePage() {
             )}
 
             {active === 'dashboard' && (
-              <CalculatorDashboard onSelectCalculator={activate} />
+              <CalculatorDashboard onSelectCalculator={(id) => { if (isSectionId(id)) activate(id); }} />
             )}
 
             {active === 'vinyl' && (

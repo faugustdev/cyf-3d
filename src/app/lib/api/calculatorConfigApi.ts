@@ -45,7 +45,10 @@ export async function updateConfigField(
     p_config_id: configId,
     p_field: field,
     p_new_value: value,
-    p_reason: reason ?? null,
+    // La RPC declara `p_reason TEXT DEFAULT NULL`: supabase-js omite los
+    // parámetros `undefined` (JSON.stringify los descarta) y Postgres aplica
+    // el DEFAULT.
+    p_reason: reason ?? undefined,
   });
 
   if (error) throw error;

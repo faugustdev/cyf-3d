@@ -14,7 +14,9 @@ export function VinylDepreciationCard({ items, onChange }: Props) {
   const { t } = useTranslation('calculator');
   const perItem = useMemo(() => {
     return items.map((item) => {
-      const unit = item.lifeUnits > 0 ? parseMoney(item.price) / item.lifeUnits : 0;
+      // Solo el modo 'life' reparte el precio sobre los usos totales.
+      const unit =
+        item.mode === 'life' && item.lifeUnits > 0 ? parseMoney(item.price) / item.lifeUnits : 0;
       return { id: item.id, unit };
     });
   }, [items]);
@@ -54,7 +56,7 @@ export function VinylDepreciationCard({ items, onChange }: Props) {
                 inputMode="numeric"
                 step="1"
                 min="1"
-                value={item.lifeUnits}
+                value={item.mode === 'life' ? item.lifeUnits : 0}
                 onChange={(e) => onChange(item.id, { lifeUnits: parseMoney(e.target.value) || 1 })}
               />
             </div>

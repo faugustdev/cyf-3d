@@ -160,21 +160,14 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
       });
 
       // Events
+      // `object:modified` es el evento que fabric emite al terminar una
+      // transformación (mover, escalar o rotar). Los eventos `object:moved`,
+      // `object:scaled` y `object:rotated` no existen en fabric v6 (tampoco en
+      // v5): esos listeners nunca se dispararon, por lo que se eliminan en
+      // lugar de migrarlos a eventos vivos (que Volcarían el canvas a PNG en
+      // cada mousemove).
       fc.on('object:modified', (e) => {
         clampScale(e.target);
-        syncToAtoms();
-        updateToolbar();
-      });
-      fc.on('object:moved', (e) => {
-        syncToAtoms();
-        updateToolbar();
-      });
-      fc.on('object:scaled', (e) => {
-        clampScale(e.target);
-        syncToAtoms();
-        updateToolbar();
-      });
-      fc.on('object:rotated', (e) => {
         syncToAtoms();
         updateToolbar();
       });
@@ -188,7 +181,7 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
         }
         const canvas = canvasElRef.current;
         if (!canvas) return;
-        const bounds = obj.getBoundingRect(true, true);
+        const bounds = obj.getBoundingRect();
         const canvasRect = canvas.getBoundingClientRect();
         const zoom = canvasRect.width / CANVAS_SIZE;
         const left = canvasRect.left + (bounds.left + bounds.width / 2) * zoom;

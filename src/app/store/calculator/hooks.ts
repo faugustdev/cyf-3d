@@ -167,9 +167,11 @@ export function useSublimationCalculator() {
     depreciation: internalState.depreciation || [],
     labor: internalState.laborCosts || {
       enabled: false,
+      salary: 400,
+      hoursPerMonth: 176,
       setupMinutes: 10,
       runMinutesPerUnit: 1.5,
-      hourlyRate: 8,
+      unitsPerBatch: 1,
     },
     profitPct: internalState.financials.profitPct,
     taxPct: internalState.financials.taxPct,

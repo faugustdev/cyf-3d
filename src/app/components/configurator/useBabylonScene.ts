@@ -6,8 +6,8 @@ import {
 } from '@babylonjs/core';
 import '@babylonjs/loaders/glTF';
 import { ShadowOnlyMaterial } from '@babylonjs/materials';
-import { Layer } from '../../../store/atoms';
-import type { Section, SectionId } from '../../../types/sections';
+import type { Layer } from '../../store/atoms';
+import type { Section, SectionId } from '../../types/sections';
 import { redrawSectionTexture, TEX_SIZE } from './redrawSectionTexture';
 
 interface UseBabylonSceneOpts {

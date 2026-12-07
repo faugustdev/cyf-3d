@@ -1,6 +1,6 @@
 import type { DynamicTexture } from '@babylonjs/core';
-import type { Layer } from '../../../store/atoms';
-import type { SectionId } from '../../../types/sections';
+import type { Layer } from '../../store/atoms';
+import type { SectionId } from '../../types/sections';
 
 /**
  * Texture size for each section's DynamicTexture in Babylon.

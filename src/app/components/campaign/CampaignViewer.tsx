@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { useSetAtom } from 'jotai';
 import { layersAtom } from '../../store/atoms';
-import type { Layer, Section } from '../../types/sections';
+import type { Layer } from '../../store/atoms';
+import type { Section } from '../../types/sections';
 import { SavedDesign } from '../../lib/designs';
 import { BabylonCanvas } from '../configurator/BabylonCanvas';
 import { campaignAsset } from '../../lib/campaignAssets';

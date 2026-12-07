@@ -8,7 +8,8 @@ import {
 } from '../../store/atoms';
 import type { Section, SectionId } from '../../types/sections';
 import { SectionsPanel } from './SectionsPanel';
-import { ToolSidebar, ConfiguratorTool } from './ToolSidebar';
+import { ToolSidebar } from './ToolSidebar';
+import type { ConfiguratorTool } from '../../store/atoms';
 import { EstampadoTool } from './EstampadoTool';
 import { BackgroundTool } from './BackgroundTool';
 

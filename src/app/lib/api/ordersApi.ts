@@ -1,4 +1,5 @@
 import { supabase } from '@/app/lib/supabase';
+import type { Json } from '@/app/types/supabase';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -12,6 +13,14 @@ export type OrderStatus =
   | 'proof_rejected'
   | 'cancelled';
 
+/**
+ * Estados heredados del flujo de configurador (WhatsApp). La columna
+ * `orders.status` es TEXT sin CHECK, así que la base de datos puede contener
+ * filas con estos valores aunque el flujo actual ya no los genere; las vistas
+ * los siguen contemplando por compatibilidad.
+ */
+export type LegacyOrderStatus = 'pending' | 'confirmed' | 'completed';
+
 export interface Order {
   id: string;
   order_number: string;
@@ -19,7 +28,7 @@ export interface Order {
   guest_name: string | null;
   guest_phone: string | null;
   guest_email: string | null;
-  status: OrderStatus;
+  status: OrderStatus | LegacyOrderStatus;
   subtotal_usd: number;
   subtotal_bs: number | null;
   exchange_rate_snapshot: Record<string, unknown> | null;
@@ -72,8 +81,8 @@ export interface CreateOrderPayload {
   guest_phone?: string;
   guest_email?: string;
   subtotal_usd?: number;
-  exchange_rate_snapshot?: Record<string, unknown>;
-  delivery_address?: Record<string, unknown>;
+  exchange_rate_snapshot?: Json;
+  delivery_address?: Json;
   delivery_notes?: string;
   // legacy configurator fields
   product_name?: string;
@@ -204,7 +213,14 @@ export async function createOrderWithItems(
 
   if (itemsError) {
     // COR-1: rollback — delete the orphaned order to avoid leaking guest PII
-    await supabase.from('orders').delete().eq('id', order.id).catch(() => {});
+    try {
+      const { error: rollbackError } = await supabase.from('orders').delete().eq('id', order.id);
+      if (rollbackError) {
+        console.error('[OrdersAPI] rollback delete failed:', rollbackError.message);
+      }
+    } catch (rollbackError) {
+      console.error('[OrdersAPI] rollback delete threw:', rollbackError);
+    }
     throw itemsError;
   }
 

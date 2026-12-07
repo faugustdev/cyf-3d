@@ -8,7 +8,7 @@ export function PackagingLaborCard({
   state,
   onChange,
 }: {
-  state: ReturnType<typeof usePackagingCalculator>['state']['mo'];
+  state: ReturnType<typeof usePackagingCalculator>['state']['labor'];
   onChange: (patch: Partial<typeof state>) => void;
 }) {
   const perUnit = state.enabled

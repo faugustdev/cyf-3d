@@ -133,7 +133,7 @@ export function ModelPreviewPage() {
             </div>
           </div>
 
-          {/* @ts-expect-error — custom web-component registered by CDN script */}
+          {/* custom web-component registered by CDN script */}
           <model-viewer
             key={src}
             src={src}

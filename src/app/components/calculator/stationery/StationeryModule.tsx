@@ -21,9 +21,15 @@ export function StationeryModule() {
         <p className="text-sm text-muted-foreground">{t('modules.stationery.longDescription')}</p>
       </div>
 
-      <StationeryDirectCostsCard items={calc.state.direct} onChange={calc.updateDirect} />
+      <StationeryDirectCostsCard
+        items={calc.state.direct}
+        onChange={(id, patch) => calc.updateDirect({ id, patch })}
+      />
 
-      <StationeryDepreciationCard items={calc.state.depreciation} onChange={calc.updateDepreciation} />
+      <StationeryDepreciationCard
+        items={calc.state.depreciation}
+        onChange={(id, patch) => calc.updateDepreciation({ id, patch })}
+      />
 
       <StationeryIndirectCard
         state={calc.state.indirect}

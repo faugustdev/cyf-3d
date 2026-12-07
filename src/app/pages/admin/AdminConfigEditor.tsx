@@ -61,8 +61,8 @@ export function AdminConfigEditor() {
       const data = await fetchActiveConfig(module!);
       if (data) {
         setConfig(data);
-        setDirectCosts((data.direct_costs as DirectCostRow[]) ?? []);
-        setDepreciation((data.depreciation as DepreciationRow[]) ?? []);
+        setDirectCosts((data.direct_costs as unknown as DirectCostRow[]) ?? []);
+        setDepreciation((data.depreciation as unknown as DepreciationRow[]) ?? []);
         setFinancials(data.financials ?? {});
       }
 

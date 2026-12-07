@@ -23,7 +23,10 @@ export function PackagingModule() {
 
       <PackagingDirectCostsCard items={calc.state.direct} onChange={calc.updateDirect} />
 
-      <PackagingDepreciationCard item={calc.state.depreciation[0]} onChange={calc.updateDepreciation} />
+      <PackagingDepreciationCard
+        item={calc.state.depreciation[0]}
+        onChange={(patch) => calc.updateDepreciation(calc.state.depreciation[0].id, patch)}
+      />
 
       <PackagingIndirectCard
         state={calc.state.indirect}

@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import * as fabric from 'fabric';
-import { layersAtom, Layer } from '../../../store/atoms';
-import type { SectionId } from '../../../types/sections';
+import { layersAtom, Layer } from '../../store/atoms';
+import type { SectionId } from '../../types/sections';
 import { getPrintArea, CANVAS_SIZE } from './fabricConstants';
 
 /**
@@ -63,7 +63,7 @@ export function useFabricToolbarActions(args: {
     syncToAtoms();
   }, [fcRef, activeSection, syncToAtoms]);
 
-  const duplicate = useCallback(() => {
+  const duplicate = useCallback(async () => {
     const fc = fcRef.current;
     const obj = fc?.getActiveObject();
     if (!fc || !obj) return;
@@ -72,7 +72,9 @@ export function useFabricToolbarActions(args: {
     const srcLayer = layers.find(l => l.id === layerId);
     if (!srcLayer) return;
 
-    const cloned = fabric.util.object.clone(obj) as fabric.Object;
+    // En fabric v6 la API estática `fabric.util.object.clone` ya no existe:
+    // el clonado vive en el propio objeto y es asíncrono.
+    const cloned = await obj.clone();
     if (!cloned) return;
     const newLeft = (obj.left ?? 0) + 20;
     const newTop  = (obj.top  ?? 0) + 20;
