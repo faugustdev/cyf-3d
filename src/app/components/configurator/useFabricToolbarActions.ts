@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import * as fabric from 'fabric';
-import { layersAtom, Layer } from '../../store/atoms';
+import type { Layer } from '../../store/atoms';
 import type { SectionId } from '../../types/sections';
 import { getPrintArea, CANVAS_SIZE } from './fabricConstants';
 

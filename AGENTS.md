@@ -10,10 +10,10 @@ npm run build   # vite build
 npm run dev     # vite
 
 # Test
-# no test command detected
+npm test        # vitest run
 
 # Lint
-# no lint command detected
+npm run lint    # tsc --noEmit
 ```
 
 ## Code Style
@@ -22,7 +22,7 @@ npm run dev     # vite
 - Use `node:` protocol for built-in imports (`import { readFileSync } from "node:fs"`)
 - Prefer `const` over `let`; avoid `var`
 - Use explicit return types on exported functions
-- Keep files under 500 lines
+- Keep files under 500 lines (generated files are the exception, e.g. `src/app/types/supabase.ts`)
 - Use meaningful names; avoid abbreviations
 - Handle errors explicitly — no silent `catch {}` blocks in production paths
 

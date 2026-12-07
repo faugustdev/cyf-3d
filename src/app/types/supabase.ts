@@ -494,7 +494,7 @@ export type Database = {
           facebook_url?: string | null
           id?: string
           instagram_url?: string | null
-          name: string
+          name?: string
           phone?: string
           slogan?: string
           updated_at?: string | null

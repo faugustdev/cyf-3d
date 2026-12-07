@@ -64,7 +64,7 @@ Use [crontab.guru](https://crontab.guru) to generate custom schedules.
 
 1. GitHub Actions runs on schedule
 2. Installs Supabase client
-3. Executes a simple query: `SELECT id FROM calculator_rates LIMIT 1`
+3. Executes a simple query: `SELECT id FROM calculator_configs LIMIT 1`
 4. Logs success or failure
 5. Database stays active! 🎉
 
@@ -82,7 +82,7 @@ Use [crontab.guru](https://crontab.guru) to generate custom schedules.
 - **Fix**: Verify GitHub Secrets are named correctly (exact match)
 
 **Issue**: "Database query failed"
-- **Fix**: Check if `calculator_rates` table exists in Supabase
+- **Fix**: Check if `calculator_configs` table exists in Supabase
 
 **Issue**: Workflow doesn't run
 - **Fix**: Ensure workflow file is in `main` branch
