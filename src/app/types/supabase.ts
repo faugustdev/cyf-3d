@@ -261,6 +261,36 @@ export type Database = {
           },
         ]
       }
+      payment_methods: {
+        Row: {
+          created_at: string | null
+          id: string
+          instructions: string | null
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          instructions?: string | null
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          instructions?: string | null
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       payment_proofs: {
         Row: {
           id: string
@@ -400,9 +430,37 @@ export type Database = {
           },
         ]
       }
+      catalog_categories: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
       catalog_items: {
         Row: {
           artwork_url: string | null
+          category_id: string | null
           created_at: string | null
           design_id: string | null
           folder_id: string | null
@@ -414,10 +472,12 @@ export type Database = {
           sizes: string[] | null
           slug: string
           sort_order: number
+          tags: string[] | null
           title: string
         }
         Insert: {
           artwork_url?: string | null
+          category_id?: string | null
           created_at?: string | null
           design_id?: string | null
           folder_id?: string | null
@@ -429,10 +489,12 @@ export type Database = {
           sizes?: string[] | null
           slug: string
           sort_order?: number
+          tags?: string[] | null
           title: string
         }
         Update: {
           artwork_url?: string | null
+          category_id?: string | null
           created_at?: string | null
           design_id?: string | null
           folder_id?: string | null
@@ -444,9 +506,17 @@ export type Database = {
           sizes?: string[] | null
           slug?: string
           sort_order?: number
+          tags?: string[] | null
           title?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "catalog_items_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "catalog_categories"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "catalog_items_design_id_fkey"
             columns: ["design_id"]
