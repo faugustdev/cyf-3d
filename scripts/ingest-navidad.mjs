@@ -18,6 +18,11 @@
  * red: hashear los 350 ficheros directamente tarda minutos y puede agotar el
  * tiempo del proceso. El temporal vive fuera del repo y se borra al
  * terminar, así que no hay forma de commitear imágenes por accidente.
+ *
+ * El manifiesto guarda CLAVES RELATIVAS (`na/<slug>.<ext>`), no URLs
+ * absolutas: el dominio del bucket todavía no existe y se decide en el
+ * despliegue con VITE_CATALOG_ASSET_BASE. La app las resuelve con
+ * catalogAsset(path) -> `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
  */
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
@@ -32,7 +37,9 @@ const execFileAsync = promisify(execFile);
 
 const DEFAULT_BUCKET = 'cyf-catalog';
 const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
-const ASSET_BASE = 'https://cdn.cyfcustom.site';
+// Prefijos de clave DENTRO del bucket R2 (no son rutas de URL).
+const MOCKUP_PREFIX = 'catalog/na';
+const ARTWORK_PREFIX = 'catalog/art';
 
 // ─── Pure helpers (exported for tests) ─────────────────────────────────────
 
@@ -119,7 +126,12 @@ async function main() {
     process.exit(1);
   }
 
-  const files = (await readdir(args.src)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+  // Orden explícito: readdir no garantiza orden entre máquinas, y de él
+  // depende sort_order. El sort por defecto (orden de bytes UTF-16) es
+  // determinista y no depende de la configuración regional del sistema.
+  const files = (await readdir(args.src))
+    .filter((f) => /\.(jpe?g|png)$/i.test(f))
+    .sort();
   console.log(`Found ${files.length} files in ${args.src}`);
 
   // Copia local: hashear y subir contra Google Drive es I/O de red.
@@ -138,19 +150,42 @@ async function main() {
     }
 
     const unique = dedupeByChecksum(withChecksums);
+    const uniqueMockups = unique.filter((f) => /\.(jpe?g)$/i.test(f.file));
+    const uniqueArtwork = unique.filter((f) => /\.png$/i.test(f.file));
     console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
+    console.log(`${uniqueMockups.length} mockups, ${uniqueArtwork.length} flat artwork`);
+
+    // El arte plano se empareja por slug: un PNG con el mismo id final que un
+    // mockup es el arte plano de ese design.
+    const artworkBySlug = new Map(uniqueArtwork.map((f) => [slugFromFilename(f.file), f]));
+    const orphanArtwork = uniqueArtwork.filter((f) => !artworkBySlug.has(slugFromFilename(f.file)));
+    if (orphanArtwork.length > 0) {
+      console.warn(
+        `[ingest-navidad] ${orphanArtwork.length} fichero(s) de arte plano sin mockup equivalente, se omiten: ` +
+        orphanArtwork.map((f) => f.file).join(', '),
+      );
+    }
 
     const entries = [];
-    for (const [index, item] of unique.entries()) {
+    for (const [index, item] of uniqueMockups.entries()) {
       const slug = slugFromFilename(item.file);
       const ext = path.extname(item.file).toLowerCase();
-      const key = `catalog/na/${slug}${ext}`;
+      // Clave del objeto en R2: no cambia. El prefijo `catalog/` es el del
+      // bucket; el manifiesto guarda la clave RELATIVA a ese prefijo.
+      const key = `${MOCKUP_PREFIX}/${slug}${ext}`;
+      // El manifiesto guarda la clave relativa, no una URL absoluta: el
+      // dominio del bucket aún no existe y se decide en Vercel con
+      // VITE_CATALOG_ASSET_BASE. La app resuelve con catalogAsset(path) ->
+      // `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
+      const assetKey = `na/${slug}${ext}`;
+      const artwork = artworkBySlug.get(slug);
       entries.push({
         slug,
         title: slug,
         mockup_key: key,
-        mockup_url: `${ASSET_BASE}/${key}`,
-        artwork_url: null,
+        mockup_url: assetKey,
+        artwork_url: artwork ? `art/${slug}.png` : null,
+        artwork_key: artwork ? `${ARTWORK_PREFIX}/${slug}.png` : null,
         product_id: null,
         design_id: null,
         price_cents: null,
@@ -163,6 +198,7 @@ async function main() {
         file: item.file,
         // Ruta local ya copiada: se sube desde aquí, no desde Google Drive.
         stagedPath: path.join(stageDir, item.file),
+        artworkStagedPath: artwork ? path.join(stageDir, artwork.file) : null,
       });
     }
 
@@ -182,7 +218,7 @@ async function main() {
     }
 
     const manifest = entries.map(
-      ({ mockup_key, bytes, checksum, file, stagedPath, ...rest }) => rest,
+      ({ mockup_key, artwork_key, bytes, checksum, file, stagedPath, artworkStagedPath, ...rest }) => rest,
     );
 
     if (args.dryRun) {
@@ -196,20 +232,28 @@ async function main() {
     }
 
     for (const entry of entries) {
-      try {
-        // `--remote` es obligatorio: en wrangler 4 el default es el modo LOCAL,
-        // que escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con
-        // código 0 sin subir nada a la nube. Sin este flag, la subida "tiene
-        // éxito" y todas las mockup_url del manifiesto dan 404.
-        await execFileAsync('wrangler', [
-          'r2', 'object', 'put', `${args.bucket}/${entry.mockup_key}`,
-          '--file', entry.stagedPath,
-          '--content-type', entry.stagedPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
-          '--cache-control', 'public, max-age=31536000, immutable',
-          '--remote',
-        ]);
-      } catch (error) {
-        throw new Error(`No se pudo subir ${entry.mockup_key} al bucket ${args.bucket}: ${error.message}`);
+      const uploads = [
+        { key: entry.mockup_key, filePath: entry.stagedPath, contentType: 'image/jpeg' },
+      ];
+      if (entry.artwork_key && entry.artworkStagedPath) {
+        uploads.push({ key: entry.artwork_key, filePath: entry.artworkStagedPath, contentType: 'image/png' });
+      }
+      for (const upload of uploads) {
+        try {
+          // `--remote` es obligatorio: en wrangler 4 el default es el modo LOCAL,
+          // que escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con
+          // código 0 sin subir nada a la nube. Sin este flag, la subida "tiene
+          // éxito" y todas las mockup_url del manifiesto dan 404.
+          await execFileAsync('wrangler', [
+            'r2', 'object', 'put', `${args.bucket}/${upload.key}`,
+            '--file', upload.filePath,
+            '--content-type', upload.contentType,
+            '--cache-control', 'public, max-age=31536000, immutable',
+            '--remote',
+          ]);
+        } catch (error) {
+          throw new Error(`No se pudo subir ${upload.key} al bucket ${args.bucket}: ${error.message}`);
+        }
       }
       process.stdout.write('.');
     }

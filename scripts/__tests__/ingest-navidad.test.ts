@@ -150,9 +150,62 @@ describe('ingest-navidad (CLI)', () => {
       ]);
       expect(manifest.map((e: { sort_order: number }) => e.sort_order).sort()).toEqual([0, 1]);
       for (const entry of manifest) {
-        expect(entry.mockup_url).toMatch(/^https:\/\/cdn\.cyfcustom\.site\/catalog\/na\/navidad-\d+\.jpg$/);
+        // Clave RELATIVA, no URL absoluta: el dominio del bucket se decide en
+        // el despliegue (VITE_CATALOG_ASSET_BASE), no se congela aquí.
+        expect(entry.mockup_url).toMatch(/^na\/navidad-\d+\.jpg$/);
         expect(entry.is_public).toBe(true);
       }
+    });
+  });
+
+  it('guarda claves relativas y no URLs absolutas en el manifiesto', async () => {
+    await withTempDir(async (dir) => {
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido-b');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      await execFileAsync(
+        process.execPath,
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        { cwd: REPO_ROOT },
+      );
+
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      expect(manifest).toHaveLength(1);
+
+      const entry = manifest[0];
+      // Guardián de la regresión: si alguien reintroduce el dominio, falla.
+      expect(entry.mockup_url).not.toMatch(/^https?:/);
+      expect(entry.mockup_url).not.toContain('cyfcustom.site');
+      expect(entry.mockup_url).toBe('na/navidad-26389.jpg');
+
+      // El arte plano, cuando existe, se construye igual: clave relativa.
+      expect(entry.artwork_url).toBeNull();
+      if (entry.artwork_url !== null) {
+        expect(entry.artwork_url).not.toMatch(/^https?:/);
+        expect(entry.artwork_url).toMatch(/^art\/navidad-\d+\.png$/);
+      }
+    });
+  });
+
+  it('empareja el arte plano por slug y lo guarda como clave relativa', async () => {
+    await withTempDir(async (dir) => {
+      // Mockup JPG y arte plano PNG con el mismo id final.
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-plano');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      await execFileAsync(
+        process.execPath,
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        { cwd: REPO_ROOT },
+      );
+
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      // El PNG es arte plano, no un mockup: no genera una entrada propia.
+      expect(manifest).toHaveLength(1);
+      expect(manifest[0].slug).toBe('navidad-26389');
+      expect(manifest[0].artwork_url).toBe('art/navidad-26389.png');
+      expect(manifest[0].artwork_url).not.toMatch(/^https?:/);
     });
   });
 
@@ -209,7 +262,10 @@ describe('ingest-navidad (CLI)', () => {
       // Regresión: sin `--remote`, wrangler 4 escribe en el store local
       // (.wrangler/state/v3/r2/) y sale con codigo 0 sin subir nada a la nube.
       expect(argv).toContain('--remote');
-      // Y el resto del comando se mantiene como estaba.
+      // Y el resto del comando se mantiene como estaba. La clave del objeto
+      // en R2 NO cambia: sigue siendo `catalog/na/<slug>.<ext>` dentro del
+      // bucket. Lo que cambia es el campo del manifiesto, que guarda la
+      // clave relativa.
       expect(argv.slice(0, 4)).toEqual([
         'r2',
         'object',
@@ -218,6 +274,10 @@ describe('ingest-navidad (CLI)', () => {
       ]);
       expect(argv).toContain('--cache-control');
       expect(argv).toContain('public, max-age=31536000, immutable');
+
+      // El manifiesto guarda la clave relativa, no la ruta de R2 ni una URL.
+      const manifest = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
+      expect(manifest[0].mockup_url).toBe('na/navidad-26389.jpg');
     });
   });
 });
