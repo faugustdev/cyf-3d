@@ -32,5 +32,9 @@ public/modelos/*
 .npm-cache/
 .wrangler-logs/
 
+# Store local de Cloudflare R2 (wrangler --local): contiene los blobs de las
+# imágenes subidas en modo local. Nunca debe versionarse.
+.wrangler/
+
 # Cache de la CLI de GitHub (sandbox)
 .gh-cache/

@@ -197,11 +197,16 @@ async function main() {
 
     for (const entry of entries) {
       try {
+        // `--remote` es obligatorio: en wrangler 4 el default es el modo LOCAL,
+        // que escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con
+        // código 0 sin subir nada a la nube. Sin este flag, la subida "tiene
+        // éxito" y todas las mockup_url del manifiesto dan 404.
         await execFileAsync('wrangler', [
           'r2', 'object', 'put', `${args.bucket}/${entry.mockup_key}`,
           '--file', entry.stagedPath,
           '--content-type', entry.stagedPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
           '--cache-control', 'public, max-age=31536000, immutable',
+          '--remote',
         ]);
       } catch (error) {
         throw new Error(`No se pudo subir ${entry.mockup_key} al bucket ${args.bucket}: ${error.message}`);
