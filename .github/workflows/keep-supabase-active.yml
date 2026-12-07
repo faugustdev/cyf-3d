@@ -50,9 +50,9 @@ jobs:
             try {
               console.log('🔄 Pinging Supabase database...');
 
-              // Query calculator_rates table (main table used frequently)
+              // Query calculator_configs table (main table used frequently)
               const { data, error } = await supabase
-                .from('calculator_rates')
+                .from('calculator_configs')
                 .select('id')
                 .limit(1);
 
