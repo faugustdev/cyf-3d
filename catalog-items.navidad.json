@@ -1,7 +1,13 @@
 [
   {
     "slug": "navidad-26389",
-    "title": "navidad-26389",
+    "title": "Grinch con vestido",
+    "category": "otros",
+    "tags": [
+      "grinch",
+      "vestido",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26389.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -13,7 +19,13 @@
   },
   {
     "slug": "navidad-26390",
-    "title": "navidad-26390",
+    "title": "Dinosaurios nórdicos",
+    "category": "animales",
+    "tags": [
+      "dinosaurio",
+      "t-rex",
+      "patron"
+    ],
     "mockup_url": "na/navidad-26390.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -25,7 +37,13 @@
   },
   {
     "slug": "navidad-26391",
-    "title": "navidad-26391",
+    "title": "Gato gruñón navideño",
+    "category": "animales",
+    "tags": [
+      "gato",
+      "gorro de santa",
+      "patrón nórdico"
+    ],
     "mockup_url": "na/navidad-26391.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -37,7 +55,14 @@
   },
   {
     "slug": "navidad-26392",
-    "title": "navidad-26392",
+    "title": "Gato navideño de punto",
+    "category": "animales",
+    "tags": [
+      "gato",
+      "copos",
+      "huella",
+      "mascota"
+    ],
     "mockup_url": "na/navidad-26392.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -49,7 +74,14 @@
   },
   {
     "slug": "navidad-26393",
-    "title": "navidad-26393",
+    "title": "Me muero de frío",
+    "category": "tipografia",
+    "tags": [
+      "me muero de frio",
+      "frase",
+      "invierno",
+      "copos de nieve"
+    ],
     "mockup_url": "na/navidad-26393.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -61,7 +93,14 @@
   },
   {
     "slug": "navidad-26394",
-    "title": "navidad-26394",
+    "title": "Teme a la barba",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "barba",
+      "renos",
+      "navideño"
+    ],
     "mockup_url": "na/navidad-26394.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -73,7 +112,13 @@
   },
   {
     "slug": "navidad-26395",
-    "title": "navidad-26395",
+    "title": "Teme a la barba (puntos)",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "barba",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26395.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -85,7 +130,14 @@
   },
   {
     "slug": "navidad-26396",
-    "title": "navidad-26396",
+    "title": "Santa dabbing en la nieve",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "dab",
+      "nieve",
+      "pixel art"
+    ],
     "mockup_url": "na/navidad-26396.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -97,7 +149,13 @@
   },
   {
     "slug": "navidad-26397",
-    "title": "navidad-26397",
+    "title": "Tazas y árboles tejidos",
+    "category": "arbol",
+    "tags": [
+      "tazas",
+      "arboles",
+      "tejido"
+    ],
     "mockup_url": "na/navidad-26397.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -109,7 +167,14 @@
   },
   {
     "slug": "navidad-26398",
-    "title": "navidad-26398",
+    "title": "Esqueleto de embarazada",
+    "category": "familia",
+    "tags": [
+      "embarazo",
+      "esqueleto",
+      "bebe",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26398.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -121,7 +186,13 @@
   },
   {
     "slug": "navidad-26399",
-    "title": "navidad-26399",
+    "title": "Patrón de zombis",
+    "category": "otros",
+    "tags": [
+      "zombis",
+      "armas",
+      "patron"
+    ],
     "mockup_url": "na/navidad-26399.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -133,7 +204,14 @@
   },
   {
     "slug": "navidad-26400",
-    "title": "navidad-26400",
+    "title": "Feliz Navidad y Año Nuevo",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "año nuevo",
+      "renos",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-26400.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -145,7 +223,14 @@
   },
   {
     "slug": "navidad-26401",
-    "title": "navidad-26401",
+    "title": "Gafas de mago y lechuzas",
+    "category": "otros",
+    "tags": [
+      "mago",
+      "gafas",
+      "lechuza",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26401.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -157,7 +242,14 @@
   },
   {
     "slug": "navidad-26402",
-    "title": "navidad-26402",
+    "title": "Santa atascado en chimenea",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "chimenea",
+      "nieve",
+      "botas"
+    ],
     "mockup_url": "na/navidad-26402.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -169,7 +261,14 @@
   },
   {
     "slug": "navidad-26403",
-    "title": "navidad-26403",
+    "title": "Solo bromeo dame vino",
+    "category": "tipografia",
+    "tags": [
+      "vino",
+      "frase",
+      "humor",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-26403.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -181,7 +280,14 @@
   },
   {
     "slug": "navidad-26404",
-    "title": "navidad-26404",
+    "title": "Traje de Papá Noel",
+    "category": "santa",
+    "tags": [
+      "papa noel",
+      "santa claus",
+      "traje",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26404.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -193,7 +299,14 @@
   },
   {
     "slug": "navidad-26405",
-    "title": "navidad-26405",
+    "title": "Barba y cinturón de Santa",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "barba",
+      "cinturon",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26405.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -205,7 +318,13 @@
   },
   {
     "slug": "navidad-26406",
-    "title": "navidad-26406",
+    "title": "Traje de duende",
+    "category": "otros",
+    "tags": [
+      "duende",
+      "elfo",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26406.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -217,7 +336,14 @@
   },
   {
     "slug": "navidad-26407",
-    "title": "navidad-26407",
+    "title": "Traje de duende (botones)",
+    "category": "otros",
+    "tags": [
+      "duende",
+      "disfraz",
+      "cinturon",
+      "botones"
+    ],
     "mockup_url": "na/navidad-26407.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -229,7 +355,13 @@
   },
   {
     "slug": "navidad-26408",
-    "title": "navidad-26408",
+    "title": "Traje de duende (cuerpo)",
+    "category": "otros",
+    "tags": [
+      "duende",
+      "disfraz",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26408.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -241,7 +373,14 @@
   },
   {
     "slug": "navidad-26409",
-    "title": "navidad-26409",
+    "title": "Traje de Santa",
+    "category": "santa",
+    "tags": [
+      "traje",
+      "santa",
+      "cinturon",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26409.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -253,7 +392,14 @@
   },
   {
     "slug": "navidad-26410",
-    "title": "navidad-26410",
+    "title": "Beban grinches es Navidad",
+    "category": "tipografia",
+    "tags": [
+      "vino",
+      "copas",
+      "brindis",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26410.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -265,7 +411,14 @@
   },
   {
     "slug": "navidad-26411",
-    "title": "navidad-26411",
+    "title": "Señora Claus con renos",
+    "category": "santa",
+    "tags": [
+      "señora claus",
+      "renos",
+      "árbol",
+      "cenefa"
+    ],
     "mockup_url": "na/navidad-26411.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -277,7 +430,13 @@
   },
   {
     "slug": "navidad-26412",
-    "title": "navidad-26412",
+    "title": "Traje de Santa Claus",
+    "category": "santa",
+    "tags": [
+      "traje",
+      "santa claus",
+      "cinturon"
+    ],
     "mockup_url": "na/navidad-26412.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -289,7 +448,14 @@
   },
   {
     "slug": "navidad-26413",
-    "title": "navidad-26413",
+    "title": "Feliz Navidad con Santa",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "feliz navidad",
+      "arboles",
+      "saco"
+    ],
     "mockup_url": "na/navidad-26413.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -301,7 +467,13 @@
   },
   {
     "slug": "navidad-26414",
-    "title": "navidad-26414",
+    "title": "Grinch mantén la calma",
+    "category": "tipografia",
+    "tags": [
+      "grinch",
+      "frase",
+      "humor"
+    ],
     "mockup_url": "na/navidad-26414.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -313,7 +485,14 @@
   },
   {
     "slug": "navidad-26415",
-    "title": "navidad-26415",
+    "title": "Traje de duende (cascabeles)",
+    "category": "otros",
+    "tags": [
+      "duende",
+      "disfraz",
+      "cascabeles",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26415.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -325,7 +504,14 @@
   },
   {
     "slug": "navidad-26416",
-    "title": "navidad-26416",
+    "title": "Traje de Santa Claus (negro)",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "traje",
+      "cinturon",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26416.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -337,7 +523,14 @@
   },
   {
     "slug": "navidad-26417",
-    "title": "navidad-26417",
+    "title": "Traje de Santa Claus (rojo)",
+    "category": "santa",
+    "tags": [
+      "traje",
+      "santa",
+      "cinturon",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26417.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -349,7 +542,14 @@
   },
   {
     "slug": "navidad-26418",
-    "title": "navidad-26418",
+    "title": "Cinturón y botones de Santa",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "cinturón",
+      "botones",
+      "disfraz"
+    ],
     "mockup_url": "na/navidad-26418.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -361,7 +561,14 @@
   },
   {
     "slug": "navidad-26419",
-    "title": "navidad-26419",
+    "title": "Traje de duende (bastón)",
+    "category": "otros",
+    "tags": [
+      "duende",
+      "disfraz",
+      "traje",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26419.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -373,7 +580,14 @@
   },
   {
     "slug": "navidad-26420",
-    "title": "navidad-26420",
+    "title": "Traje de Santa con bebidas",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "traje",
+      "cinturon",
+      "bebidas"
+    ],
     "mockup_url": "na/navidad-26420.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -385,7 +599,14 @@
   },
   {
     "slug": "navidad-26421",
-    "title": "navidad-26421",
+    "title": "Feliz Navidad Santa",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "feliz navidad",
+      "barba",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26421.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -397,7 +618,13 @@
   },
   {
     "slug": "navidad-26422",
-    "title": "navidad-26422",
+    "title": "No me robes mi buena vibra",
+    "category": "tipografia",
+    "tags": [
+      "grinch",
+      "frase",
+      "buena vibra"
+    ],
     "mockup_url": "na/navidad-26422.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -409,7 +636,14 @@
   },
   {
     "slug": "navidad-26423",
-    "title": "navidad-26423",
+    "title": "Santa, muñeco y galleta",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "muñeco de nieve",
+      "galleta de jengibre",
+      "jersey"
+    ],
     "mockup_url": "na/navidad-26423.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -421,7 +655,14 @@
   },
   {
     "slug": "navidad-26424",
-    "title": "navidad-26424",
+    "title": "Feliz Navidad",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "letras",
+      "nordico",
+      "renos"
+    ],
     "mockup_url": "na/navidad-26424.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -433,7 +674,13 @@
   },
   {
     "slug": "navidad-26425",
-    "title": "navidad-26425",
+    "title": "Escudo de Superman",
+    "category": "otros",
+    "tags": [
+      "superman",
+      "superheroe",
+      "escudo"
+    ],
     "mockup_url": "na/navidad-26425.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -445,7 +692,14 @@
   },
   {
     "slug": "navidad-26426",
-    "title": "navidad-26426",
+    "title": "Batman navideño",
+    "category": "otros",
+    "tags": [
+      "batman",
+      "murcielago",
+      "renos",
+      "pixel"
+    ],
     "mockup_url": "na/navidad-26426.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -457,7 +711,13 @@
   },
   {
     "slug": "navidad-26427",
-    "title": "navidad-26427",
+    "title": "Iron Man navideño",
+    "category": "otros",
+    "tags": [
+      "iron man",
+      "superhéroe",
+      "patrón nórdico"
+    ],
     "mockup_url": "na/navidad-26427.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -469,7 +729,13 @@
   },
   {
     "slug": "navidad-26428",
-    "title": "navidad-26428",
+    "title": "Capitán América navideño",
+    "category": "otros",
+    "tags": [
+      "capitán américa",
+      "escudo",
+      "superhéroe"
+    ],
     "mockup_url": "na/navidad-26428.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -481,7 +747,14 @@
   },
   {
     "slug": "navidad-26429",
-    "title": "navidad-26429",
+    "title": "Casco mandaloriano",
+    "category": "otros",
+    "tags": [
+      "mandaloriano",
+      "casco",
+      "pixel art",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26429.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -493,7 +766,13 @@
   },
   {
     "slug": "navidad-26430",
-    "title": "navidad-26430",
+    "title": "Baby Yoda navideño",
+    "category": "otros",
+    "tags": [
+      "baby yoda",
+      "grogu",
+      "mandalorian"
+    ],
     "mockup_url": "na/navidad-26430.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -505,7 +784,13 @@
   },
   {
     "slug": "navidad-26431",
-    "title": "navidad-26431",
+    "title": "Grogu Feliz Navidad",
+    "category": "otros",
+    "tags": [
+      "grogu",
+      "baby yoda",
+      "mandaloriano"
+    ],
     "mockup_url": "na/navidad-26431.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -517,7 +802,14 @@
   },
   {
     "slug": "navidad-26432",
-    "title": "navidad-26432",
+    "title": "Cenefa de renos y abetos",
+    "category": "renos",
+    "tags": [
+      "renos",
+      "abetos",
+      "copos",
+      "cenefa"
+    ],
     "mockup_url": "na/navidad-26432.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -529,7 +821,13 @@
   },
   {
     "slug": "navidad-26433",
-    "title": "navidad-26433",
+    "title": "Spider-Man navideño",
+    "category": "otros",
+    "tags": [
+      "spiderman",
+      "superheroe",
+      "telaraña"
+    ],
     "mockup_url": "na/navidad-26433.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -541,7 +839,14 @@
   },
   {
     "slug": "navidad-26434",
-    "title": "navidad-26434",
+    "title": "El lado oscuro de la Navidad",
+    "category": "otros",
+    "tags": [
+      "darth vader",
+      "lado oscuro",
+      "star wars",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26434.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -553,7 +858,13 @@
   },
   {
     "slug": "navidad-26435",
-    "title": "navidad-26435",
+    "title": "Star Wars navideño",
+    "category": "otros",
+    "tags": [
+      "star wars",
+      "estrella de la muerte",
+      "pixel"
+    ],
     "mockup_url": "na/navidad-26435.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -565,7 +876,13 @@
   },
   {
     "slug": "navidad-26436",
-    "title": "navidad-26436",
+    "title": "Stormtrooper navideño",
+    "category": "otros",
+    "tags": [
+      "stormtrooper",
+      "star wars",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26436.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -577,7 +894,13 @@
   },
   {
     "slug": "navidad-26437",
-    "title": "navidad-26437",
+    "title": "Mickey estilo nórdico",
+    "category": "otros",
+    "tags": [
+      "mickey",
+      "campanas",
+      "nordico"
+    ],
     "mockup_url": "na/navidad-26437.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -589,7 +912,13 @@
   },
   {
     "slug": "navidad-26438",
-    "title": "navidad-26438",
+    "title": "Galleta de jengibre muérdeme",
+    "category": "otros",
+    "tags": [
+      "galleta de jengibre",
+      "humor",
+      "suéter navideño"
+    ],
     "mockup_url": "na/navidad-26438.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -601,7 +930,14 @@
   },
   {
     "slug": "navidad-26439",
-    "title": "navidad-26439",
+    "title": "Gafas de mago navideñas",
+    "category": "otros",
+    "tags": [
+      "mago",
+      "gafas",
+      "lechuza",
+      "patron"
+    ],
     "mockup_url": "na/navidad-26439.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -613,7 +949,14 @@
   },
   {
     "slug": "navidad-26440",
-    "title": "navidad-26440",
+    "title": "Renos apareándose",
+    "category": "renos",
+    "tags": [
+      "renos",
+      "humor",
+      "corazones",
+      "arboles"
+    ],
     "mockup_url": "na/navidad-26440.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -625,7 +968,13 @@
   },
   {
     "slug": "navidad-26441",
-    "title": "navidad-26441",
+    "title": "Salve Satán navideño",
+    "category": "tipografia",
+    "tags": [
+      "humor",
+      "patron punto",
+      "arboles"
+    ],
     "mockup_url": "na/navidad-26441.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -637,7 +986,14 @@
   },
   {
     "slug": "navidad-26443",
-    "title": "navidad-26443",
+    "title": "Te he pedido a Reyes Magos",
+    "category": "regalos",
+    "tags": [
+      "flork",
+      "reyes magos",
+      "regalo",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26443.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -649,7 +1005,14 @@
   },
   {
     "slug": "navidad-26444",
-    "title": "navidad-26444",
+    "title": "Así que me puse gordo",
+    "category": "tipografia",
+    "tags": [
+      "flork",
+      "humor",
+      "frase",
+      "baston de caramelo"
+    ],
     "mockup_url": "na/navidad-26444.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -661,7 +1024,14 @@
   },
   {
     "slug": "navidad-26445",
-    "title": "navidad-26445",
+    "title": "Feliz Navidad inmundo animal",
+    "category": "tipografia",
+    "tags": [
+      "flork",
+      "meme",
+      "frase",
+      "humor"
+    ],
     "mockup_url": "na/navidad-26445.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -673,7 +1043,14 @@
   },
   {
     "slug": "navidad-26446",
-    "title": "navidad-26446",
+    "title": "Flork 90, 60, revienta",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "meme",
+      "humor",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26446.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -685,7 +1062,14 @@
   },
   {
     "slug": "navidad-26447",
-    "title": "navidad-26447",
+    "title": "Ponche con piquete",
+    "category": "tipografia",
+    "tags": [
+      "flork",
+      "ponche",
+      "humor",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26447.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -697,7 +1081,14 @@
   },
   {
     "slug": "navidad-26448",
-    "title": "navidad-26448",
+    "title": "Para ti",
+    "category": "regalos",
+    "tags": [
+      "flork",
+      "regalo",
+      "meme",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26448.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -709,7 +1100,14 @@
   },
   {
     "slug": "navidad-26449",
-    "title": "navidad-26449",
+    "title": "Odio la Navidad",
+    "category": "otros",
+    "tags": [
+      "grinch",
+      "meme",
+      "flork",
+      "humor"
+    ],
     "mockup_url": "na/navidad-26449.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -721,7 +1119,14 @@
   },
   {
     "slug": "navidad-26450",
-    "title": "navidad-26450",
+    "title": "Para el arbolito",
+    "category": "arbol",
+    "tags": [
+      "flork",
+      "esfera",
+      "arbolito",
+      "meme"
+    ],
     "mockup_url": "na/navidad-26450.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -733,7 +1138,14 @@
   },
   {
     "slug": "navidad-26451",
-    "title": "navidad-26451",
+    "title": "Papá Noel Ho Ho Ho",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "papa noel",
+      "ho ho ho",
+      "copos"
+    ],
     "mockup_url": "na/navidad-26451.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -745,7 +1157,14 @@
   },
   {
     "slug": "navidad-26452",
-    "title": "navidad-26452",
+    "title": "Flork con diadema de árbol",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "diadema",
+      "arbol de navidad",
+      "meme"
+    ],
     "mockup_url": "na/navidad-26452.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -757,7 +1176,14 @@
   },
   {
     "slug": "navidad-26453",
-    "title": "navidad-26453",
+    "title": "Paz, Amor y Felicidad",
+    "category": "angeles",
+    "tags": [
+      "flork",
+      "ángel",
+      "frase",
+      "deseos"
+    ],
     "mockup_url": "na/navidad-26453.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -769,7 +1195,14 @@
   },
   {
     "slug": "navidad-26454",
-    "title": "navidad-26454",
+    "title": "Flork que brille tu luz",
+    "category": "estrellas",
+    "tags": [
+      "flork",
+      "estrella",
+      "frase",
+      "meme"
+    ],
     "mockup_url": "na/navidad-26454.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -781,7 +1214,14 @@
   },
   {
     "slug": "navidad-26455",
-    "title": "navidad-26455",
+    "title": "Flork huele a felicidad",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "meme",
+      "frase",
+      "felicidad"
+    ],
     "mockup_url": "na/navidad-26455.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -793,7 +1233,14 @@
   },
   {
     "slug": "navidad-26456",
-    "title": "navidad-26456",
+    "title": "Yo solo vine por los terrenos",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "meme",
+      "humor",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26456.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -805,7 +1252,14 @@
   },
   {
     "slug": "navidad-26457",
-    "title": "navidad-26457",
+    "title": "No tía, no tengo novio",
+    "category": "familia",
+    "tags": [
+      "flork",
+      "meme",
+      "humor",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26457.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -817,7 +1271,13 @@
   },
   {
     "slug": "navidad-26458",
-    "title": "navidad-26458",
+    "title": "Y mi regalo",
+    "category": "regalos",
+    "tags": [
+      "flork",
+      "regalo",
+      "meme"
+    ],
     "mockup_url": "na/navidad-26458.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -829,7 +1289,13 @@
   },
   {
     "slug": "navidad-26459",
-    "title": "navidad-26459",
+    "title": "Vete envolviendo que te pedí",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "meme",
+      "caramelo"
+    ],
     "mockup_url": "na/navidad-26459.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -841,7 +1307,14 @@
   },
   {
     "slug": "navidad-26460",
-    "title": "navidad-26460",
+    "title": "Flork Feliz Navidad",
+    "category": "arbol",
+    "tags": [
+      "flork",
+      "arbol",
+      "regalos",
+      "meme"
+    ],
     "mockup_url": "na/navidad-26460.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -853,7 +1326,13 @@
   },
   {
     "slug": "navidad-26464",
-    "title": "navidad-26464",
+    "title": "Esfera Feliz Navidad",
+    "category": "tipografia",
+    "tags": [
+      "esfera",
+      "adorno",
+      "feliz navidad"
+    ],
     "mockup_url": "na/navidad-26464.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -865,7 +1344,14 @@
   },
   {
     "slug": "navidad-26465",
-    "title": "navidad-26465",
+    "title": "Noche de paz",
+    "category": "nacimiento",
+    "tags": [
+      "nacimiento",
+      "pesebre",
+      "sagrada familia",
+      "noche de paz"
+    ],
     "mockup_url": "na/navidad-26465.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -877,7 +1363,13 @@
   },
   {
     "slug": "navidad-26466",
-    "title": "navidad-26466",
+    "title": "Corona Felices Fiestas",
+    "category": "tipografia",
+    "tags": [
+      "felices fiestas",
+      "corona",
+      "poinsettia"
+    ],
     "mockup_url": "na/navidad-26466.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -889,7 +1381,14 @@
   },
   {
     "slug": "navidad-26467",
-    "title": "navidad-26467",
+    "title": "Árbol con esferas",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "esferas",
+      "estrella",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26467.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -901,7 +1400,13 @@
   },
   {
     "slug": "navidad-26468",
-    "title": "navidad-26468",
+    "title": "Dulce Navidad",
+    "category": "regalos",
+    "tags": [
+      "calcetines",
+      "botas navideñas",
+      "dulce navidad"
+    ],
     "mockup_url": "na/navidad-26468.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -913,7 +1418,13 @@
   },
   {
     "slug": "navidad-26469",
-    "title": "navidad-26469",
+    "title": "Santa pidiendo silencio",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "jo jo jo",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26469.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -925,7 +1436,14 @@
   },
   {
     "slug": "navidad-26646",
-    "title": "navidad-26646",
+    "title": "Familia Navidad 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "gorro de santa",
+      "regalos",
+      "letras"
+    ],
     "mockup_url": "na/navidad-26646.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -937,7 +1455,13 @@
   },
   {
     "slug": "navidad-26647",
-    "title": "navidad-26647",
+    "title": "Familia Navideña 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "gorro de santa",
+      "2026"
+    ],
     "mockup_url": "na/navidad-26647.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -949,7 +1473,13 @@
   },
   {
     "slug": "navidad-26648",
-    "title": "navidad-26648",
+    "title": "Familia navideña 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "luces",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-26648.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -961,7 +1491,13 @@
   },
   {
     "slug": "navidad-26649",
-    "title": "navidad-26649",
+    "title": "Familia 2026 en camiseta",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "2026",
+      "estrellas"
+    ],
     "mockup_url": "na/navidad-26649.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -973,7 +1509,13 @@
   },
   {
     "slug": "navidad-26650",
-    "title": "navidad-26650",
+    "title": "Familia en Navidad 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "luces",
+      "reno"
+    ],
     "mockup_url": "na/navidad-26650.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -985,7 +1527,14 @@
   },
   {
     "slug": "navidad-26651",
-    "title": "navidad-26651",
+    "title": "Familia 2026 con luces",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "2026",
+      "luces",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26651.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -997,7 +1546,14 @@
   },
   {
     "slug": "navidad-26652",
-    "title": "navidad-26652",
+    "title": "Familia 2026 con bastones",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "gorro de santa",
+      "bastones de caramelo",
+      "recuerdos"
+    ],
     "mockup_url": "na/navidad-26652.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1009,7 +1565,13 @@
   },
   {
     "slug": "navidad-26653",
-    "title": "navidad-26653",
+    "title": "Somos familia 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "luces",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-26653.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1021,7 +1583,13 @@
   },
   {
     "slug": "navidad-26654",
-    "title": "navidad-26654",
+    "title": "Familia 2026 con caramelo",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "gorro de santa",
+      "bastones de caramelo"
+    ],
     "mockup_url": "na/navidad-26654.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1033,7 +1601,14 @@
   },
   {
     "slug": "navidad-26656",
-    "title": "navidad-26656",
+    "title": "Chimenea con regalos",
+    "category": "regalos",
+    "tags": [
+      "chimenea",
+      "calcetines",
+      "regalos",
+      "fuego"
+    ],
     "mockup_url": "na/navidad-26656.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1045,7 +1620,14 @@
   },
   {
     "slug": "navidad-26657",
-    "title": "navidad-26657",
+    "title": "Feliz Navidad con astas",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "tipografia",
+      "astas",
+      "muerdago"
+    ],
     "mockup_url": "na/navidad-26657.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1057,7 +1639,14 @@
   },
   {
     "slug": "navidad-26658",
-    "title": "navidad-26658",
+    "title": "Jo Jo Jo Santa Reno Elfo",
+    "category": "tipografia",
+    "tags": [
+      "jo jo jo",
+      "santa",
+      "reno",
+      "elfo"
+    ],
     "mockup_url": "na/navidad-26658.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1069,7 +1658,14 @@
   },
   {
     "slug": "navidad-26659",
-    "title": "navidad-26659",
+    "title": "Feliz Navidad con adornos",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "adornos",
+      "tipografia",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26659.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1081,7 +1677,13 @@
   },
   {
     "slug": "navidad-26660",
-    "title": "navidad-26660",
+    "title": "Calcetines en guirnalda",
+    "category": "otros",
+    "tags": [
+      "calcetines",
+      "guirnalda",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26660.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1093,7 +1695,14 @@
   },
   {
     "slug": "navidad-26661",
-    "title": "navidad-26661",
+    "title": "Regalo mágico con estrellas",
+    "category": "regalos",
+    "tags": [
+      "regalo",
+      "estrellas",
+      "magia",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26661.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1105,7 +1714,13 @@
   },
   {
     "slug": "navidad-26662",
-    "title": "navidad-26662",
+    "title": "Feliz Navidad y brindis",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "brindis",
+      "celebracion"
+    ],
     "mockup_url": "na/navidad-26662.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1117,7 +1732,13 @@
   },
   {
     "slug": "navidad-26663",
-    "title": "navidad-26663",
+    "title": "Feliz Navidad con lazo",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "lazo",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26663.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1129,7 +1750,14 @@
   },
   {
     "slug": "navidad-26664",
-    "title": "navidad-26664",
+    "title": "Árbol de gatitos",
+    "category": "animales",
+    "tags": [
+      "gatos",
+      "gatitos",
+      "arbol",
+      "mascotas"
+    ],
     "mockup_url": "na/navidad-26664.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1141,7 +1769,13 @@
   },
   {
     "slug": "navidad-26665",
-    "title": "navidad-26665",
+    "title": "Santa, reno y muñeco de nieve",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "reno",
+      "muñeco de nieve"
+    ],
     "mockup_url": "na/navidad-26665.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1153,7 +1787,14 @@
   },
   {
     "slug": "navidad-26666",
-    "title": "navidad-26666",
+    "title": "Guirnalda de crochet",
+    "category": "otros",
+    "tags": [
+      "crochet",
+      "ganchillo",
+      "adornos",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26666.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1165,7 +1806,14 @@
   },
   {
     "slug": "navidad-26667",
-    "title": "navidad-26667",
+    "title": "Lazo rojo con esferas",
+    "category": "otros",
+    "tags": [
+      "lazo",
+      "moño",
+      "esferas",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26667.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1177,7 +1825,14 @@
   },
   {
     "slug": "navidad-26668",
-    "title": "navidad-26668",
+    "title": "Regalos y adornos tejidos",
+    "category": "regalos",
+    "tags": [
+      "regalos",
+      "tejido",
+      "adornos",
+      "lazos"
+    ],
     "mockup_url": "na/navidad-26668.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1189,7 +1844,14 @@
   },
   {
     "slug": "navidad-26669",
-    "title": "navidad-26669",
+    "title": "Árbol decorado con regalos",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "regalos",
+      "estrella",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26669.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1201,7 +1863,14 @@
   },
   {
     "slug": "navidad-26670",
-    "title": "navidad-26670",
+    "title": "Arco y regalos de crochet",
+    "category": "regalos",
+    "tags": [
+      "crochet",
+      "guirnalda",
+      "regalos",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26670.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1213,7 +1882,13 @@
   },
   {
     "slug": "navidad-26671",
-    "title": "navidad-26671",
+    "title": "Cascanueces con regalos",
+    "category": "otros",
+    "tags": [
+      "cascanueces",
+      "regalos",
+      "tambor"
+    ],
     "mockup_url": "na/navidad-26671.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1225,7 +1900,13 @@
   },
   {
     "slug": "navidad-26672",
-    "title": "navidad-26672",
+    "title": "Casita de jengibre",
+    "category": "otros",
+    "tags": [
+      "casa de jengibre",
+      "dulces",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26672.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1237,7 +1918,14 @@
   },
   {
     "slug": "navidad-26673",
-    "title": "navidad-26673",
+    "title": "Elfa abrazando reno",
+    "category": "renos",
+    "tags": [
+      "elfa",
+      "reno",
+      "duende",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26673.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1249,7 +1937,14 @@
   },
   {
     "slug": "navidad-26674",
-    "title": "navidad-26674",
+    "title": "Santa en trineo con renos",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "trineo",
+      "renos",
+      "crochet"
+    ],
     "mockup_url": "na/navidad-26674.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1261,7 +1956,14 @@
   },
   {
     "slug": "navidad-26675",
-    "title": "navidad-26675",
+    "title": "Modo Navidad activado",
+    "category": "tipografia",
+    "tags": [
+      "modo navidad",
+      "frase",
+      "navidad",
+      "activado"
+    ],
     "mockup_url": "na/navidad-26675.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1273,7 +1975,13 @@
   },
   {
     "slug": "navidad-26676",
-    "title": "navidad-26676",
+    "title": "Muñeco de jengibre tejido",
+    "category": "otros",
+    "tags": [
+      "muñeco de jengibre",
+      "crochet",
+      "galleta"
+    ],
     "mockup_url": "na/navidad-26676.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1285,7 +1993,14 @@
   },
   {
     "slug": "navidad-26677",
-    "title": "navidad-26677",
+    "title": "Guirnalda de jengibre",
+    "category": "otros",
+    "tags": [
+      "galletas",
+      "jengibre",
+      "guirnalda",
+      "bordado"
+    ],
     "mockup_url": "na/navidad-26677.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1297,7 +2012,14 @@
   },
   {
     "slug": "navidad-26678",
-    "title": "navidad-26678",
+    "title": "Velas y adornos de crochet",
+    "category": "otros",
+    "tags": [
+      "velas",
+      "crochet",
+      "adornos",
+      "lazo"
+    ],
     "mockup_url": "na/navidad-26678.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1309,7 +2031,14 @@
   },
   {
     "slug": "navidad-26679",
-    "title": "navidad-26679",
+    "title": "Puerta tejida con corona",
+    "category": "otros",
+    "tags": [
+      "puerta",
+      "corona",
+      "regalos",
+      "crochet"
+    ],
     "mockup_url": "na/navidad-26679.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1321,7 +2050,14 @@
   },
   {
     "slug": "navidad-26680",
-    "title": "navidad-26680",
+    "title": "Regalos y campanas tejidos",
+    "category": "regalos",
+    "tags": [
+      "regalos",
+      "campanas",
+      "crochet",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26680.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1333,7 +2069,14 @@
   },
   {
     "slug": "navidad-26681",
-    "title": "navidad-26681",
+    "title": "Guirnalda de crochet (adornos)",
+    "category": "otros",
+    "tags": [
+      "guirnalda",
+      "crochet",
+      "adornos",
+      "lazo"
+    ],
     "mockup_url": "na/navidad-26681.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1345,7 +2088,14 @@
   },
   {
     "slug": "navidad-26682",
-    "title": "navidad-26682",
+    "title": "Árbol tejido con regalos",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "tejido",
+      "crochet",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26682.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1357,7 +2107,13 @@
   },
   {
     "slug": "navidad-26683",
-    "title": "navidad-26683",
+    "title": "Santa leyendo en sillón",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "libro",
+      "sillón"
+    ],
     "mockup_url": "na/navidad-26683.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1369,7 +2125,14 @@
   },
   {
     "slug": "navidad-26684",
-    "title": "navidad-26684",
+    "title": "Corona Feliz Navidad",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "corona",
+      "lazo",
+      "bordado"
+    ],
     "mockup_url": "na/navidad-26684.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1381,7 +2144,14 @@
   },
   {
     "slug": "navidad-26685",
-    "title": "navidad-26685",
+    "title": "Árbol de paz y amor",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "esferas",
+      "adornos",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26685.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1393,7 +2163,14 @@
   },
   {
     "slug": "navidad-26687",
-    "title": "navidad-26687",
+    "title": "Hola 2027 Feliz Año Nuevo",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "dorado",
+      "estrellas"
+    ],
     "mockup_url": "na/navidad-26687.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1405,7 +2182,14 @@
   },
   {
     "slug": "navidad-26688",
-    "title": "navidad-26688",
+    "title": "Feliz Año Nuevo perrito",
+    "category": "animales",
+    "tags": [
+      "perro",
+      "feliz año nuevo",
+      "dorado",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26688.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1417,7 +2201,14 @@
   },
   {
     "slug": "navidad-26689",
-    "title": "navidad-26689",
+    "title": "Saludo 2027 en letras doradas",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "dorado",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26689.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1429,7 +2220,14 @@
   },
   {
     "slug": "navidad-26690",
-    "title": "navidad-26690",
+    "title": "Mickey Año Nuevo 2027",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "castillo",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26690.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1441,7 +2239,14 @@
   },
   {
     "slug": "navidad-26691",
-    "title": "navidad-26691",
+    "title": "Dólar dorado de Año Nuevo",
+    "category": "otros",
+    "tags": [
+      "año nuevo",
+      "dinero",
+      "dólar",
+      "billetes"
+    ],
     "mockup_url": "na/navidad-26691.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1453,7 +2258,13 @@
   },
   {
     "slug": "navidad-26692",
-    "title": "navidad-26692",
+    "title": "Feliz Año Nuevo 2027",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26692.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1465,7 +2276,14 @@
   },
   {
     "slug": "navidad-26693",
-    "title": "navidad-26693",
+    "title": "Hola 2027 en percha",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "letras",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26693.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1477,7 +2295,13 @@
   },
   {
     "slug": "navidad-26694",
-    "title": "navidad-26694",
+    "title": "Feliz Feliz Feliz Año Nuevo",
+    "category": "tipografia",
+    "tags": [
+      "feliz año nuevo",
+      "dorado",
+      "tipografia"
+    ],
     "mockup_url": "na/navidad-26694.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1489,7 +2313,14 @@
   },
   {
     "slug": "navidad-26695",
-    "title": "navidad-26695",
+    "title": "Feliz Año Nuevo 2027 (percha)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "dorado",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26695.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1501,7 +2332,14 @@
   },
   {
     "slug": "navidad-26696",
-    "title": "navidad-26696",
+    "title": "Eso dejémoslo para enero",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "playa",
+      "humor",
+      "verano"
+    ],
     "mockup_url": "na/navidad-26696.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1513,7 +2351,14 @@
   },
   {
     "slug": "navidad-26697",
-    "title": "navidad-26697",
+    "title": "Feliz Año Nuevo con copas",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "copas",
+      "brindis",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26697.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1525,7 +2370,14 @@
   },
   {
     "slug": "navidad-26698",
-    "title": "navidad-26698",
+    "title": "Gato con gafas de sol",
+    "category": "animales",
+    "tags": [
+      "gato",
+      "año nuevo",
+      "brindis",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26698.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1537,7 +2389,14 @@
   },
   {
     "slug": "navidad-26699",
-    "title": "navidad-26699",
+    "title": "Copas de champán 2027",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "champán",
+      "2027",
+      "brindis"
+    ],
     "mockup_url": "na/navidad-26699.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1549,7 +2408,13 @@
   },
   {
     "slug": "navidad-26700",
-    "title": "navidad-26700",
+    "title": "Feliz Año Nuevo",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "dorado",
+      "letras"
+    ],
     "mockup_url": "na/navidad-26700.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1561,7 +2426,14 @@
   },
   {
     "slug": "navidad-26701",
-    "title": "navidad-26701",
+    "title": "Hola 2027 con árbol",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "arbol",
+      "estrellas"
+    ],
     "mockup_url": "na/navidad-26701.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1573,7 +2445,14 @@
   },
   {
     "slug": "navidad-26702",
-    "title": "navidad-26702",
+    "title": "Copas doradas de champán",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "brindis",
+      "copas",
+      "champán"
+    ],
     "mockup_url": "na/navidad-26702.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1585,7 +2464,14 @@
   },
   {
     "slug": "navidad-26703",
-    "title": "navidad-26703",
+    "title": "Feliz Año Nuevo 2027 (sello)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "dorado",
+      "estrellas"
+    ],
     "mockup_url": "na/navidad-26703.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1597,7 +2483,14 @@
   },
   {
     "slug": "navidad-26704",
-    "title": "navidad-26704",
+    "title": "Capibara Feliz Año Nuevo",
+    "category": "animales",
+    "tags": [
+      "capibara",
+      "año nuevo",
+      "reloj",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26704.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1609,7 +2502,13 @@
   },
   {
     "slug": "navidad-26705",
-    "title": "navidad-26705",
+    "title": "Feliz Año Nuevo (cohetes)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "fuegos artificiales",
+      "cohetes"
+    ],
     "mockup_url": "na/navidad-26705.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1621,7 +2520,14 @@
   },
   {
     "slug": "navidad-26706",
-    "title": "navidad-26706",
+    "title": "Flork feliz año nuevo",
+    "category": "otros",
+    "tags": [
+      "flork",
+      "año nuevo",
+      "champan",
+      "brindis"
+    ],
     "mockup_url": "na/navidad-26706.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1633,7 +2539,13 @@
   },
   {
     "slug": "navidad-26708",
-    "title": "navidad-26708",
+    "title": "Familia Feliz Año",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "feliz año",
+      "año nuevo"
+    ],
     "mockup_url": "na/navidad-26708.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1645,7 +2557,14 @@
   },
   {
     "slug": "navidad-26709",
-    "title": "navidad-26709",
+    "title": "Unicornio Feliz Año Nuevo",
+    "category": "animales",
+    "tags": [
+      "unicornio",
+      "feliz año nuevo",
+      "dorado",
+      "fiesta"
+    ],
     "mockup_url": "na/navidad-26709.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1657,7 +2576,14 @@
   },
   {
     "slug": "navidad-26710",
-    "title": "navidad-26710",
+    "title": "Feliz Año Nuevo 2027 (dorado)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "globos",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26710.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1669,7 +2595,14 @@
   },
   {
     "slug": "navidad-26711",
-    "title": "navidad-26711",
+    "title": "Feliz Año Nuevo 2027 (lazo)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "bola disco",
+      "lazo"
+    ],
     "mockup_url": "na/navidad-26711.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1681,7 +2614,14 @@
   },
   {
     "slug": "navidad-26712",
-    "title": "navidad-26712",
+    "title": "Feliz Año Nuevo 2027 (negro)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "fiesta",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26712.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1693,7 +2633,14 @@
   },
   {
     "slug": "navidad-26713",
-    "title": "navidad-26713",
+    "title": "Este año sí entro al gym",
+    "category": "otros",
+    "tags": [
+      "esqueleto",
+      "gimnasio",
+      "pesas",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26713.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1705,7 +2652,14 @@
   },
   {
     "slug": "navidad-26714",
-    "title": "navidad-26714",
+    "title": "Perro Cheems con sombrero",
+    "category": "animales",
+    "tags": [
+      "cheems",
+      "perro",
+      "año nuevo",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26714.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1717,7 +2671,14 @@
   },
   {
     "slug": "navidad-26715",
-    "title": "navidad-26715",
+    "title": "Feliz Año Nuevo con Minnie",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "brindis",
+      "copas",
+      "fuegos artificiales"
+    ],
     "mockup_url": "na/navidad-26715.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1729,7 +2690,14 @@
   },
   {
     "slug": "navidad-26716",
-    "title": "navidad-26716",
+    "title": "Feliz Año Nuevo 2027 (rosa)",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "lazo",
+      "corazones"
+    ],
     "mockup_url": "na/navidad-26716.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1741,7 +2709,14 @@
   },
   {
     "slug": "navidad-26717",
-    "title": "navidad-26717",
+    "title": "Año 2027 con bola de discoteca",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "2027",
+      "fiesta",
+      "dorado"
+    ],
     "mockup_url": "na/navidad-26717.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1753,7 +2728,14 @@
   },
   {
     "slug": "navidad-26720",
-    "title": "navidad-26720",
+    "title": "Cada día es una oportunidad",
+    "category": "animales",
+    "tags": [
+      "gatos",
+      "flores",
+      "calendario",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26720.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1765,7 +2747,14 @@
   },
   {
     "slug": "navidad-26721",
-    "title": "navidad-26721",
+    "title": "Tú Puedes",
+    "category": "animales",
+    "tags": [
+      "tortuga",
+      "frase motivacional",
+      "calendario",
+      "girasoles"
+    ],
     "mockup_url": "na/navidad-26721.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1777,7 +2766,14 @@
   },
   {
     "slug": "navidad-26722",
-    "title": "navidad-26722",
+    "title": "Snoopy y calendario 2027",
+    "category": "animales",
+    "tags": [
+      "snoopy",
+      "calendario",
+      "woodstock",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26722.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1789,7 +2785,13 @@
   },
   {
     "slug": "navidad-26723",
-    "title": "navidad-26723",
+    "title": "Calendario 2027 Machu Picchu",
+    "category": "otros",
+    "tags": [
+      "calendario 2027",
+      "machu picchu",
+      "peru"
+    ],
     "mockup_url": "na/navidad-26723.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1801,7 +2803,14 @@
   },
   {
     "slug": "navidad-26724",
-    "title": "navidad-26724",
+    "title": "Todo estará bien",
+    "category": "animales",
+    "tags": [
+      "perro",
+      "calendario",
+      "girasoles",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26724.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1813,7 +2822,14 @@
   },
   {
     "slug": "navidad-26725",
-    "title": "navidad-26725",
+    "title": "Hello Kitty con calendario",
+    "category": "animales",
+    "tags": [
+      "gatita",
+      "calendario",
+      "flores",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26725.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1825,7 +2841,14 @@
   },
   {
     "slug": "navidad-26726",
-    "title": "navidad-26726",
+    "title": "Perro y gatito con flores",
+    "category": "animales",
+    "tags": [
+      "perro",
+      "gato",
+      "calendario",
+      "flores"
+    ],
     "mockup_url": "na/navidad-26726.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1837,7 +2860,14 @@
   },
   {
     "slug": "navidad-26727",
-    "title": "navidad-26727",
+    "title": "Tú puedes",
+    "category": "animales",
+    "tags": [
+      "gatita",
+      "calendario",
+      "corazones",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26727.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1849,7 +2879,14 @@
   },
   {
     "slug": "navidad-26728",
-    "title": "navidad-26728",
+    "title": "Calendario Año Nuevo 2027",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "año nuevo",
+      "dorado",
+      "reloj"
+    ],
     "mockup_url": "na/navidad-26728.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1861,7 +2898,14 @@
   },
   {
     "slug": "navidad-26729",
-    "title": "navidad-26729",
+    "title": "Snoopy buen día",
+    "category": "animales",
+    "tags": [
+      "snoopy",
+      "calendario",
+      "cafe",
+      "buen dia"
+    ],
     "mockup_url": "na/navidad-26729.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1873,7 +2917,13 @@
   },
   {
     "slug": "navidad-26744",
-    "title": "navidad-26744",
+    "title": "Patricio calendario 2027",
+    "category": "otros",
+    "tags": [
+      "patricio estrella",
+      "calendario 2027",
+      "bob esponja"
+    ],
     "mockup_url": "na/navidad-26744.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1885,7 +2935,13 @@
   },
   {
     "slug": "navidad-26745",
-    "title": "navidad-26745",
+    "title": "Bombón con calendario 2027",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "bombón",
+      "caricatura"
+    ],
     "mockup_url": "na/navidad-26745.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1897,7 +2953,13 @@
   },
   {
     "slug": "navidad-26746",
-    "title": "navidad-26746",
+    "title": "Calendario Bellota 2027",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "bellota",
+      "2027"
+    ],
     "mockup_url": "na/navidad-26746.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1909,7 +2971,13 @@
   },
   {
     "slug": "navidad-26747",
-    "title": "navidad-26747",
+    "title": "Calendario Bob Esponja 2027",
+    "category": "otros",
+    "tags": [
+      "bob esponja",
+      "calendario",
+      "infantil"
+    ],
     "mockup_url": "na/navidad-26747.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1921,7 +2989,13 @@
   },
   {
     "slug": "navidad-26748",
-    "title": "navidad-26748",
+    "title": "Chicas Superpoderosas 2027",
+    "category": "otros",
+    "tags": [
+      "chicas superpoderosas",
+      "calendario",
+      "2027"
+    ],
     "mockup_url": "na/navidad-26748.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1933,7 +3007,14 @@
   },
   {
     "slug": "navidad-26749",
-    "title": "navidad-26749",
+    "title": "Burbuja y calendario 2027",
+    "category": "otros",
+    "tags": [
+      "burbuja",
+      "calendario",
+      "chicas superpoderosas",
+      "dibujos"
+    ],
     "mockup_url": "na/navidad-26749.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1945,7 +3026,14 @@
   },
   {
     "slug": "navidad-26750",
-    "title": "navidad-26750",
+    "title": "Don Cangrejo calendario 2027",
+    "category": "otros",
+    "tags": [
+      "don cangrejo",
+      "calendario",
+      "dinero",
+      "bob esponja"
+    ],
     "mockup_url": "na/navidad-26750.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1957,7 +3045,13 @@
   },
   {
     "slug": "navidad-26751",
-    "title": "navidad-26751",
+    "title": "Calamardo y calendario 2027",
+    "category": "otros",
+    "tags": [
+      "calamardo",
+      "calendario",
+      "bob esponja"
+    ],
     "mockup_url": "na/navidad-26751.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1969,7 +3063,13 @@
   },
   {
     "slug": "navidad-26887",
-    "title": "navidad-26887",
+    "title": "Team Hallacas Yo Amarro",
+    "category": "tipografia",
+    "tags": [
+      "hallacas",
+      "frase",
+      "venezuela"
+    ],
     "mockup_url": "na/navidad-26887.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1981,7 +3081,13 @@
   },
   {
     "slug": "navidad-26888",
-    "title": "navidad-26888",
+    "title": "Team Hallacas Yo Pongo Música",
+    "category": "tipografia",
+    "tags": [
+      "hallacas",
+      "gaitas",
+      "musica"
+    ],
     "mockup_url": "na/navidad-26888.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -1993,7 +3099,14 @@
   },
   {
     "slug": "navidad-26889",
-    "title": "navidad-26889",
+    "title": "Team Hallacas: La Masa",
+    "category": "familia",
+    "tags": [
+      "hallacas",
+      "masa",
+      "comida",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26889.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2005,7 +3118,13 @@
   },
   {
     "slug": "navidad-26890",
-    "title": "navidad-26890",
+    "title": "Team Hallacas Relleno",
+    "category": "tipografia",
+    "tags": [
+      "hallacas",
+      "comida navideña",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26890.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2017,7 +3136,13 @@
   },
   {
     "slug": "navidad-26891",
-    "title": "navidad-26891",
+    "title": "Team Hallacas Yo Las Cocino",
+    "category": "tipografia",
+    "tags": [
+      "hallacas",
+      "comida",
+      "cocina"
+    ],
     "mockup_url": "na/navidad-26891.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2029,7 +3154,13 @@
   },
   {
     "slug": "navidad-26892",
-    "title": "navidad-26892",
+    "title": "Team Hallacas el Guiso",
+    "category": "familia",
+    "tags": [
+      "hallacas",
+      "guiso",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26892.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2041,7 +3172,14 @@
   },
   {
     "slug": "navidad-26893",
-    "title": "navidad-26893",
+    "title": "Team Hallacas Yo Lavo Hojas",
+    "category": "tipografia",
+    "tags": [
+      "hallacas",
+      "venezuela",
+      "hojas",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26893.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2053,7 +3191,14 @@
   },
   {
     "slug": "navidad-26894",
-    "title": "navidad-26894",
+    "title": "Team Hallacas Traguitos",
+    "category": "tipografia",
+    "tags": [
+      "hallaca",
+      "venezuela",
+      "bebidas",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26894.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2065,7 +3210,14 @@
   },
   {
     "slug": "navidad-26896",
-    "title": "navidad-26896",
+    "title": "Tú puedes lograr grandes cosas",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "motivacion",
+      "frase",
+      "oficina"
+    ],
     "mockup_url": "na/navidad-26896.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2077,7 +3229,13 @@
   },
   {
     "slug": "navidad-26897",
-    "title": "navidad-26897",
+    "title": "Mujer policía con pulgar",
+    "category": "otros",
+    "tags": [
+      "policía",
+      "calendario",
+      "motivación"
+    ],
     "mockup_url": "na/navidad-26897.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2089,7 +3247,14 @@
   },
   {
     "slug": "navidad-26898",
-    "title": "navidad-26898",
+    "title": "Música Construye Sueños",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "musica",
+      "guitarra",
+      "cantante"
+    ],
     "mockup_url": "na/navidad-26898.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2101,7 +3266,14 @@
   },
   {
     "slug": "navidad-26899",
-    "title": "navidad-26899",
+    "title": "Médico con bata y pulgar",
+    "category": "otros",
+    "tags": [
+      "médico",
+      "doctor",
+      "calendario",
+      "motivación"
+    ],
     "mockup_url": "na/navidad-26899.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2113,7 +3285,13 @@
   },
   {
     "slug": "navidad-26900",
-    "title": "navidad-26900",
+    "title": "Una sonrisa cambia el mundo",
+    "category": "otros",
+    "tags": [
+      "dentista",
+      "sonrisa",
+      "calendario"
+    ],
     "mockup_url": "na/navidad-26900.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2125,7 +3303,14 @@
   },
   {
     "slug": "navidad-26901",
-    "title": "navidad-26901",
+    "title": "Abogado con balanza",
+    "category": "otros",
+    "tags": [
+      "abogado",
+      "calendario",
+      "justicia",
+      "motivacional"
+    ],
     "mockup_url": "na/navidad-26901.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2137,7 +3322,13 @@
   },
   {
     "slug": "navidad-26902",
-    "title": "navidad-26902",
+    "title": "Tú puedes hacer grandes cosas",
+    "category": "tipografia",
+    "tags": [
+      "doctora",
+      "motivacion",
+      "calendario"
+    ],
     "mockup_url": "na/navidad-26902.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2149,7 +3340,13 @@
   },
   {
     "slug": "navidad-26903",
-    "title": "navidad-26903",
+    "title": "Diseñar un mejor mañana",
+    "category": "otros",
+    "tags": [
+      "arquitecta",
+      "calendario",
+      "construcción"
+    ],
     "mockup_url": "na/navidad-26903.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2161,7 +3358,14 @@
   },
   {
     "slug": "navidad-26904",
-    "title": "navidad-26904",
+    "title": "Odontólogo en su escritorio",
+    "category": "otros",
+    "tags": [
+      "dentista",
+      "diente",
+      "calendario",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26904.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2173,7 +3377,13 @@
   },
   {
     "slug": "navidad-26905",
-    "title": "navidad-26905",
+    "title": "Puedes lograr grandes cosas",
+    "category": "otros",
+    "tags": [
+      "calendario",
+      "profesora",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26905.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2185,7 +3395,14 @@
   },
   {
     "slug": "navidad-26930",
-    "title": "navidad-26930",
+    "title": "Santa sentado en regalo",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "regalo",
+      "brillos",
+      "copos"
+    ],
     "mockup_url": "na/navidad-26930.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2197,7 +3414,14 @@
   },
   {
     "slug": "navidad-26931",
-    "title": "navidad-26931",
+    "title": "Villancicos tradicionales",
+    "category": "otros",
+    "tags": [
+      "villancicos",
+      "tradiciones",
+      "nacimiento",
+      "santa"
+    ],
     "mockup_url": "na/navidad-26931.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2209,7 +3433,14 @@
   },
   {
     "slug": "navidad-26932",
-    "title": "navidad-26932",
+    "title": "Familia de muñecos de nieve",
+    "category": "familia",
+    "tags": [
+      "muñeco de nieve",
+      "familia",
+      "invierno",
+      "2026"
+    ],
     "mockup_url": "na/navidad-26932.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2221,7 +3452,13 @@
   },
   {
     "slug": "navidad-26933",
-    "title": "navidad-26933",
+    "title": "Árbol con angelitos",
+    "category": "arbol",
+    "tags": [
+      "árbol de navidad",
+      "ángeles",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26933.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2233,7 +3470,13 @@
   },
   {
     "slug": "navidad-26934",
-    "title": "navidad-26934",
+    "title": "Ho ho ho con gorro",
+    "category": "tipografia",
+    "tags": [
+      "ho ho ho",
+      "gorro",
+      "santa"
+    ],
     "mockup_url": "na/navidad-26934.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2245,7 +3488,13 @@
   },
   {
     "slug": "navidad-26935",
-    "title": "navidad-26935",
+    "title": "Mi Burrito Sabanero",
+    "category": "animales",
+    "tags": [
+      "burrito sabanero",
+      "villancico",
+      "luces"
+    ],
     "mockup_url": "na/navidad-26935.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2257,7 +3506,13 @@
   },
   {
     "slug": "navidad-26936",
-    "title": "navidad-26936",
+    "title": "Santa saliendo con regalo",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "regalo",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26936.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2269,7 +3524,14 @@
   },
   {
     "slug": "navidad-26937",
-    "title": "navidad-26937",
+    "title": "Santa con lazo y Ho Ho Ho",
+    "category": "santa",
+    "tags": [
+      "papa noel",
+      "santa",
+      "ho ho ho",
+      "tejido"
+    ],
     "mockup_url": "na/navidad-26937.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2281,7 +3543,14 @@
   },
   {
     "slug": "navidad-26938",
-    "title": "navidad-26938",
+    "title": "Santa guiñando el ojo",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "feliz navidad",
+      "crochet",
+      "letras"
+    ],
     "mockup_url": "na/navidad-26938.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2293,7 +3562,13 @@
   },
   {
     "slug": "navidad-26939",
-    "title": "navidad-26939",
+    "title": "Feliz Navidad (duende verde)",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "duende",
+      "peluche"
+    ],
     "mockup_url": "na/navidad-26939.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2305,7 +3580,13 @@
   },
   {
     "slug": "navidad-26940",
-    "title": "navidad-26940",
+    "title": "Llama con gorro y bufanda",
+    "category": "animales",
+    "tags": [
+      "llama",
+      "bufanda",
+      "gorro"
+    ],
     "mockup_url": "na/navidad-26940.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2317,7 +3598,14 @@
   },
   {
     "slug": "navidad-26941",
-    "title": "navidad-26941",
+    "title": "Feliz Navidad Santa rosa",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "rosa",
+      "gafas de sol",
+      "chicle"
+    ],
     "mockup_url": "na/navidad-26941.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2329,7 +3617,13 @@
   },
   {
     "slug": "navidad-26942",
-    "title": "navidad-26942",
+    "title": "Gato con luces y cuernos",
+    "category": "animales",
+    "tags": [
+      "gato",
+      "luces",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26942.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2341,7 +3635,13 @@
   },
   {
     "slug": "navidad-26943",
-    "title": "navidad-26943",
+    "title": "Santa con gorro azul",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "feliz navidad",
+      "copos"
+    ],
     "mockup_url": "na/navidad-26943.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2353,7 +3653,14 @@
   },
   {
     "slug": "navidad-26944",
-    "title": "navidad-26944",
+    "title": "Galleta de jengibre tejida",
+    "category": "otros",
+    "tags": [
+      "galleta de jengibre",
+      "tejido",
+      "bufanda",
+      "invierno"
+    ],
     "mockup_url": "na/navidad-26944.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2365,7 +3672,14 @@
   },
   {
     "slug": "navidad-26945",
-    "title": "navidad-26945",
+    "title": "Gato con gafas de corazón",
+    "category": "animales",
+    "tags": [
+      "gato",
+      "gorro",
+      "gafas",
+      "chocolate"
+    ],
     "mockup_url": "na/navidad-26945.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2377,7 +3691,14 @@
   },
   {
     "slug": "navidad-26946",
-    "title": "navidad-26946",
+    "title": "Lazo y adornos colgantes",
+    "category": "otros",
+    "tags": [
+      "lazo",
+      "esferas",
+      "campanas",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26946.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2389,7 +3710,14 @@
   },
   {
     "slug": "navidad-26947",
-    "title": "navidad-26947",
+    "title": "Santa y lazos de punto",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "lazos",
+      "tejido",
+      "luces"
+    ],
     "mockup_url": "na/navidad-26947.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2401,7 +3729,14 @@
   },
   {
     "slug": "navidad-26948",
-    "title": "navidad-26948",
+    "title": "Mi burrito sabanero",
+    "category": "nacimiento",
+    "tags": [
+      "burrito sabanero",
+      "nacimiento",
+      "reyes magos",
+      "villancico"
+    ],
     "mockup_url": "na/navidad-26948.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2413,7 +3748,13 @@
   },
   {
     "slug": "navidad-26949",
-    "title": "navidad-26949",
+    "title": "Santa y reno con gafas",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "reno",
+      "gafas"
+    ],
     "mockup_url": "na/navidad-26949.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2425,7 +3766,13 @@
   },
   {
     "slug": "navidad-26950",
-    "title": "navidad-26950",
+    "title": "Ángel dormido en esfera",
+    "category": "angeles",
+    "tags": [
+      "angel",
+      "esfera",
+      "adorno"
+    ],
     "mockup_url": "na/navidad-26950.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2437,7 +3784,13 @@
   },
   {
     "slug": "navidad-26951",
-    "title": "navidad-26951",
+    "title": "Papá Noel señalando",
+    "category": "santa",
+    "tags": [
+      "papá noel",
+      "santa claus",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26951.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2449,7 +3802,14 @@
   },
   {
     "slug": "navidad-26952",
-    "title": "navidad-26952",
+    "title": "Osita con vestido rojo",
+    "category": "animales",
+    "tags": [
+      "osita",
+      "peluche",
+      "vestido",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26952.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2461,7 +3821,14 @@
   },
   {
     "slug": "navidad-26953",
-    "title": "navidad-26953",
+    "title": "Trío de muñecos de nieve",
+    "category": "invierno",
+    "tags": [
+      "muñeco de nieve",
+      "invierno",
+      "gorro",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26953.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2473,7 +3840,13 @@
   },
   {
     "slug": "navidad-26954",
-    "title": "navidad-26954",
+    "title": "Papá Noel en noche de Navidad",
+    "category": "santa",
+    "tags": [
+      "papá noel",
+      "feliz navidad",
+      "letras"
+    ],
     "mockup_url": "na/navidad-26954.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2485,7 +3858,13 @@
   },
   {
     "slug": "navidad-26955",
-    "title": "navidad-26955",
+    "title": "Corona con capibaras",
+    "category": "animales",
+    "tags": [
+      "capibara",
+      "corona",
+      "adornos"
+    ],
     "mockup_url": "na/navidad-26955.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2497,7 +3876,13 @@
   },
   {
     "slug": "navidad-26956",
-    "title": "navidad-26956",
+    "title": "Corona Feliz Navidad (acebo)",
+    "category": "tipografia",
+    "tags": [
+      "corona",
+      "feliz navidad",
+      "acebo"
+    ],
     "mockup_url": "na/navidad-26956.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2509,7 +3894,14 @@
   },
   {
     "slug": "navidad-26957",
-    "title": "navidad-26957",
+    "title": "Feliz Navidad a todos",
+    "category": "tipografia",
+    "tags": [
+      "villancicos",
+      "burrito sabanero",
+      "santa",
+      "pesebre"
+    ],
     "mockup_url": "na/navidad-26957.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2521,7 +3913,14 @@
   },
   {
     "slug": "navidad-26958",
-    "title": "navidad-26958",
+    "title": "Santa y amigos Ho Ho Ho",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "reno",
+      "pinguino",
+      "ho ho ho"
+    ],
     "mockup_url": "na/navidad-26958.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2533,7 +3932,13 @@
   },
   {
     "slug": "navidad-26959",
-    "title": "navidad-26959",
+    "title": "Tren con regalos",
+    "category": "regalos",
+    "tags": [
+      "tren",
+      "regalos",
+      "juguetes"
+    ],
     "mockup_url": "na/navidad-26959.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2545,7 +3950,13 @@
   },
   {
     "slug": "navidad-26960",
-    "title": "navidad-26960",
+    "title": "Guirnalda con capibaras",
+    "category": "animales",
+    "tags": [
+      "capibaras",
+      "guirnalda",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26960.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2557,7 +3968,14 @@
   },
   {
     "slug": "navidad-26961",
-    "title": "navidad-26961",
+    "title": "Santa con gafas y chicle",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "gafas",
+      "chicle",
+      "corazon"
+    ],
     "mockup_url": "na/navidad-26961.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2569,7 +3987,13 @@
   },
   {
     "slug": "navidad-26963",
-    "title": "navidad-26963",
+    "title": "Soy un idiota eres un idiota",
+    "category": "otros",
+    "tags": [
+      "grinch",
+      "humor",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26963.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2581,7 +4005,13 @@
   },
   {
     "slug": "navidad-26964",
-    "title": "navidad-26964",
+    "title": "¡Vamos a morir!",
+    "category": "otros",
+    "tags": [
+      "grinch",
+      "humor",
+      "frase"
+    ],
     "mockup_url": "na/navidad-26964.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2593,7 +4023,14 @@
   },
   {
     "slug": "navidad-26965",
-    "title": "navidad-26965",
+    "title": "Odio, Odio, Odio y Más Odio",
+    "category": "otros",
+    "tags": [
+      "grinch",
+      "odio",
+      "humor",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26965.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2605,7 +4042,14 @@
   },
   {
     "slug": "navidad-26967",
-    "title": "navidad-26967",
+    "title": "Feliz Navidad con árbol",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "arbol",
+      "letras",
+      "acebo"
+    ],
     "mockup_url": "na/navidad-26967.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2617,7 +4061,14 @@
   },
   {
     "slug": "navidad-26968",
-    "title": "navidad-26968",
+    "title": "Cervatillo con gorro rosa",
+    "category": "renos",
+    "tags": [
+      "cervatillo",
+      "gorro rosa",
+      "bufanda",
+      "ganchillo"
+    ],
     "mockup_url": "na/navidad-26968.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2629,7 +4080,13 @@
   },
   {
     "slug": "navidad-26969",
-    "title": "navidad-26969",
+    "title": "Carita de reno sonriente",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "rudolph",
+      "nariz roja"
+    ],
     "mockup_url": "na/navidad-26969.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2641,7 +4098,14 @@
   },
   {
     "slug": "navidad-26970",
-    "title": "navidad-26970",
+    "title": "Árbol leopardo con lazo",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "leopardo",
+      "lazo",
+      "tejido"
+    ],
     "mockup_url": "na/navidad-26970.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2653,7 +4117,14 @@
   },
   {
     "slug": "navidad-26971",
-    "title": "navidad-26971",
+    "title": "Feliz Navidad con renos",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "árbol de navidad",
+      "tejido",
+      "letras"
+    ],
     "mockup_url": "na/navidad-26971.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2665,7 +4136,13 @@
   },
   {
     "slug": "navidad-26972",
-    "title": "navidad-26972",
+    "title": "Santa saliendo del muro",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "papa noel",
+      "efecto 3d"
+    ],
     "mockup_url": "na/navidad-26972.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2677,7 +4154,14 @@
   },
   {
     "slug": "navidad-26973",
-    "title": "navidad-26973",
+    "title": "Bola de nieve Feliz Navidad",
+    "category": "tipografia",
+    "tags": [
+      "bola de nieve",
+      "feliz navidad",
+      "jengibre",
+      "rosa"
+    ],
     "mockup_url": "na/navidad-26973.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2689,7 +4173,13 @@
   },
   {
     "slug": "navidad-26974",
-    "title": "navidad-26974",
+    "title": "Trío de renos Ho Ho Ho",
+    "category": "renos",
+    "tags": [
+      "renos",
+      "ho ho ho",
+      "infantil"
+    ],
     "mockup_url": "na/navidad-26974.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2701,7 +4191,13 @@
   },
   {
     "slug": "navidad-26975",
-    "title": "navidad-26975",
+    "title": "Feliz Navidad (bosque nevado)",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "letras",
+      "lazos"
+    ],
     "mockup_url": "na/navidad-26975.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2713,7 +4209,14 @@
   },
   {
     "slug": "navidad-26976",
-    "title": "navidad-26976",
+    "title": "Llama tejida con gorro",
+    "category": "animales",
+    "tags": [
+      "llama",
+      "alpaca",
+      "crochet",
+      "bufanda"
+    ],
     "mockup_url": "na/navidad-26976.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2725,7 +4228,14 @@
   },
   {
     "slug": "navidad-26977",
-    "title": "navidad-26977",
+    "title": "Muñeco de nieve de lana",
+    "category": "invierno",
+    "tags": [
+      "muñeco de nieve",
+      "tejido",
+      "gorro",
+      "bufanda"
+    ],
     "mockup_url": "na/navidad-26977.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2737,7 +4247,13 @@
   },
   {
     "slug": "navidad-26978",
-    "title": "navidad-26978",
+    "title": "Muñecos de ganchillo en nieve",
+    "category": "invierno",
+    "tags": [
+      "muñeco de nieve",
+      "tejido",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26978.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2749,7 +4265,14 @@
   },
   {
     "slug": "navidad-26979",
-    "title": "navidad-26979",
+    "title": "Ho Ho Ho tejido",
+    "category": "tipografia",
+    "tags": [
+      "ho ho ho",
+      "letras",
+      "tejido",
+      "estrellas"
+    ],
     "mockup_url": "na/navidad-26979.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2761,7 +4284,13 @@
   },
   {
     "slug": "navidad-26980",
-    "title": "navidad-26980",
+    "title": "Santa Claus tejido",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "tejido",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26980.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2773,7 +4302,14 @@
   },
   {
     "slug": "navidad-26981",
-    "title": "navidad-26981",
+    "title": "Santa rosa con lazos",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "rosa",
+      "lazos",
+      "leopardo"
+    ],
     "mockup_url": "na/navidad-26981.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2785,7 +4321,14 @@
   },
   {
     "slug": "navidad-26982",
-    "title": "navidad-26982",
+    "title": "Feliz Navidad amigurumi",
+    "category": "santa",
+    "tags": [
+      "feliz navidad",
+      "santa",
+      "reno",
+      "amigurumi"
+    ],
     "mockup_url": "na/navidad-26982.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2797,7 +4340,13 @@
   },
   {
     "slug": "navidad-26983",
-    "title": "navidad-26983",
+    "title": "Feliz Navidad con árboles",
+    "category": "arbol",
+    "tags": [
+      "arbol de navidad",
+      "feliz navidad",
+      "lazos"
+    ],
     "mockup_url": "na/navidad-26983.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2809,7 +4358,13 @@
   },
   {
     "slug": "navidad-26984",
-    "title": "navidad-26984",
+    "title": "Letras con lazo y árbol",
+    "category": "tipografia",
+    "tags": [
+      "letras",
+      "lazo",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-26984.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2821,7 +4376,14 @@
   },
   {
     "slug": "navidad-26985",
-    "title": "navidad-26985",
+    "title": "Santa con gafas de corazón",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "gafas",
+      "luces",
+      "corazon"
+    ],
     "mockup_url": "na/navidad-26985.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2833,7 +4395,14 @@
   },
   {
     "slug": "navidad-26986",
-    "title": "navidad-26986",
+    "title": "Tres gatitos colgando",
+    "category": "animales",
+    "tags": [
+      "gatitos",
+      "gatos",
+      "gorro de santa",
+      "campanas"
+    ],
     "mockup_url": "na/navidad-26986.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2845,7 +4414,14 @@
   },
   {
     "slug": "navidad-26987",
-    "title": "navidad-26987",
+    "title": "Feliz Navidad con huellas",
+    "category": "animales",
+    "tags": [
+      "huellas",
+      "patitas",
+      "feliz navidad",
+      "mascotas"
+    ],
     "mockup_url": "na/navidad-26987.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2857,7 +4433,13 @@
   },
   {
     "slug": "navidad-26988",
-    "title": "navidad-26988",
+    "title": "Santa en bosque con renos",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "feliz navidad",
+      "tejido"
+    ],
     "mockup_url": "na/navidad-26988.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2869,7 +4451,14 @@
   },
   {
     "slug": "navidad-26989",
-    "title": "navidad-26989",
+    "title": "Letras Feliz Navidad",
+    "category": "tipografia",
+    "tags": [
+      "feliz navidad",
+      "letras",
+      "tipografia",
+      "santa"
+    ],
     "mockup_url": "na/navidad-26989.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2881,7 +4470,14 @@
   },
   {
     "slug": "navidad-26990",
-    "title": "navidad-26990",
+    "title": "Árbol Feliz Navidad",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "feliz navidad",
+      "bordado",
+      "pino"
+    ],
     "mockup_url": "na/navidad-26990.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2893,7 +4489,14 @@
   },
   {
     "slug": "navidad-26991",
-    "title": "navidad-26991",
+    "title": "Santa masticando chicle",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "chicle",
+      "rosa",
+      "leopardo"
+    ],
     "mockup_url": "na/navidad-26991.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2905,7 +4508,13 @@
   },
   {
     "slug": "navidad-26992",
-    "title": "navidad-26992",
+    "title": "Corazón con Santa y galleta",
+    "category": "santa",
+    "tags": [
+      "corazon",
+      "santa",
+      "jengibre"
+    ],
     "mockup_url": "na/navidad-26992.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2917,7 +4526,14 @@
   },
   {
     "slug": "navidad-26993",
-    "title": "navidad-26993",
+    "title": "Feliz Navidad y árboles",
+    "category": "arbol",
+    "tags": [
+      "arbol",
+      "feliz navidad",
+      "jengibre",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-26993.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2929,7 +4545,14 @@
   },
   {
     "slug": "navidad-26994",
-    "title": "navidad-26994",
+    "title": "Feliz Navidad muñeco de nieve",
+    "category": "invierno",
+    "tags": [
+      "muñeco de nieve",
+      "leopardo",
+      "feliz navidad",
+      "invierno"
+    ],
     "mockup_url": "na/navidad-26994.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2941,7 +4564,14 @@
   },
   {
     "slug": "navidad-26995",
-    "title": "navidad-26995",
+    "title": "Árbol tejido Feliz Navidad",
+    "category": "arbol",
+    "tags": [
+      "arbol de navidad",
+      "feliz navidad",
+      "tejido",
+      "lazo"
+    ],
     "mockup_url": "na/navidad-26995.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2953,7 +4583,13 @@
   },
   {
     "slug": "navidad-26996",
-    "title": "navidad-26996",
+    "title": "Lazo verde con luces",
+    "category": "otros",
+    "tags": [
+      "lazo",
+      "luces",
+      "moño"
+    ],
     "mockup_url": "na/navidad-26996.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2965,7 +4601,14 @@
   },
   {
     "slug": "navidad-26997",
-    "title": "navidad-26997",
+    "title": "Cerezas y lazo tejido",
+    "category": "otros",
+    "tags": [
+      "cerezas",
+      "lazo",
+      "tejido",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-26997.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2977,7 +4620,14 @@
   },
   {
     "slug": "navidad-26998",
-    "title": "navidad-26998",
+    "title": "Números 2026 de Santa",
+    "category": "tipografia",
+    "tags": [
+      "2026",
+      "año nuevo",
+      "gorro santa",
+      "numeros"
+    ],
     "mockup_url": "na/navidad-26998.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -2989,7 +4639,14 @@
   },
   {
     "slug": "navidad-26999",
-    "title": "navidad-26999",
+    "title": "Santa de pedrería",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "papa noel",
+      "pedreria",
+      "joyas"
+    ],
     "mockup_url": "na/navidad-26999.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3001,7 +4658,14 @@
   },
   {
     "slug": "navidad-27001",
-    "title": "navidad-27001",
+    "title": "Feliz Navidad Santa y reno",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "reno",
+      "trineo",
+      "feliz navidad"
+    ],
     "mockup_url": "na/navidad-27001.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3013,7 +4677,14 @@
   },
   {
     "slug": "navidad-27002",
-    "title": "navidad-27002",
+    "title": "Reno con trineo",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "trineo",
+      "regalos",
+      "feliz navidad"
+    ],
     "mockup_url": "na/navidad-27002.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3025,7 +4696,14 @@
   },
   {
     "slug": "navidad-27003",
-    "title": "navidad-27003",
+    "title": "Feliz Navidad con reno",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "trineo",
+      "feliz navidad",
+      "regalos"
+    ],
     "mockup_url": "na/navidad-27003.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3037,7 +4715,14 @@
   },
   {
     "slug": "navidad-27004",
-    "title": "navidad-27004",
+    "title": "Santa y muñeco con bufanda",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "muñeco de nieve",
+      "feliz navidad",
+      "bufanda"
+    ],
     "mockup_url": "na/navidad-27004.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3049,7 +4734,14 @@
   },
   {
     "slug": "navidad-27005",
-    "title": "navidad-27005",
+    "title": "Santa azul con regalo",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "regalos",
+      "azul",
+      "copos"
+    ],
     "mockup_url": "na/navidad-27005.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3061,7 +4753,13 @@
   },
   {
     "slug": "navidad-27006",
-    "title": "navidad-27006",
+    "title": "Reno con luces y bufanda",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "luces",
+      "bufanda"
+    ],
     "mockup_url": "na/navidad-27006.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3073,7 +4771,13 @@
   },
   {
     "slug": "navidad-27007",
-    "title": "navidad-27007",
+    "title": "Santa y reno con bufanda",
+    "category": "santa",
+    "tags": [
+      "santa",
+      "reno",
+      "bufanda"
+    ],
     "mockup_url": "na/navidad-27007.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3085,7 +4789,14 @@
   },
   {
     "slug": "navidad-27008",
-    "title": "navidad-27008",
+    "title": "Santa y muñeco de nieve",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "muñeco de nieve",
+      "reno",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27008.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3097,7 +4808,14 @@
   },
   {
     "slug": "navidad-27009",
-    "title": "navidad-27009",
+    "title": "Reno con gorro y regalos",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "regalos",
+      "gorro",
+      "luces"
+    ],
     "mockup_url": "na/navidad-27009.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3109,7 +4827,13 @@
   },
   {
     "slug": "navidad-27010",
-    "title": "navidad-27010",
+    "title": "Santa y reno sonrientes",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "reno",
+      "copos de nieve"
+    ],
     "mockup_url": "na/navidad-27010.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3121,7 +4845,14 @@
   },
   {
     "slug": "navidad-27011",
-    "title": "navidad-27011",
+    "title": "Feliz Navidad con reno alegre",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "feliz navidad",
+      "arbol",
+      "trineo"
+    ],
     "mockup_url": "na/navidad-27011.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3133,7 +4864,14 @@
   },
   {
     "slug": "navidad-27012",
-    "title": "navidad-27012",
+    "title": "Santa y reno Feliz Navidad",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "reno",
+      "trineo",
+      "feliz navidad"
+    ],
     "mockup_url": "na/navidad-27012.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3145,7 +4883,14 @@
   },
   {
     "slug": "navidad-27013",
-    "title": "navidad-27013",
+    "title": "Santa y reno en el trineo",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "reno",
+      "feliz navidad",
+      "trineo"
+    ],
     "mockup_url": "na/navidad-27013.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3157,7 +4902,14 @@
   },
   {
     "slug": "navidad-27014",
-    "title": "navidad-27014",
+    "title": "Reno con trineo (y árbol)",
+    "category": "renos",
+    "tags": [
+      "reno",
+      "trineo",
+      "regalos",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-27014.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3169,7 +4921,13 @@
   },
   {
     "slug": "navidad-27015",
-    "title": "navidad-27015",
+    "title": "Gnomos y estrellas",
+    "category": "otros",
+    "tags": [
+      "gnomo",
+      "estrellas",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27015.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3181,7 +4939,14 @@
   },
   {
     "slug": "navidad-27016",
-    "title": "navidad-27016",
+    "title": "Santa y reno en regalo",
+    "category": "santa",
+    "tags": [
+      "santa claus",
+      "reno",
+      "regalo",
+      "nieve"
+    ],
     "mockup_url": "na/navidad-27016.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3193,7 +4958,13 @@
   },
   {
     "slug": "navidad-27018",
-    "title": "navidad-27018",
+    "title": "Feliz Navidad Piratas",
+    "category": "otros",
+    "tags": [
+      "piratas",
+      "anime",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27018.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3205,7 +4976,14 @@
   },
   {
     "slug": "navidad-27019",
-    "title": "navidad-27019",
+    "title": "Law vestido de Santa",
+    "category": "santa",
+    "tags": [
+      "law",
+      "santa",
+      "one piece",
+      "anime"
+    ],
     "mockup_url": "na/navidad-27019.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3217,7 +4995,14 @@
   },
   {
     "slug": "navidad-27020",
-    "title": "navidad-27020",
+    "title": "Calavera pirata navideña",
+    "category": "otros",
+    "tags": [
+      "calavera",
+      "pirata",
+      "anime",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27020.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3229,7 +5014,14 @@
   },
   {
     "slug": "navidad-27021",
-    "title": "navidad-27021",
+    "title": "Luffy Santa con carne",
+    "category": "santa",
+    "tags": [
+      "luffy",
+      "anime",
+      "santa",
+      "carne"
+    ],
     "mockup_url": "na/navidad-27021.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3241,7 +5033,14 @@
   },
   {
     "slug": "navidad-27022",
-    "title": "navidad-27022",
+    "title": "Luffy con gorro de Santa",
+    "category": "otros",
+    "tags": [
+      "luffy",
+      "anime",
+      "gorro de santa",
+      "one piece"
+    ],
     "mockup_url": "na/navidad-27022.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3253,7 +5052,14 @@
   },
   {
     "slug": "navidad-27023",
-    "title": "navidad-27023",
+    "title": "Luffy y Chopper de Santa",
+    "category": "santa",
+    "tags": [
+      "luffy",
+      "one piece",
+      "chopper",
+      "anime"
+    ],
     "mockup_url": "na/navidad-27023.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3265,7 +5071,14 @@
   },
   {
     "slug": "navidad-27024",
-    "title": "navidad-27024",
+    "title": "Luffy Gear 5 Santa",
+    "category": "santa",
+    "tags": [
+      "luffy",
+      "one piece",
+      "anime",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27024.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3277,7 +5090,13 @@
   },
   {
     "slug": "navidad-27025",
-    "title": "navidad-27025",
+    "title": "Feliz Navidad con piratas",
+    "category": "otros",
+    "tags": [
+      "anime",
+      "piratas",
+      "feliz navidad"
+    ],
     "mockup_url": "na/navidad-27025.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3289,7 +5108,13 @@
   },
   {
     "slug": "navidad-27026",
-    "title": "navidad-27026",
+    "title": "Zoro de Santa Claus",
+    "category": "santa",
+    "tags": [
+      "zoro",
+      "anime",
+      "santa"
+    ],
     "mockup_url": "na/navidad-27026.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3301,7 +5126,14 @@
   },
   {
     "slug": "navidad-27027",
-    "title": "navidad-27027",
+    "title": "Luffy y su tripulación",
+    "category": "otros",
+    "tags": [
+      "luffy",
+      "anime",
+      "piratas",
+      "árbol"
+    ],
     "mockup_url": "na/navidad-27027.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3313,7 +5145,13 @@
   },
   {
     "slug": "navidad-27070",
-    "title": "navidad-27070",
+    "title": "Solo quiero a BTS",
+    "category": "otros",
+    "tags": [
+      "bts",
+      "kpop",
+      "gorro de santa"
+    ],
     "mockup_url": "na/navidad-27070.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3325,7 +5163,14 @@
   },
   {
     "slug": "navidad-27071",
-    "title": "navidad-27071",
+    "title": "BTS para Navidad",
+    "category": "otros",
+    "tags": [
+      "bts",
+      "kpop",
+      "navideño",
+      "musica"
+    ],
     "mockup_url": "na/navidad-27071.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3337,7 +5182,14 @@
   },
   {
     "slug": "navidad-27072",
-    "title": "navidad-27072",
+    "title": "Solo quiero a J-Hope",
+    "category": "otros",
+    "tags": [
+      "bts",
+      "kpop",
+      "corona",
+      "sueter"
+    ],
     "mockup_url": "na/navidad-27072.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3349,7 +5201,14 @@
   },
   {
     "slug": "navidad-27073",
-    "title": "navidad-27073",
+    "title": "Solo quiero a Jimin",
+    "category": "otros",
+    "tags": [
+      "jimin",
+      "bts",
+      "kpop",
+      "corona"
+    ],
     "mockup_url": "na/navidad-27073.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3361,7 +5220,14 @@
   },
   {
     "slug": "navidad-27074",
-    "title": "navidad-27074",
+    "title": "Solo quiero a Jungkook",
+    "category": "otros",
+    "tags": [
+      "jungkook",
+      "bts",
+      "kpop",
+      "corona"
+    ],
     "mockup_url": "na/navidad-27074.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3373,7 +5239,14 @@
   },
   {
     "slug": "navidad-27075",
-    "title": "navidad-27075",
+    "title": "Quiero a V por Navidad",
+    "category": "otros",
+    "tags": [
+      "kpop",
+      "bts",
+      "corona",
+      "invierno"
+    ],
     "mockup_url": "na/navidad-27075.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3385,7 +5258,14 @@
   },
   {
     "slug": "navidad-27076",
-    "title": "navidad-27076",
+    "title": "Solo quiero a Suga",
+    "category": "otros",
+    "tags": [
+      "suga",
+      "bts",
+      "kpop",
+      "corona"
+    ],
     "mockup_url": "na/navidad-27076.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3397,7 +5277,14 @@
   },
   {
     "slug": "navidad-27077",
-    "title": "navidad-27077",
+    "title": "Solo quiero a Jin en Navidad",
+    "category": "otros",
+    "tags": [
+      "jin",
+      "bts",
+      "kpop",
+      "corona"
+    ],
     "mockup_url": "na/navidad-27077.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3409,7 +5296,14 @@
   },
   {
     "slug": "navidad-27078",
-    "title": "navidad-27078",
+    "title": "Solo quiero a RM",
+    "category": "otros",
+    "tags": [
+      "rm",
+      "bts",
+      "kpop",
+      "corona"
+    ],
     "mockup_url": "na/navidad-27078.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3421,7 +5315,14 @@
   },
   {
     "slug": "navidad-27083",
-    "title": "navidad-27083",
+    "title": "Equipo Navideño 2026",
+    "category": "familia",
+    "tags": [
+      "equipo",
+      "2026",
+      "letras",
+      "navidad"
+    ],
     "mockup_url": "na/navidad-27083.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3433,7 +5334,13 @@
   },
   {
     "slug": "navidad-27084",
-    "title": "navidad-27084",
+    "title": "Familia navideña 2026 (muñeco)",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "muñeco de nieve",
+      "2026"
+    ],
     "mockup_url": "na/navidad-27084.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3445,7 +5352,13 @@
   },
   {
     "slug": "navidad-27085",
-    "title": "navidad-27085",
+    "title": "Adiós 2026 Hola 2027",
+    "category": "tipografia",
+    "tags": [
+      "año nuevo",
+      "santa",
+      "muñeco de nieve"
+    ],
     "mockup_url": "na/navidad-27085.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3457,7 +5370,14 @@
   },
   {
     "slug": "navidad-27086",
-    "title": "navidad-27086",
+    "title": "Recuerdos en Familia 2026",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "muñeco de nieve",
+      "corona",
+      "luces"
+    ],
     "mockup_url": "na/navidad-27086.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3469,7 +5389,14 @@
   },
   {
     "slug": "navidad-27087",
-    "title": "navidad-27087",
+    "title": "Familia navideña 2026 (Santa)",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "santa",
+      "muñeco de nieve",
+      "reno"
+    ],
     "mockup_url": "na/navidad-27087.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3481,7 +5408,14 @@
   },
   {
     "slug": "navidad-27088",
-    "title": "navidad-27088",
+    "title": "Familia 2026 en manga corta",
+    "category": "familia",
+    "tags": [
+      "familia",
+      "navidad",
+      "gorro santa",
+      "bastones"
+    ],
     "mockup_url": "na/navidad-27088.jpg",
     "artwork_url": null,
     "product_id": null,
@@ -3493,7 +5427,13 @@
   },
   {
     "slug": "navidad-27089",
-    "title": "navidad-27089",
+    "title": "Papá Noel con regalo",
+    "category": "santa",
+    "tags": [
+      "papa noel",
+      "regalo",
+      "arbol"
+    ],
     "mockup_url": "na/navidad-27089.jpg",
     "artwork_url": null,
     "product_id": null,
