@@ -1,0 +1,25 @@
+#:schema https://supabase.com/schemas/config/v1.json
+
+# Configuracion del CLI de Supabase para este repositorio.
+#
+# Este archivo es la fuente de verdad. `supabase/config.toml` es un symlink
+# a este porque la CLI busca siempre `supabase/config.toml` en el directorio
+# de trabajo (no admite otro nombre). Al moverlo aqui, todo el estado de
+# la CLI para este proyecto queda reunido en `.supabase/`.
+#
+# Referencia: https://supabase.com/docs/guides/local-development/cli/config
+
+# Proyecto remoto al que apunta la CLI (ref del proyecto de Supabase).
+project_id = "uifptzhwkdknmqkdjopy"
+
+[db]
+# Debe coincidir con la version mayor del Postgres remoto (17.6.1.166).
+major_version = 17
+
+[db.migrations]
+# Los archivos de migracion viven en `supabase/migrations/`.
+enabled = true
+
+[db.seed]
+# El esquema y las semillas estan en `supabase/migrations/`; no hay seed.sql.
+enabled = false

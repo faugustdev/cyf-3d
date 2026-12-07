@@ -1,0 +1,9 @@
+# Supabase
+.branches
+.temp/*
+!.temp/.gitkeep
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local

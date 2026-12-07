@@ -13,7 +13,10 @@ firebase-debug.log
 pnpm-lock.yaml
 
 # Estado local del CLI de Supabase y scrapes locales de modelos
-supabase/.temp/
+# El estado del CLI (config + link al proyecto) vive en `.supabase/`;
+# las reglas finas estan en `.supabase/.gitignore`.
+.supabase/.temp/*
+!.supabase/.temp/.gitkeep
 /modelos/
 
 # Directorio público de modelos: el directorio se commitea (vacío con
@@ -28,3 +31,6 @@ public/modelos/*
 # Cache de npm y wrangler (sandbox)
 .npm-cache/
 .wrangler-logs/
+
+# Cache de la CLI de GitHub (sandbox)
+.gh-cache/
