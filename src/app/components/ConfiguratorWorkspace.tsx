@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
+import { toast } from 'sonner';
 import { ConfiguratorHeader } from './configurator/ConfiguratorHeader';
 import { BabylonCanvas, BabylonCanvasHandle } from './configurator/BabylonCanvas';
 import { ToolsPanel } from './configurator/ToolsPanel';
@@ -12,11 +14,13 @@ import { SuccessModal } from './SuccessModal';
 import { LoadingOverlay } from './LoadingOverlay';
 import { loadingStateAtom, modelSectionsMapAtom, activeSectionAtom, activeToolAtom, activeFolderAtom } from '../store/atoms';
 import { useProductCatalog, ProductModel } from '../hooks/useProductCatalog';
+import { useDesignLibrary } from '../hooks/useDesignLibrary';
 import type { Section, SectionId } from '../types/sections';
 
 export function ConfiguratorWorkspace() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const { t } = useTranslation('configurator');
   const [loadingState] = useAtom(loadingStateAtom);
   const [sectionsMap, setSectionsMap] = useAtom(modelSectionsMapAtom);
   const [activeSection, setActiveSection] = useAtom(activeSectionAtom);
@@ -24,6 +28,19 @@ export function ConfiguratorWorkspace() {
   const setActiveFolder = useSetAtom(activeFolderAtom);
   const canvasRef = useRef<BabylonCanvasHandle>(null);
   const { models } = useProductCatalog();
+
+  // Diseño que llega por ?design=<saved_design_id> (el CTA "Personalizar en
+  // 3D" del catálogo). La biblioteca de diseños es privada: sólo el usuario
+  // autenticado puede cargar uno.
+  const [searchParams] = useSearchParams();
+  const designParam = searchParams.get('design');
+  const { designs, applyDesign, isLoading: libraryLoading } = useDesignLibrary();
+  const appliedDesignRef = useRef<string | null>(null);
+  const warnedDesignRef = useRef<string | null>(null);
+  // La biblioteca carga de forma asíncrona y `isLoading` sólo es true durante
+  // la primera carga: este ref marca cuándo empezó, para no avisar de un
+  // diseño ausente antes de que la carga haya terminado.
+  const libraryLoadStartedRef = useRef(false);
 
   // Resolve model from slug. `_` (or unknown slug) shows the gallery.
   const selectedModel: ProductModel | null = useMemo(() => {
@@ -41,6 +58,36 @@ export function ConfiguratorWorkspace() {
       setActiveFolder({ type: 'model', modelSlug: selectedModel.slug });
     }
   }, [selectedModel?.slug, setActiveFolder]);
+
+  // Marca el arranque de la carga de la biblioteca (declarado antes del
+  // efecto de aplicación para que el ref esté al día cuando éste corre).
+  useEffect(() => {
+    if (libraryLoading) libraryLoadStartedRef.current = true;
+  }, [libraryLoading]);
+
+  // Aplica el diseño recibido por ?design=. Se aplica una sola vez, cuando el
+  // diseño aparece en la biblioteca (la carga es asíncrona, así que el
+  // efecto vuelve a correr cuando `designs` cambia).
+  useEffect(() => {
+    if (!designParam) return;
+    if (appliedDesignRef.current === designParam) return;
+    if (warnedDesignRef.current === designParam) return;
+    // Todavía no se sabe si el diseño está: la biblioteca sigue cargando.
+    if (libraryLoading || !libraryLoadStartedRef.current) return;
+
+    const match = designs.find((d) => d.id === designParam);
+    if (match) {
+      appliedDesignRef.current = designParam;
+      applyDesign(match);
+      return;
+    }
+
+    // El diseño no está en la biblioteca que puede leer este visitante: no
+    // es suyo, está en una carpeta privada, o es más antiguo que los 100
+    // últimos. Avisar en vez de abrir el modelo por defecto en silencio.
+    warnedDesignRef.current = designParam;
+    toast.error(t('designLibrary.loadFromLinkError'));
+  }, [designParam, designs, applyDesign, libraryLoading, t]);
 
   // Initialize / hydrate sections for this model from the persisted map,
   // falling back to the model's default sections on first load.

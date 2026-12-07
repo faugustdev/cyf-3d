@@ -73,6 +73,7 @@
     "untitled": "Sin título",
     "load": "Cargar",
     "loaded": "Diseño \"{{name}}\" cargado",
+    "loadFromLinkError": "No se pudo cargar el diseño del enlace: puede que no sea tuyo o que ya no esté disponible",
     "delete": "Eliminar",
     "deleteConfirm": "¿Eliminar este diseño?",
     "deleted": "Diseño eliminado",
