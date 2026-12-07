@@ -36,6 +36,14 @@ export function Navbar() {
               </Link>
             )}
 
+            {/* Catálogo — desktop only */}
+            <Link
+              to="/catalogo"
+              className="hidden md:flex items-center text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {t('nav.catalog')}
+            </Link>
+
           {/* Cart icon */}
             <button
               onClick={() => setCartOpen(true)}
