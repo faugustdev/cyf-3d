@@ -702,7 +702,7 @@ async function main() {
       slug,
       title: slug,
       mockup_key: key,
-      mockup_url: `https://cdn.cyfcustom.site/catalog/na/${slug}${ext}`,
+      mockup_url: `na/${slug}${ext}`,
       artwork_url: null,
       product_id: null,
       design_id: null,
@@ -749,7 +749,15 @@ if (isMain) {
 }
 ```
 
-**Nota sobre `mockup_url`:** el script lo construye con el dominio `https://cdn.cyfcustom.site`. Ese es el dominio propio del bucket R2 (el mismo patrón que `VITE_CAMPAIGN_ASSET_BASE` en `campaignAssets.ts:5`). Si el dominio real difiere, el campo `VITE_CATALOG_ASSET_BASE` de la Task 4 es el que manda en la app; el manifiesto guarda la URL absoluta como referencia.
+**Nota sobre `mockup_url`:** el manifiesto guarda la **clave relativa** del
+objeto en R2 (`na/<slug>.<ext>`, y `art/<slug>.png` para el arte plano), **no
+una URL absoluta**. El dominio propio del bucket todavía no está configurado
+(además `cdn.cyfcustom.site` no resuelve), así que congelarlo en el manifiesto
+obligaría a re-ejecutar la ingesta —y por tanto a pedir `wrangler login`— cada
+vez que cambiara. La app resuelve la clave con `catalogAsset(path)` de la
+Task 4 → `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`, y el dominio se decide
+en el despliegue (Vercel). La clave del objeto **dentro** del bucket no cambia:
+sigue siendo `catalog/na/<slug>.<ext>` y `catalog/art/<slug>.png`.
 
 - [ ] **Step 4: Ejecutar los tests y verificar que pasan**
 
@@ -1173,13 +1181,13 @@ describe('toCatalogItem', () => {
   it('maps snake_case columns to camelCase', async () => {
     const { toCatalogItem } = await import('./catalog');
     const row = {
-      artwork_url: 'https://cdn/art/1.png',
+      artwork_url: 'art/1.png',
       created_at: '2026-12-07T00:00:00Z',
       design_id: 'd-1',
       folder_id: 'f-1',
       id: 'i-1',
       is_public: true,
-      mockup_url: 'https://cdn/na/1.jpg',
+      mockup_url: 'na/1.jpg',
       price_cents: 1500,
       product_id: 'p-1',
       sizes: ['M', 'L'],
@@ -1189,8 +1197,9 @@ describe('toCatalogItem', () => {
     };
     const item = toCatalogItem(row);
     expect(item.slug).toBe('navidad-1');
-    expect(item.artworkUrl).toBe('https://cdn/art/1.png');
-    expect(item.mockupUrl).toBe('https://cdn/na/1.jpg');
+    // La fila guarda la clave RELATIVA; la capa de datos la resuelve.
+    expect(item.mockupUrl).toMatch(/\/catalog\/na\/1\.jpg$/);
+    expect(item.artworkUrl).toMatch(/\/catalog\/art\/1\.png$/);
     expect(item.designId).toBe('d-1');
     expect(item.productId).toBe('p-1');
     expect(item.priceCents).toBe(1500);
@@ -1207,7 +1216,7 @@ describe('toCatalogItem', () => {
       folder_id: null,
       id: 'i-2',
       is_public: false,
-      mockup_url: 'https://cdn/na/2.jpg',
+      mockup_url: 'na/2.jpg',
       price_cents: null,
       product_id: null,
       sizes: null,
@@ -1236,6 +1245,7 @@ Expected: FAIL — "Cannot find module './catalog'".
 
 ```ts
 import { supabase } from './supabase';
+import { catalogAsset } from './catalogAssets';
 import type { Database } from '../types/supabase';
 
 /**
@@ -1250,6 +1260,10 @@ import type { Database } from '../types/supabase';
  * When artworkUrl is null the design can still be browsed and quoted, but
  * not personalised in 3D — the UI hides that CTA rather than showing it
  * broken.
+ *
+ * The DB stores RELATIVE keys (`na/<slug>.<ext>`, `art/<slug>.png`); the
+ * absolute URL is resolved here, at the data layer, so the domain is decided
+ * by VITE_CATALOG_ASSET_BASE at deploy time and never frozen in the data.
  */
 
 export interface CatalogItem {
@@ -1273,8 +1287,8 @@ export function toCatalogItem(row: CatalogItemRow): CatalogItem {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    artworkUrl: row.artwork_url,
-    mockupUrl: row.mockup_url,
+    artworkUrl: row.artwork_url ? catalogAsset(row.artwork_url) : null,
+    mockupUrl: catalogAsset(row.mockup_url),
     productId: row.product_id,
     designId: row.design_id,
     priceCents: row.price_cents,
@@ -2490,6 +2504,9 @@ async function main() {
   }
 
   // Upsert by slug so re-running updates instead of duplicating.
+  // mockup_url / artwork_url guardan la CLAVE RELATIVA (`na/<slug>.<ext>`),
+  // no una URL absoluta: el dominio se decide en el despliegue con
+  // VITE_CATALOG_ASSET_BASE y la capa de datos (Task 5) lo resuelve.
   const rows = raw.map((entry) => ({
     folder_id: folder.id,
     slug: entry.slug,

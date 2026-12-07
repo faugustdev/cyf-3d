@@ -216,8 +216,15 @@ en `src/app/App.tsx`, siguiendo el patrón exacto de `/product/:id` y `/juntos-a
 ```
 R2:  cyf-catalog/na/<slug>.<ext>      mockups de venta (8.1 MB → ~290 tras deduplicar)
 R2:  cyf-catalog/art/<slug>.png       arte plano con alfa (solo los ~25 que existen)
-URL: https://cdn.cyfcustom.site/catalog/...
+URL: {VITE_CATALOG_ASSET_BASE}/catalog/na/<slug>.<ext>
 ```
+
+**El manifiesto y la tabla guardan la clave RELATIVA** (`na/<slug>.<ext>`,
+`art/<slug>.png`), no una URL absoluta. El dominio del bucket todavía no está
+configurado (`cdn.cyfcustom.site` no resuelve), así que congelarlo obligaría a
+re-ejecutar la ingesta —y por tanto a pedir `wrangler login`— cada vez que
+cambiara. La resolución ocurre en la capa de datos, con
+`VITE_CATALOG_ASSET_BASE` decidido en el despliegue.
 
 El cliente resuelve contra `VITE_CATALOG_ASSET_BASE` con el mismo patrón que
 `campaignAssets.ts`:
