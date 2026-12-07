@@ -1,6 +1,13 @@
 {
   "hero": {
-    "title": "Personalización sin límites",
+    "eyebrow": "Hecho en Mérida, Venezuela · Impresión DTF a todo color",
+    "title": "Tu diseño. Tu franela.",
+    "subtitle": "Elige un diseño de nuestro catálogo, mira cómo queda sobre la prenda en 3D y personalízalo antes de pedirlo.",
+    "promise": "Envíos a toda Venezuela",
+    "promiseWithDays": "Envíos a toda Venezuela · {{days}}",
+    "ctaPrimary": "Explorar los diseños",
+    "ctaPrimaryCount": "Explorar los {{count}} diseños",
+    "ctaSecondary": "Diseñar en 3D desde cero",
     "subtitle_1": "Si puedes ",
     "subtitle_imagine": "imaginarlo",
     "subtitle_2": ", podemos hacerlo ",
@@ -9,6 +16,50 @@
     "cta": "Empezar a Diseñar",
     "examples": "Ver Ejemplos",
     "imageAlt": "Productos personalizados coloridos"
+  },
+  "designs": {
+    "title": "Elige tu diseño",
+    "subtitle": "Elige el que más te guste y mira cómo queda en la prenda.",
+    "subtitleCount": "{{count}} diseños listos para estampar. Elige el que más te guste y mira cómo queda en la prenda.",
+    "ctaAll": "Ver todos los diseños",
+    "emptyTitle": "El catálogo se está preparando",
+    "emptyText": "Estamos imprimiendo los primeros diseños. Mientras tanto, puedes diseñar tu franela en 3D desde cero.",
+    "emptyCta": "Diseñar en 3D desde cero"
+  },
+  "how": {
+    "title": "¿Cómo funciona?",
+    "step1Title": "Elige tu diseño",
+    "step1Text": "Explora el catálogo y mira el diseño sobre la prenda.",
+    "step2Title": "Personalízalo en 3D",
+    "step2Text": "Sube tu foto o elige uno de nuestros diseños y colócalo donde quieras. Ves el precio al instante.",
+    "step3Title": "Lo imprimimos y te llega",
+    "step3Text": "Impresión DTF a todo color, sin mínimo de unidades. Pagas como te quede cómodo y lo enviamos a toda Venezuela."
+  },
+  "business": {
+    "title": "Para tu empresa",
+    "personalTitle": "Uso personal",
+    "personalText": "Cumpleaños, aniversarios y fechas especiales: tu frase, tu foto o tu diseño en una franela que no existe en ningún otro clóset.",
+    "corporateTitle": "Uso corporativo",
+    "corporateText": "Uniformes, merchandising y franelas para eventos, con tu logo o el diseño de tu empresa.",
+    "creativeTitle": "Uso creativo",
+    "creativeText": "Tu marca de ropa, tu banda o tu emprendimiento: lleva tu idea del boceto a la franela y mírala en 3D antes de pedir.",
+    "cta": "Escríbenos por WhatsApp"
+  },
+  "trust": {
+    "title": "Por qué comprar aquí",
+    "shippingTitle": "Envío a toda Venezuela",
+    "shippingText": "Te lo enviamos a la puerta de tu casa.",
+    "techniquesTitle": "DTF y sublimación",
+    "techniquesText": "Impresión a todo color, resistente a los lavados.",
+    "paymentTitle": "Pagas como te quede cómodo",
+    "paymentText": "{{methods}}",
+    "guaranteeTitle": "Sin mínimo de unidades",
+    "guaranteeText": "Una franela o un pedido completo: tú decides."
+  },
+  "finalCta": {
+    "title": "¿Listo para tu franela?",
+    "text": "Elige un diseño de nuestro catálogo o empieza en blanco y hazlo tuyo.",
+    "button": "Explorar los diseños"
   },
   "products": {
     "loading": "Cargando productos...",
