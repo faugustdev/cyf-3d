@@ -8,6 +8,10 @@
 #
 # Tras subir, define VITE_CAMPAIGN_ASSET_BASE en Vercel apuntando al dominio
 # público del bucket, p.ej. https://cdn.cyfcustom.site (Custom Domain en R2).
+#
+# Las subidas usan `--remote` a propósito: sin ese flag, wrangler 4 escribe
+# en el store local (.wrangler/state/v3/r2/) y sale con código 0 sin subir
+# nada a la nube.
 set -euo pipefail
 
 BUCKET="${R2_CAMPAIGN_BUCKET:-cyf-campaign}"
@@ -23,14 +27,20 @@ command -v wrangler >/dev/null 2>&1 || {
 
 echo "Subiendo assets a r2://$BUCKET ..."
 
+# `--remote` es obligatorio: en wrangler 4 el default es el modo LOCAL, que
+# escribe los blobs bajo `.wrangler/state/v3/r2/` y sale con código 0 sin
+# subir nada a la nube. Sin este flag, el script "tiene éxito" y el bucket
+# remoto sigue vacío.
 wrangler r2 object put "$BUCKET/model.glb" \
   --file "$DIR/model.glb" \
   --content-type model/gltf-binary \
-  --cache-control "public, max-age=604800"
+  --cache-control "public, max-age=604800" \
+  --remote
 
 wrangler r2 object put "$BUCKET/logo.png" \
   --file "$DIR/logo.png" \
   --content-type image/png \
-  --cache-control "public, max-age=604800"
+  --cache-control "public, max-age=604800" \
+  --remote
 
 echo "Listo. Luego configura VITE_CAMPAIGN_ASSET_BASE en Vercel."
