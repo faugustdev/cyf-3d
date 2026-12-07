@@ -1,0 +1,176 @@
+import { describe, it, expect } from 'vitest';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { slugFromFilename, dedupeByChecksum, parseManifest } from '../ingest-navidad.mjs';
+
+const execFileAsync = promisify(execFile);
+
+const SCRIPT_PATH = fileURLToPath(new URL('../ingest-navidad.mjs', import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+
+/** Crea un directorio temporal con ficheros de prueba y lo devuelve. */
+async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
+  const dir = await mkdtemp(path.join(tmpdir(), 'cyf-ingest-test-'));
+  try {
+    return await fn(dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+describe('slugFromFilename', () => {
+  it('extrae el id de mensaje final', () => {
+    expect(slugFromFilename('photo_2026-10-05_06-33-34_26389.jpg')).toBe('navidad-26389');
+  });
+
+  it('ignora el sufijo de duplicado', () => {
+    expect(slugFromFilename('photo_2026-11-11_11-37-45_27088 (1).jpg')).toBe('navidad-27088');
+  });
+
+  it('cae a un nombre saneado cuando no hay id', () => {
+    expect(slugFromFilename('diseño especial.jpg')).toBe('navidad-diseno-especial');
+  });
+
+  it('acepta cualquier sufijo numerico de duplicado', () => {
+    expect(slugFromFilename('photo_2026-11-11_11-37-45_27088 (2).jpg')).toBe('navidad-27088');
+  });
+
+  it('no confunde la fecha con el id', () => {
+    expect(slugFromFilename('photo_2026-10-05_06-33-34_26389.png')).toBe('navidad-26389');
+  });
+});
+
+describe('dedupeByChecksum', () => {
+  it('conserva la primera entrada de cada checksum', () => {
+    const entries = [
+      { checksum: 'a', slug: 'navidad-1' },
+      { checksum: 'b', slug: 'navidad-2' },
+      { checksum: 'a', slug: 'navidad-3' },
+    ];
+    expect(dedupeByChecksum(entries).map((e) => e.slug)).toEqual(['navidad-1', 'navidad-2']);
+  });
+
+  it('devuelve un array vacio sin entradas', () => {
+    expect(dedupeByChecksum([])).toEqual([]);
+  });
+
+  it('conserva el objeto original intacto, no una copia recortada', () => {
+    const first = { checksum: 'a', slug: 'navidad-1', bytes: 10 };
+    const dup = { checksum: 'a', slug: 'navidad-9', bytes: 10 };
+    const result = dedupeByChecksum([first, dup]);
+    expect(result).toHaveLength(1);
+    expect(result[0]).toBe(first);
+  });
+});
+
+describe('parseManifest', () => {
+  it('parsea entradas validas', () => {
+    const json = JSON.stringify([
+      { slug: 'navidad-26389', title: 'Navidad 26389', mockup_url: 'https://x/na/a.jpg', sort_order: 0 },
+    ]);
+    expect(parseManifest(json)).toHaveLength(1);
+  });
+
+  it('conserva todos los campos de una entrada valida', () => {
+    const entry = {
+      slug: 'navidad-26389',
+      title: 'Navidad 26389',
+      mockup_url: 'https://x/na/a.jpg',
+      artwork_url: null,
+      sort_order: 7,
+      is_public: true,
+    };
+    expect(parseManifest(JSON.stringify([entry]))).toEqual([entry]);
+  });
+
+  it('descarta entradas sin slug o sin mockup_url', () => {
+    const json = JSON.stringify([
+      { slug: 'navidad-1', mockup_url: 'https://x/na/a.jpg' },
+      { title: 'sin slug', mockup_url: 'https://x/na/b.jpg' },
+      { slug: 'navidad-3' },
+    ]);
+    expect(parseManifest(json)).toHaveLength(1);
+  });
+
+  it('descarta la entrada invalida y se queda con la valida', () => {
+    const json = JSON.stringify([
+      { title: 'sin slug', mockup_url: 'https://x/na/b.jpg' },
+      { slug: 'navidad-1', mockup_url: 'https://x/na/a.jpg' },
+    ]);
+    const parsed = parseManifest(json);
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].slug).toBe('navidad-1');
+  });
+
+  it('descarta entradas con slug o mockup_url vacios', () => {
+    const json = JSON.stringify([
+      { slug: '', mockup_url: 'https://x/na/a.jpg' },
+      { slug: 'navidad-2', mockup_url: '' },
+    ]);
+    expect(parseManifest(json)).toEqual([]);
+  });
+
+  it('devuelve un array vacio para json malformado', () => {
+    expect(parseManifest('{not json')).toEqual([]);
+  });
+
+  it('devuelve un array vacio si el json no es un array', () => {
+    expect(parseManifest('{"slug":"navidad-1"}')).toEqual([]);
+  });
+});
+
+describe('ingest-navidad (CLI)', () => {
+  it('deduplica por MD5 y escribe el manifiesto', async () => {
+    await withTempDir(async (dir) => {
+      // Dos ficheros con contenido identico (patron real " (1)") y uno distinto.
+      await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_27088.jpg'), 'contenido-a');
+      await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_27088 (1).jpg'), 'contenido-a');
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido-b');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      const { stdout } = await execFileAsync(
+        process.execPath,
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        { cwd: REPO_ROOT },
+      );
+
+      expect(stdout).toContain('Found 3 files');
+      expect(stdout).toContain('1 duplicates removed');
+      expect(stdout).toContain('2 unique');
+
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      expect(manifest).toHaveLength(2);
+      expect(manifest.map((e: { slug: string }) => e.slug).sort()).toEqual([
+        'navidad-26389',
+        'navidad-27088',
+      ]);
+      expect(manifest.map((e: { sort_order: number }) => e.sort_order).sort()).toEqual([0, 1]);
+      for (const entry of manifest) {
+        expect(entry.mockup_url).toMatch(/^https:\/\/cdn\.cyfcustom\.site\/catalog\/na\/navidad-\d+\.jpg$/);
+        expect(entry.is_public).toBe(true);
+      }
+    });
+  });
+
+  it('falla con error explicito cuando dos ficheros unicos comparten slug', async () => {
+    await withTempDir(async (dir) => {
+      // Mismo id final, distinto contenido: el slug seria duplicado y
+      // catalog_items.slug es UNIQUE en la base de datos.
+      await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_27088.jpg'), 'contenido-a');
+      await writeFile(path.join(dir, 'photo_2026-12-12_09-00-00_27088.jpg'), 'contenido-b');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      await expect(
+        execFileAsync(
+          process.execPath,
+          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+          { cwd: REPO_ROOT },
+        ),
+      ).rejects.toThrow(/slug/i);
+    });
+  });
+});

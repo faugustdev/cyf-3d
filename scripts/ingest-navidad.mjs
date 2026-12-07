@@ -1,0 +1,226 @@
+#!/usr/bin/env node
+/**
+ * Ingesta los mockups del catálogo de Navidad en Cloudflare R2.
+ *
+ * Deduplica por MD5, de modo que reejecutarlo solo sube lo que falta. Es
+ * seguro ejecutar contra la misma carpeta tantas veces como haga falta.
+ *
+ * Uso:
+ *   node scripts/ingest-navidad.mjs \
+ *     --src "$HOME/Google Drive/My Drive/JGraficos-Groups/navidad" \
+ *     [--bucket cyf-catalog] [--dry-run] [--manifest catalog-items.navidad.json]
+ *
+ * Requiere un wrangler autenticado (`wrangler login`): el script no puede
+ * autenticarse por su cuenta.
+ *
+ * Antes de hashear y subir, los ficheros de origen se copian a un directorio
+ * temporal local. La carpeta de origen está en Google Drive, que es I/O de
+ * red: hashear los 350 ficheros directamente tarda minutos y puede agotar el
+ * tiempo del proceso. El temporal vive fuera del repo y se borra al
+ * terminar, así que no hay forma de commitear imágenes por accidente.
+ */
+import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
+import { copyFile, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const execFileAsync = promisify(execFile);
+
+const DEFAULT_BUCKET = 'cyf-catalog';
+const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
+const ASSET_BASE = 'https://cdn.cyfcustom.site';
+
+// ─── Pure helpers (exported for tests) ─────────────────────────────────────
+
+/** photo_2026-10-05_06-33-34_26389.jpg → navidad-26389 */
+export function slugFromFilename(filename) {
+  const base = filename.replace(/\.[^.]+$/, '');       // strip extension
+  const withoutDup = base.replace(/\s\(\d+\)$/, '');     // strip " (1)"
+  const idMatch = withoutDup.match(/_(\d+)$/);
+  if (idMatch) return `navidad-${idMatch[1]}`;
+  const sanitized = withoutDup
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `navidad-${sanitized || 'sin-id'}`;
+}
+
+/** Keeps the first entry for each checksum. */
+export function dedupeByChecksum(entries) {
+  const seen = new Set();
+  const out = [];
+  for (const entry of entries) {
+    if (seen.has(entry.checksum)) continue;
+    seen.add(entry.checksum);
+    out.push(entry);
+  }
+  return out;
+}
+
+/** Parses the manifest JSON, dropping malformed entries. */
+export function parseManifest(json) {
+  let raw;
+  try {
+    raw = JSON.parse(json);
+  } catch (error) {
+    // Contrato explícito: un manifiesto ilegible se trata como vacío, no como
+    // un error fatal. Es la razón de existir de esta función. El error no se
+    // silencia: se reporta por stderr antes de devolver el array vacío.
+    console.warn(
+      `[ingest-navidad] Manifiesto ilegible (${error instanceof Error ? error.message : String(error)}); se trata como vacío.`,
+    );
+    return [];
+  }
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (e) => e && typeof e.slug === 'string' && e.slug.length > 0 &&
+           typeof e.mockup_url === 'string' && e.mockup_url.length > 0
+  );
+}
+
+// ─── CLI ────────────────────────────────────────────────────────────────────
+
+function parseArgs(argv) {
+  const args = {
+    src: '',
+    bucket: DEFAULT_BUCKET,
+    dryRun: false,
+    manifestPath: DEFAULT_MANIFEST_PATH,
+  };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === '--src') args.src = argv[++i] ?? '';
+    else if (a === '--bucket') args.bucket = argv[++i] ?? DEFAULT_BUCKET;
+    else if (a === '--manifest') args.manifestPath = argv[++i] ?? DEFAULT_MANIFEST_PATH;
+    else if (a === '--dry-run') args.dryRun = true;
+    else throw new Error(`Argumento desconocido: ${a}`);
+  }
+  return args;
+}
+
+/** MD5 del fichero, leído en streaming para no cargar el archivo en memoria. */
+async function checksum(filePath) {
+  const hash = createHash('md5');
+  const stream = createReadStream(filePath);
+  for await (const chunk of stream) hash.update(chunk);
+  return hash.digest('hex');
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (!args.src) {
+    console.error('Missing --src <folder>');
+    process.exit(1);
+  }
+
+  const files = (await readdir(args.src)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+  console.log(`Found ${files.length} files in ${args.src}`);
+
+  // Copia local: hashear y subir contra Google Drive es I/O de red.
+  const stageDir = await mkdtemp(path.join(tmpdir(), 'cyf-ingest-navidad-'));
+  try {
+    const withChecksums = [];
+    for (const file of files) {
+      const stagedPath = path.join(stageDir, file);
+      await copyFile(path.join(args.src, file), stagedPath);
+      const info = await stat(stagedPath);
+      withChecksums.push({
+        file,
+        bytes: info.size,
+        checksum: await checksum(stagedPath),
+      });
+    }
+
+    const unique = dedupeByChecksum(withChecksums);
+    console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
+
+    const entries = [];
+    for (const [index, item] of unique.entries()) {
+      const slug = slugFromFilename(item.file);
+      const ext = path.extname(item.file).toLowerCase();
+      const key = `catalog/na/${slug}${ext}`;
+      entries.push({
+        slug,
+        title: slug,
+        mockup_key: key,
+        mockup_url: `${ASSET_BASE}/${key}`,
+        artwork_url: null,
+        product_id: null,
+        design_id: null,
+        price_cents: null,
+        sizes: null,
+        sort_order: index,
+        is_public: true,
+        bytes: item.bytes,
+        checksum: item.checksum,
+        // Campos internos: no forman parte del manifiesto.
+        file: item.file,
+        // Ruta local ya copiada: se sube desde aquí, no desde Google Drive.
+        stagedPath: path.join(stageDir, item.file),
+      });
+    }
+
+    // catalog_items.slug es UNIQUE en la base de datos: dos ficheros distintos
+    // con el mismo id final producirían el mismo slug y el seed los
+    // sobrescribiría en silencio, perdiendo un design.
+    const bySlug = new Map();
+    for (const entry of entries) {
+      const previous = bySlug.get(entry.slug);
+      if (previous) {
+        throw new Error(
+          `Slug duplicado "${entry.slug}": ${previous.file} y ${entry.file} ` +
+          `tienen contenido distinto pero el mismo id final.`,
+        );
+      }
+      bySlug.set(entry.slug, entry);
+    }
+
+    const manifest = entries.map(
+      ({ mockup_key, bytes, checksum, file, stagedPath, ...rest }) => rest,
+    );
+
+    if (args.dryRun) {
+      // El manifiesto describe los ficheros de origen, no el estado de R2, así
+      // que se puede emitir sin subir nada.
+      await writeFile(args.manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+      console.log(JSON.stringify(manifest.slice(0, 3), null, 2));
+      console.log(`Dry run: ${entries.length} entries would be uploaded.`);
+      console.log(`Wrote ${args.manifestPath} with ${manifest.length} entries.`);
+      return;
+    }
+
+    for (const entry of entries) {
+      try {
+        await execFileAsync('wrangler', [
+          'r2', 'object', 'put', `${args.bucket}/${entry.mockup_key}`,
+          '--file', entry.stagedPath,
+          '--content-type', entry.stagedPath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
+          '--cache-control', 'public, max-age=31536000, immutable',
+        ]);
+      } catch (error) {
+        throw new Error(`No se pudo subir ${entry.mockup_key} al bucket ${args.bucket}: ${error.message}`);
+      }
+      process.stdout.write('.');
+    }
+    process.stdout.write('\n');
+
+    await writeFile(args.manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    console.log(`Wrote ${args.manifestPath} with ${manifest.length} entries.`);
+  } finally {
+    await rm(stageDir, { recursive: true, force: true });
+  }
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
