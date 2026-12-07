@@ -781,10 +781,20 @@ Expected: 292 puntos de progreso y "Wrote catalog-items.navidad.json with 292 en
 Verificar:
 
 ```bash
-wrangler r2 object list cyf-catalog --prefix catalog/na/ | head -5
+wrangler r2 bucket list
+wrangler r2 object get cyf-catalog/catalog/na/navidad-26389.jpg --remote --file /dev/null
 ```
 
-Expected: lista objetos bajo `catalog/na/`.
+Expected: `wrangler r2 bucket list` muestra `cyf-catalog`, y el `object get`
+termina con "Download complete." (código 0). Si la clave no existiera,
+wrangler respondería "The specified key does not exist." y saldría con código 1.
+
+> **Nota:** en wrangler 4 no existe `wrangler r2 object list`; bajo `r2 object`
+> solo hay `get`, `put` y `delete`. Para comprobar que las 292 imágenes están
+> subidas, hay que ir una a una con `r2 object get` sobre una clave conocida
+> (o descargar el manifiesto y verificar cada `mockup_url`). El flag `--remote`
+> es obligatorio en el `get`: sin él wrangler lee el store local
+> (`.wrangler/state/v3/r2/`) y daría un falso positivo.
 
 - [ ] **Step 7: Commit**
 
@@ -2580,7 +2590,11 @@ npm run build         # ✓ built
 - La misma consulta con `is_public=eq.false` devuelve `[]`.
 
 **R2:**
-- `wrangler r2 object list cyf-catalog --prefix catalog/na/` lista los objetos.
+- `wrangler r2 bucket list` muestra `cyf-catalog`.
+- `wrangler r2 object get cyf-catalog/catalog/na/navidad-26389.jpg --remote --file /dev/null`
+  termina con "Download complete." (código 0), lo que prueba que el objeto
+  está en el bucket remoto. (En wrangler 4 no existe `r2 object list`; bajo
+  `r2 object` solo hay `get`, `put` y `delete`.)
 - La primera imagen de la retícula carga con HTTP 200.
 
 ---

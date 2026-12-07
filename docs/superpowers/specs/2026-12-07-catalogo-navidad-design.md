@@ -425,7 +425,10 @@ luego se corrigen los errores que aparecen.
 - Con la anon key, `GET /rest/v1/catalog_items?is_public=eq.false` devuelve `[]` (RLS efectiva).
 
 **Assets**
-- `wrangler r2 object list` muestra ~290 objetos bajo `catalog/na/`.
+- `wrangler r2 bucket list` muestra `cyf-catalog`, y
+  `wrangler r2 object get cyf-catalog/catalog/na/navidad-26389.jpg --remote --file /dev/null`
+  termina con "Download complete." (código 0). En wrangler 4 no existe
+  `wrangler r2 object list`; bajo `r2 object` solo hay `get`, `put` y `delete`.
 - La primera imagen de la retícula carga con HTTP 200 desde `cdn.cyfcustom.site`.
 
 **UI (a 1440 / 1024 / 768 / 390)**
