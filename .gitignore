@@ -6,6 +6,9 @@ dist
 .env.local
 .env.*.local
 
+# Credenciales por carpeta (direnv): solo se versiona .envrc, que solo cablea.
+.envrc.secrets
+
 # Local tooling & logs
 .aiyou-dev/
 GEMINI.md
