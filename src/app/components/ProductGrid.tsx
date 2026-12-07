@@ -17,10 +17,13 @@ type Availability = Product['availability'];
  * El namespace `landing` no tiene una clave para este estado y el fichero de
  * copy (`src/i18n/locales/es/landing.json`) no es de esta tarea, así que el
  * texto vive aquí, centralizado como en `catalog/CatalogEmpty.tsx`.
+ *
+ * El aviso no promete el catálogo: en el escenario sin catálogo publicado
+ * ese destino también está vacío, así que la salida es el configurador 3D.
  */
 const EMPTY_COPY = {
   title: 'Todavía no hay prendas publicadas',
-  text: 'Estamos preparando la colección. Mientras tanto, mira los diseños disponibles en el catálogo.',
+  text: 'Estamos preparando la colección. Mientras tanto, diseña tu prenda en 3D y mira cómo queda.',
 };
 
 /**
@@ -237,7 +240,8 @@ export function ProductGrid() {
           </div>
         ) : products.length === 0 ? (
           // Ninguna sección queda pelada: sin prendas publicadas se explica y
-          // se ofrece el catálogo, no un encabezado solo.
+          // se ofrece el configurador 3D, no un encabezado solo. El catálogo
+          // puede estar vacío también, así que no se manda allí.
           <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card px-6 py-12 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
               <PackageOpen size={24} style={{ color: 'var(--primary)' }} aria-hidden />
@@ -245,10 +249,10 @@ export function ProductGrid() {
             <h3 className="mt-5 text-xl font-bold text-foreground">{EMPTY_COPY.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">{EMPTY_COPY.text}</p>
             <Link
-              to="/catalogo"
+              to="/configurator/franela-sencilla"
               className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border px-6 py-3 font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              {t('designs.ctaAll')}
+              {t('designs.emptyCta')}
             </Link>
           </div>
         ) : (

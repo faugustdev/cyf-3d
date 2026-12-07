@@ -64,8 +64,8 @@
   "products": {
     "loading": "Cargando productos...",
     "title": "Elige tu ",
-    "titleHighlight": "base",
-    "description": "Selecciona el producto que quieres personalizar y comienza a crear tu diseño único",
+    "titleHighlight": "prenda",
+    "description": "Franelas, tazas y termos. Personaliza los que se pueden personalizar en 3D.",
     "customize": "Personalizar",
     "fromPrice": "Desde ${{price}}",
     "freeShipping": "¡Envío gratis en pedidos mayores a $50!"

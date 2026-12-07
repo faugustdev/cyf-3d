@@ -171,14 +171,29 @@ export default function App() {
               <Route path="/admin/audit"               element={<AdminRoute><AdminAuditPage /></AdminRoute>} />
               <Route path="/admin/calculations"        element={<AdminRoute><AdminHistoryPage /></AdminRoute>} />
 
-              {/* ── Protected tools ─────────────────────────────────────── */}
+              {/* ── Configurador 3D — RUTA PÚBLICA (sin sesión) ─────────────
+                  El 3D es la herramienta del cliente: es el destino del CTA
+                  del hero y de los estados vacíos, así que exigir sesión
+                  convertía el CTA principal de la portada en un callejón sin
+                  salida que terminaba en el login de administración.
+
+                  Funciona sin sesión a propósito:
+                    · `product_models` y `product_categories` tienen política
+                      de lectura pública (RLS) y el GLB del modelo está en un
+                      bucket público.
+                    · La biblioteca de diseños privada degrada sola:
+                      `useDesignLibrary` devuelve listas vacías y
+                      `DesignLibrary` muestra su aviso de «inicia sesión».
+
+                  El guardado de Designs sigue exigiendo sesión, pero lo
+                  impone la RLS de la tabla `designs`, no esta ruta.
+
+                  NO volver a envolver esta ruta en <ProtectedRoute>. */}
               <Route path="/configurator/:slug" element={
-                <ProtectedRoute>
-                  {/* Nested Suspense: overrides PageLoader with the 3D-specific message */}
-                  <Suspense fallback={<ConfiguratorLoader />}>
-                    <ConfiguratorWorkspace />
-                  </Suspense>
-                </ProtectedRoute>
+                /* Nested Suspense: overrides PageLoader with the 3D-specific message */
+                <Suspense fallback={<ConfiguratorLoader />}>
+                  <ConfiguratorWorkspace />
+                </Suspense>
               } />
               {/* Backward-compat: redirect legacy /configurator to the gallery (no model preselected) */}
               <Route path="/configurator" element={<Navigate to="/configurator/_" replace />} />

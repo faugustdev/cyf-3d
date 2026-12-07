@@ -7,6 +7,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
+  SheetDescription,
   SheetFooter,
 } from './ui/sheet';
 
@@ -156,6 +157,12 @@ export function CartDrawer() {
               </button>
             )}
           </div>
+          {/* Descripción accesible del diálogo: Radix la exige para
+              `aria-describedby` y sin ella avisa en consola. No se ve: es
+              texto solo para lectores de pantalla. */}
+          <SheetDescription className="sr-only">
+            Revisa las prendas que has añadido, ajusta las cantidades y continúa al pedido.
+          </SheetDescription>
         </SheetHeader>
 
         {/* Items */}
