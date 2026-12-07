@@ -5,11 +5,14 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { ShoppingBag, ChevronDown, Loader2 } from 'lucide-react';
+import { ShoppingBag, ChevronDown, Loader2, MessageCircle } from 'lucide-react';
 import { cartAtom, cartTotalAtom, cartCountAtom } from '../store/atoms';
 import { createOrderWithItems } from '../lib/api/ordersApi';
 import { Input } from '../components/ui/input';
 import { cn } from '../components/ui/utils';
+import { usePaymentMethods } from '../hooks/usePaymentMethods';
+import type { PaymentMethod } from '../hooks/usePaymentMethods';
+import { useCompanyInfo } from '../hooks/useCompanyInfo';
 
 // ─── Zod schema ────────────────────────────────────────────────────────────
 
@@ -106,6 +109,88 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
     <h2 className="text-base font-bold text-foreground border-b border-border pb-2 mb-4">
       {children}
     </h2>
+  );
+}
+
+// ─── Payment methods ────────────────────────────────────────────────────────
+
+/**
+ * Normaliza las instrucciones de un método de pago.
+ *
+ * La tabla admite `NULL` y también cadenas vacías: en ambos casos el método
+ * se pinta solo con su nombre, nunca con un hueco ni con un «null».
+ */
+function normalizeInstructions(instructions: string | null): string | null {
+  const trimmed = instructions?.trim() ?? '';
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+/**
+ * Sección de métodos de pago.
+ *
+ * Los métodos salen de la tabla `payment_methods` (vía `usePaymentMethods`), no
+ * de campos sueltos de `company_info`: el negocio los configura sin tocar el
+ * checkout. La tabla puede no existir todavía (la migración aún no está en el
+ * remoto), así que el hook degrada a una lista vacía y esta sección cae en el
+ * camino de respaldo —WhatsApp—, que es el mismo que usa el resto del sitio.
+ * Un método sin instrucciones se muestra únicamente con su nombre.
+ */
+function PaymentMethodsSection() {
+  const { methods, loading } = usePaymentMethods();
+  const { info } = useCompanyInfo();
+
+  const items: PaymentMethod[] = methods.map((method) => ({
+    ...method,
+    instructions: normalizeInstructions(method.instructions),
+  }));
+
+  const phone = info.phone.trim();
+  const whatsappUrl = phone ? `https://wa.me/${phone}` : null;
+
+  return (
+    <div>
+      <SectionTitle>Métodos de pago</SectionTitle>
+
+      {loading ? (
+        <p className="text-sm text-muted-foreground">Cargando métodos de pago…</p>
+      ) : items.length > 0 ? (
+        <ul className="flex flex-col gap-3">
+          {items.map((method) => (
+            <li key={method.id} className="rounded-xl border border-border bg-card p-4">
+              <h3 className="text-sm font-bold text-foreground">{method.name}</h3>
+              {method.instructions && (
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground whitespace-pre-line">
+                  {method.instructions}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4">
+          <p className="text-sm font-semibold text-amber-800 dark:text-amber-300 mb-1">
+            ¿Cómo funciona el pago?
+          </p>
+          <p className="text-sm text-amber-700 dark:text-amber-400">
+            Ahora mismo no hay métodos de pago publicados en la web. Confirma tu pedido y
+            escríbenos por WhatsApp: te enviamos los datos para pagar. Podrás subir tu
+            comprobante directamente desde la página del pedido.
+          </p>
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              style={{ backgroundColor: 'var(--vibrant-orange)', color: 'var(--dark-text)' }}
+            >
+              <MessageCircle size={16} aria-hidden />
+              Escríbenos por WhatsApp
+            </a>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -266,22 +351,14 @@ export function CheckoutPage() {
               </div>
             </div>
 
-            {/* Payment info note */}
-            <div className="rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-4">
-              <p className="text-sm font-semibold text-amber-800 dark:text-amber-300 mb-1">
-                ¿Cómo funciona el pago?
-              </p>
-              <p className="text-sm text-amber-700 dark:text-amber-400">
-                Después de confirmar tu pedido te mostraremos los datos de pago (Zelle, Pago Móvil, transferencia).
-                Podrás subir tu comprobante directamente desde la página del pedido.
-              </p>
-            </div>
+            {/* Payment methods */}
+            <PaymentMethodsSection />
 
             {/* Submit */}
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center justify-center gap-2 w-full py-4 rounded-xl text-white font-bold text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed"
+              className="flex items-center justify-center gap-2 w-full py-4 rounded-xl text-white font-bold text-base transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ backgroundColor: 'var(--vibrant-orange)' }}
             >
               {submitting ? (
