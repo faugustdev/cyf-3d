@@ -12,7 +12,9 @@
     "isolatedModules": true,
     "noEmit": true,
     "allowJs": true,
-    "strict": false
+    "allowImportingTsExtensions": true,
+    "types": ["vite/client"],
+    "strict": true
   },
   "include": [
     "src",
