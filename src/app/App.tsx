@@ -30,6 +30,7 @@ const CheckoutPage        = lazyPage(() => import('./pages/CheckoutPage'),      
 const MyOrdersPage        = lazyPage(() => import('./pages/MyOrdersPage'),       'MyOrdersPage');
 const CalculatorSuitePage = lazyPage(() => import('./pages/CalculatorSuitePage'), 'CalculatorSuitePage');
 const JuntosASeulPage     = lazyPage(() => import('./pages/JuntosASeulPage'),     'JuntosASeulPage');
+const NotFoundPage        = lazyPage(() => import('./pages/NotFoundPage'),        'NotFoundPage');
 
 // ── Admin pages (lazy) — never downloaded by non-admin visitors ───────────
 const AdminLogin            = lazyPage(() => import('./pages/AdminLogin'),                    'AdminLogin');
@@ -176,6 +177,9 @@ export default function App() {
               <Route path="/calculators" element={
                 <ProtectedRoute><CalculatorSuitePage /></ProtectedRoute>
               } />
+
+              {/* ── 404 — must be last ─────────────────────────────────── */}
+              <Route path="*" element={<NotFoundPage />} />
 
             </Routes>
           </Suspense>
