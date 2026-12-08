@@ -5,6 +5,11 @@
 // size — the 3D model's UV layout is what actually controls how a texture
 // maps to the surface, but a matching aspect ratio in the 2D editor
 // prevents squishing.
+//
+// The areas are defined for a 600px canvas. A smaller canvas (the 2D
+// mockup maker fits it in a narrow column) scales them proportionally, and
+// the layer coordinates are normalized (0-1) with `scale` as a fraction of
+// the print-area width, so nothing changes for the 3D texture sync.
 
 import type * as fabric from 'fabric';
 import type { SectionId } from '../../types/sections';
@@ -24,17 +29,24 @@ export const SECTION_PRINT_AREAS: Record<SectionId, { width: number; height: num
 /** Default print area when the section isn't in the lookup (defensive). */
 export const DEFAULT_PRINT_AREA = { width: 400, height: 500 };
 
-/** Convenience accessor with fallback. */
-export function getPrintArea(section: SectionId) {
-  return SECTION_PRINT_AREAS[section] ?? DEFAULT_PRINT_AREA;
+/**
+ * Convenience accessor with fallback.
+ *
+ * `size` is the side of the square canvas the area has to fit in. The area
+ * keeps its aspect ratio and scales down with the canvas.
+ */
+export function getPrintArea(section: SectionId, size: number = CANVAS_SIZE) {
+  const base = SECTION_PRINT_AREAS[section] ?? DEFAULT_PRINT_AREA;
+  const factor = size / CANVAS_SIZE;
+  return { width: base.width * factor, height: base.height * factor };
 }
 
 /** Centered print-area rect (the dashed outline + clip path). */
-export function getPrintRect(section: SectionId) {
-  const { width: w, height: h } = getPrintArea(section);
+export function getPrintRect(section: SectionId, size: number = CANVAS_SIZE) {
+  const { width: w, height: h } = getPrintArea(section, size);
   return {
-    x: (CANVAS_SIZE - w) / 2,
-    y: (CANVAS_SIZE - h) / 2,
+    x: (size - w) / 2,
+    y: (size - h) / 2,
     width: w,
     height: h,
   };

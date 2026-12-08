@@ -25,10 +25,24 @@ interface FabricEditorProps {
   height?: number;
   activeSection: SectionId;
   onCanvasUpdate: (dataURL: string) => void;
+  /**
+   * Color de fondo del lienzo.
+   *
+   * Por defecto es transparente, que es lo que quiere el configurador 3D: el
+   * lienzo se pega sobre la textura de la malla. El maquetador 2D sí lo
+   * pinta del color de la prenda, para que la zona punteada se lea sobre la
+   * tela y no sobre el vacío.
+   */
+  backgroundColor?: string;
+  /** Oculta la línea de ayuda de bajo el lienzo (el maquetador pone la suya). */
+  hideHint?: boolean;
 }
 
 export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
-  function FabricEditor({ width = CANVAS_SIZE, height = CANVAS_SIZE, activeSection, onCanvasUpdate }, ref) {
+  function FabricEditor(
+    { width = CANVAS_SIZE, height = CANVAS_SIZE, activeSection, onCanvasUpdate, backgroundColor = 'rgba(0,0,0,0)', hideHint = false },
+    ref,
+  ) {
     const canvasElRef = useRef<HTMLCanvasElement>(null);
     const fcRef = useRef<fabric.Canvas | null>(null);
     const [layers, setLayers] = useAtom(layersAtom);
@@ -50,8 +64,8 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
           multiplier: 4,
           left: 0,
           top: 0,
-          width: CANVAS_SIZE,
-          height: CANVAS_SIZE,
+          width,
+          height,
         } as fabric.TDataUrlOptions);
       },
       addImageFromURL: (url: string, layerId: string) => {
@@ -61,8 +75,8 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
           const maxDim = Math.min(width, height) * 0.6;
           const scale = maxDim / Math.max(img.width!, img.height!);
           img.set({
-            left: CANVAS_SIZE / 2,
-            top: CANVAS_SIZE / 2,
+            left: width / 2,
+            top: height / 2,
             originX: 'center',
             originY: 'center',
             scaleX: scale,
@@ -86,11 +100,11 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
         multiplier: 4,
         left: 0,
         top: 0,
-        width: CANVAS_SIZE,
-        height: CANVAS_SIZE,
+        width,
+        height,
       } as fabric.TDataUrlOptions);
       onCanvasUpdate(dataURL);
-    }, [onCanvasUpdate]);
+    }, [onCanvasUpdate, width, height]);
 
     // Sync fabric objects → Jotai layers
     const syncToAtoms = useCallback(() => {
@@ -104,12 +118,12 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
           if (!obj) return layer;
           const fabScale = obj.scaleX ?? 1;
           const sharedScale = layer.naturalWidth
-            ? (fabScale * layer.naturalWidth) / (getPrintRect(activeSection).width)
+            ? (fabScale * layer.naturalWidth) / (getPrintRect(activeSection, width).width)
             : fabScale;
           return {
             ...layer,
-            x: (obj.left ?? CANVAS_SIZE / 2) / CANVAS_SIZE,
-            y: (obj.top ?? CANVAS_SIZE / 2) / CANVAS_SIZE,
+            x: (obj.left ?? width / 2) / width,
+            y: (obj.top ?? height / 2) / height,
             scale: sharedScale,
             rotation: obj.angle ?? 0,
             flipX: !!obj.flipX,
@@ -135,7 +149,7 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
       fcRef.current = fc;
 
       // Dashed print area border
-      const printRect = getPrintRect(activeSection);
+      const printRect = getPrintRect(activeSection, width);
       const border = new fabric.Rect({
         left: printRect.x,
         top: printRect.y,
@@ -183,7 +197,7 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
         if (!canvas) return;
         const bounds = obj.getBoundingRect();
         const canvasRect = canvas.getBoundingClientRect();
-        const zoom = canvasRect.width / CANVAS_SIZE;
+        const zoom = canvasRect.width / width;
         const left = canvasRect.left + (bounds.left + bounds.width / 2) * zoom;
         const top  = canvasRect.top  + (bounds.top + bounds.height) * zoom + FABRIC_TOOLBAR_OFFSET_Y;
         setToolbar({ visible: true, left, top });
@@ -198,6 +212,15 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
         fcRef.current = null;
       };
     }, [width, height]); // eslint-disable-line react-hooks/exhaustive-deps
+
+    // El fondo se actualiza aparte: si fuera parte del efecto de creación, un
+    // cambio de color de prenda recrearía el lienzo y perdería la maqueta.
+    useEffect(() => {
+      const fc = fcRef.current;
+      if (!fc) return;
+      fc.backgroundColor = backgroundColor;
+      fc.requestRenderAll();
+    }, [backgroundColor]);
 
     // Filter objects by active section
     useEffect(() => {
@@ -217,7 +240,7 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
     useEffect(() => {
       const fc = fcRef.current;
       if (!fc) return;
-      const printRect = getPrintRect(activeSection);
+      const printRect = getPrintRect(activeSection, width);
       const border = fc.getObjects().find((o: any) => !o.data?.layerId);
       if (border) {
         border.set({
@@ -254,7 +277,7 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
       toRemove.forEach((o) => fc.remove(o));
 
       // Add new layers that don't have fabric objects yet
-      const printRect = getPrintRect(activeSection);
+      const printRect = getPrintRect(activeSection, width);
       for (const layer of layers) {
         if (existingIds.has(layer.id)) continue;
         fabric.FabricImage.fromURL(layer.thumbnail, { crossOrigin: 'anonymous' }).then((img) => {
@@ -263,8 +286,8 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
           const naturalW = layer.naturalWidth ?? img.width ?? 1;
           const fabScale = (printRect.width * sharedScale) / naturalW;
           img.set({
-            left: (layer.x ?? 0.5) * CANVAS_SIZE,
-            top: (layer.y ?? 0.4) * CANVAS_SIZE,
+            left: (layer.x ?? 0.5) * width,
+            top: (layer.y ?? 0.4) * height,
             originX: 'center',
             originY: 'center',
             scaleX: fabScale,
@@ -296,6 +319,8 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
       setLayers,
       syncToAtoms,
       clearToolbar: () => setToolbar(null),
+      canvasWidth: width,
+      canvasHeight: height,
     });
 
     return (
@@ -306,9 +331,11 @@ export const FabricEditor = forwardRef<FabricEditorHandle, FabricEditorProps>(
         >
           <canvas ref={canvasElRef} className="w-full h-full" />
         </div>
-        <p className="text-xs text-muted-foreground font-medium">
-          {SECTION_DISPLAY[activeSection] ?? activeSection} · Arrastra para posicionar la imagen o usa las esquinas para redimensionar
-        </p>
+        {!hideHint && (
+          <p className="text-xs text-muted-foreground font-medium">
+            {SECTION_DISPLAY[activeSection] ?? activeSection} · Arrastra para posicionar la imagen o usa las esquinas para redimensionar
+          </p>
+        )}
 
         <FabricToolbar
           visible={toolbar?.visible ?? false}

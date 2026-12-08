@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import * as fabric from 'fabric';
 import type { Layer } from '../../store/atoms';
 import type { SectionId } from '../../types/sections';
-import { getPrintArea, CANVAS_SIZE } from './fabricConstants';
+import { getPrintArea } from './fabricConstants';
 
 /**
  * Floating-toolbar action handlers for the FabricEditor.
@@ -21,8 +21,20 @@ export function useFabricToolbarActions(args: {
   setLayers: (next: Layer[] | ((prev: Layer[]) => Layer[])) => void;
   syncToAtoms: () => void;
   clearToolbar: () => void;
+  /** Lado del lienzo en pixeles: las coordenadas se normalizan con el. */
+  canvasWidth: number;
+  canvasHeight: number;
 }) {
-  const { fcRef, activeSection, layers, setLayers, syncToAtoms, clearToolbar } = args;
+  const {
+    fcRef,
+    activeSection,
+    layers,
+    setLayers,
+    syncToAtoms,
+    clearToolbar,
+    canvasWidth,
+    canvasHeight,
+  } = args;
 
   const bringToFront = useCallback(() => {
     const fc = fcRef.current;
@@ -51,7 +63,7 @@ export function useFabricToolbarActions(args: {
   const fitToWidth = useCallback(() => {
     const obj = fcRef.current?.getActiveObject();
     if (!obj) return;
-    const printRect = getPrintArea(activeSection);
+    const printRect = getPrintArea(activeSection, canvasWidth);
     const currentW = (obj.width ?? 1) * (obj.scaleX ?? 1);
     if (currentW <= 0) return;
     const ratio = printRect.width / currentW;
@@ -61,7 +73,7 @@ export function useFabricToolbarActions(args: {
     });
     fcRef.current?.requestRenderAll();
     syncToAtoms();
-  }, [fcRef, activeSection, syncToAtoms]);
+  }, [fcRef, activeSection, syncToAtoms, canvasWidth]);
 
   const duplicate = useCallback(async () => {
     const fc = fcRef.current;
@@ -88,10 +100,10 @@ export function useFabricToolbarActions(args: {
     setLayers(prev => [...prev, {
       ...srcLayer,
       id: newId,
-      x: newLeft / CANVAS_SIZE,
-      y: newTop  / CANVAS_SIZE,
+      x: newLeft / canvasWidth,
+      y: newTop  / canvasHeight,
     }]);
-  }, [fcRef, layers, setLayers]);
+  }, [fcRef, layers, setLayers, canvasWidth, canvasHeight]);
 
   const removeSelected = useCallback(() => {
     const fc = fcRef.current;
