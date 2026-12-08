@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Hecho en Mérida, Venezuela · Impresión DTF a todo color",
     "title": "Tu diseño. Tu franela.",
-    "subtitle": "Elige un diseño de nuestro catálogo, mira cómo queda sobre la prenda en 3D y personalízalo antes de pedirlo.",
+    "subtitle": "Elige un diseño de nuestro catálogo, mira cómo queda en 3D y personalízalo antes de pedirlo.",
     "promise": "Envíos a toda Venezuela",
     "promiseWithDays": "Envíos a toda Venezuela · {{days}}",
     "ctaPrimary": "Explorar los diseños",
@@ -19,8 +19,8 @@
   },
   "designs": {
     "title": "Elige tu diseño",
-    "subtitle": "Elige el que más te guste y mira cómo queda en la prenda.",
-    "subtitleCount": "{{count}} diseños listos para estampar. Elige el que más te guste y mira cómo queda en la prenda.",
+    "subtitle": "Elige el que más te guste y mira cómo queda en 3D.",
+    "subtitleCount": "{{count}} diseños listos para estampar. Elige el que más te guste y mira cómo queda en 3D.",
     "ctaAll": "Ver todos los diseños",
     "emptyTitle": "El catálogo se está preparando",
     "emptyText": "Estamos imprimiendo los primeros diseños. Mientras tanto, puedes diseñar tu franela en 3D desde cero.",
@@ -29,7 +29,7 @@
   "how": {
     "title": "¿Cómo funciona?",
     "step1Title": "Elige tu diseño",
-    "step1Text": "Explora el catálogo y mira el diseño sobre la prenda.",
+    "step1Text": "Explora el catálogo y mira el diseño en 3D.",
     "step2Title": "Personalízalo en 3D",
     "step2Text": "Sube tu foto o elige uno de nuestros diseños y colócalo donde quieras. Ves el precio al instante.",
     "step3Title": "Lo imprimimos y te llega",
@@ -63,10 +63,12 @@
   },
   "products": {
     "loading": "Cargando productos...",
-    "title": "Elige tu ",
-    "titleHighlight": "prenda",
-    "description": "Franelas, tazas y termos. Personaliza los que se pueden personalizar en 3D.",
+    "title": "Elige ",
+    "titleHighlight": "qué personalizar",
+    "description": "Ropa, tazas, termos y artículos promocionales. Mira cómo queda tu diseño en 3D antes de pedirlo.",
     "customize": "Personalizar",
+    "customizeModel": "Personalizar en 3D",
+    "buyTitle": "O pídelo directo",
     "fromPrice": "Desde ${{price}}",
     "freeShipping": "¡Envío gratis en pedidos mayores a $50!"
   }

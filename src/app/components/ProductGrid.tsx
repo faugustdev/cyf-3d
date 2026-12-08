@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 import { formatMoney } from '../lib/money';
+import { useProductCatalog, type ProductCategory, type ProductModel } from '../hooks/useProductCatalog';
 import type { Database } from '../types/supabase';
 import { Badge } from './ui/badge';
 import { Skeleton } from './ui/skeleton';
@@ -18,12 +19,13 @@ type Availability = Product['availability'];
  * copy (`src/i18n/locales/es/landing.json`) no es de esta tarea, así que el
  * texto vive aquí, centralizado como en `catalog/CatalogEmpty.tsx`.
  *
- * El aviso no promete el catálogo: en el escenario sin catálogo publicado
- * ese destino también está vacío, así que la salida es el configurador 3D.
+ * Solo aparece cuando no hay NADA personalizable: ni modelos 3D ni productos
+ * con precio. El aviso no promete el catálogo: en ese escenario el destino
+ * del catálogo también está vacío, así que la salida es el configurador 3D.
  */
 const EMPTY_COPY = {
-  title: 'Todavía no hay prendas publicadas',
-  text: 'Estamos preparando la colección. Mientras tanto, diseña tu prenda en 3D y mira cómo queda.',
+  title: 'Todavía no hay productos publicados',
+  text: 'Estamos preparando la colección. Mientras tanto, diseña en 3D y mira cómo queda.',
 };
 
 /**
@@ -73,6 +75,77 @@ function ProductCardSkeleton() {
         </div>
       </div>
     </div>
+  );
+}
+
+// ─── Model card (lo que se puede personalizar en 3D) ────────────────────────
+
+/**
+ * Card de un modelo 3D.
+ *
+ * Los modelos (`product_models`) son lo que el visitante puede personalizar
+ * ahora mismo en el estudio 3D. Los productos (`products`) son la otra mitad:
+ * artículos con precio y stock para comprar sin personalizar. Son catálogos
+ * distintos, y por eso esta sección muestra los dos.
+ *
+ * El modelo lleva a su propia ruta del configurador (`/configurator/:slug`),
+ * que es pública y no pide sesión.
+ */
+function ModelCard({ model, category }: { model: ProductModel; category?: ProductCategory }) {
+  const { t } = useTranslation('landing');
+  // La descripción a veces repite el nombre ("Franela Sencilla"): no se
+  // muestra si no aporta nada.
+  const description = model.description?.trim();
+  const showDescription = Boolean(description) && description !== model.name.trim();
+
+  return (
+    <article className="group bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-border">
+      <div className="relative aspect-square overflow-hidden bg-muted flex items-center justify-center p-4">
+        {model.thumbnail_url ? (
+          <img
+            src={model.thumbnail_url}
+            alt={model.name}
+            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : (
+          // Sin miniatura se muestra el icono de la categoría: es lo que
+          // distingue al producto de los demás sin inventar una imagen.
+          <span className="text-8xl leading-none" aria-hidden>
+            {category?.icon ?? '📦'}
+          </span>
+        )}
+
+        {category && (
+          <div className="absolute top-3 left-3">
+            <Badge variant="outline" className="text-xs font-semibold border-border bg-card/90 backdrop-blur">
+              <span aria-hidden>{category.icon}</span> {category.name}
+            </Badge>
+          </div>
+        )}
+      </div>
+
+      <div className="p-6">
+        <Link to={`/configurator/${model.slug}`}>
+          <h3 className="text-xl font-bold text-foreground hover:underline underline-offset-2">
+            {model.name}
+          </h3>
+        </Link>
+        {showDescription && (
+          <p className="mt-1 mb-4 text-sm text-muted-foreground font-medium line-clamp-2">{description}</p>
+        )}
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <Link
+            to={`/configurator/${model.slug}`}
+            className="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg text-white font-semibold transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            style={{ backgroundColor: 'var(--electric-blue)' }}
+          >
+            <Palette size={18} />
+            {t('products.customizeModel')}
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -193,6 +266,8 @@ export function ProductGrid() {
   const { t } = useTranslation('landing');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  // Los modelos 3D: lo que se puede personalizar ahora mismo.
+  const { categories, models, loading: modelsLoading } = useProductCatalog();
 
   useEffect(() => {
     async function fetchProducts() {
@@ -217,6 +292,10 @@ export function ProductGrid() {
 
   const handleCustomize = () => navigate('/configurator');
 
+  const isLoading = loading || modelsLoading;
+  const hasModels = models.length > 0;
+  const hasProducts = products.length > 0;
+
   return (
     <section id="productos" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
@@ -232,14 +311,14 @@ export function ProductGrid() {
         </div>
 
         {/* Products Grid */}
-        {loading ? (
+        {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {Array.from({ length: 4 }).map((_, i) => (
               <ProductCardSkeleton key={i} />
             ))}
           </div>
-        ) : products.length === 0 ? (
-          // Ninguna sección queda pelada: sin prendas publicadas se explica y
+        ) : !hasModels && !hasProducts ? (
+          // Ninguna sección queda pelada: sin nada personalizable se explica y
           // se ofrece el configurador 3D, no un encabezado solo. El catálogo
           // puede estar vacío también, así que no se manda allí.
           <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card px-6 py-12 text-center">
@@ -256,11 +335,36 @@ export function ProductGrid() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} onCustomize={handleCustomize} />
-            ))}
-          </div>
+          <>
+            {/* Lo personalizable en 3D: los modelos que ya existen. */}
+            {hasModels && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {models.map((model) => (
+                  <ModelCard
+                    key={model.id}
+                    model={model}
+                    category={categories.find((c) => c.id === model.category_id)}
+                  />
+                ))}
+              </div>
+            )}
+
+            {/* Artículos con precio y stock, cuando los hay. */}
+            {hasProducts && (
+              <>
+                {hasModels && (
+                  <h3 className="mt-16 mb-8 text-center text-2xl sm:text-3xl font-bold text-foreground">
+                    {t('products.buyTitle')}
+                  </h3>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                  {products.map((product) => (
+                    <ProductCard key={product.id} product={product} onCustomize={handleCustomize} />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         )}
 
         {/* CTA */}

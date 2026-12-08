@@ -161,7 +161,7 @@ export function CartDrawer() {
               `aria-describedby` y sin ella avisa en consola. No se ve: es
               texto solo para lectores de pantalla. */}
           <SheetDescription className="sr-only">
-            Revisa las prendas que has añadido, ajusta las cantidades y continúa al pedido.
+            Revisa los productos que has añadido, ajusta las cantidades y continúa al pedido.
           </SheetDescription>
         </SheetHeader>
 
