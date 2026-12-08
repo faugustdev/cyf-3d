@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useAtom } from 'jotai';
 import { toast } from 'sonner';
@@ -14,10 +14,13 @@ import {
   Package,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { getCatalogItem, type CatalogItem } from '../lib/catalog';
+import { catalogCode } from '../lib/catalogCode';
 import { Database } from '../types/supabase';
 import { cartAtom, type CartItem } from '../store/atoms';
 import { Badge } from '../components/ui/badge';
 import { Skeleton } from '../components/ui/skeleton';
+import { PriceTag } from '../components/PriceTag';
 import { cn } from '../components/ui/utils';
 
 type Product = Database['public']['Tables']['products']['Row'];
@@ -202,6 +205,32 @@ export function ProductDetailPage() {
   const [notFound, setNotFound] = useState(false);
   const [quantity, setQuantity] = useState(1);
 
+  // Diseño del catálogo que se está comprando, si la ficha lo trajo:
+  // «Ver y comprar» en `/catalogo/:slug` pasa `?design=<slug>`.
+  const [searchParams] = useSearchParams();
+  const designSlug = searchParams.get('design');
+  const [design, setDesign] = useState<CatalogItem | null>(null);
+
+  useEffect(() => {
+    if (!designSlug) {
+      setDesign(null);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const found = await getCatalogItem(designSlug);
+        if (!cancelled) setDesign(found);
+      } catch (error) {
+        console.error('[ProductDetail] no se pudo leer el diseño del catálogo:', error);
+        if (!cancelled) setDesign(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [designSlug]);
+
   // Fetch product — PERF-1: use module-level cache
   useEffect(() => {
     if (!id) return;
@@ -238,12 +267,19 @@ export function ProductDetailPage() {
   function handleAddToCart() {
     if (!product || isUnavailable) return;
 
-    const existing = cart.find((i) => i.productId === product.id);
+    // El diseño forma parte de la línea: dos diseños distintos de la misma
+    // prenda son dos líneas del carrito, no una con más cantidad.
+    const designCode = design ? catalogCode(design.slug) : null;
+    const designTitle = design?.title ?? null;
+
+    const existing = cart.find(
+      (i) => i.productId === product.id && i.designCode === designCode,
+    );
 
     if (existing) {
       setCart(
         cart.map((i) =>
-          i.productId === product.id
+          i.productId === product.id && i.designCode === designCode
             ? { ...i, quantity: i.quantity + quantity }
             : i
         )
@@ -259,6 +295,8 @@ export function ProductDetailPage() {
         size: null,
         color: null,
         minOrderQty: product.min_order_qty ?? 1,
+        designCode,
+        designTitle,
       };
       setCart([...cart, item]);
     }
@@ -364,16 +402,31 @@ export function ProductDetailPage() {
             {/* Divider */}
             <hr className="border-border" />
 
+            {/* Diseño del catálogo que se está pidiendo */}
+            {design && (
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
+                <img
+                  src={design.mockupUrl}
+                  alt={design.title}
+                  className="h-14 w-14 shrink-0 rounded-lg object-cover"
+                  loading="lazy"
+                />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Diseño {catalogCode(design.slug)}
+                  </p>
+                  <p className="truncate text-sm font-bold text-foreground">{design.title}</p>
+                </div>
+              </div>
+            )}
+
             {/* Price */}
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">
                 Precio por unidad
               </p>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-                  ${product.base_price.toFixed(2)}
-                </span>
-                <span className="text-sm text-muted-foreground">USD</span>
+                <PriceTag amountUsd={product.base_price} size="lg" />
               </div>
             </div>
 

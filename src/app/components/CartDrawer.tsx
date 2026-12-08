@@ -2,6 +2,7 @@ import { useAtom, useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingCart, ArrowRight, PackageOpen } from 'lucide-react';
 import { cartAtom, cartOpenAtom, cartCountAtom, cartTotalAtom, type CartItem } from '../store/atoms';
+import { PriceTag } from './PriceTag';
 import {
   Sheet,
   SheetContent,
@@ -13,9 +14,14 @@ import {
 
 // ─── Cart line item ────────────────────────────────────────────────────────
 
-/** Una línea de carrito se identifica por producto + talla + color. */
+/**
+ * Una línea de carrito se identifica por producto + diseño + talla + color.
+ *
+ * El diseño va en la clave: dos diseños distintos de la misma prenda son dos
+ * líneas, no una con más cantidad.
+ */
 function cartLineKey(item: CartItem): string {
-  return `${item.productId}:${item.size ?? ''}:${item.color ?? ''}`;
+  return `${item.productId}:${item.designCode ?? ''}:${item.size ?? ''}:${item.color ?? ''}`;
 }
 
 function CartLineItem({ item }: { item: CartItem }) {
@@ -47,6 +53,11 @@ function CartLineItem({ item }: { item: CartItem }) {
       {/* Details */}
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-foreground truncate">{item.productName}</p>
+        {item.designTitle && (
+          <p className="text-xs text-foreground truncate mt-0.5">
+            Diseño {item.designCode} · {item.designTitle}
+          </p>
+        )}
         {item.printTechnique && (
           <p className="text-xs text-muted-foreground capitalize mt-0.5">{item.printTechnique}</p>
         )}
@@ -183,13 +194,13 @@ export function CartDrawer() {
           <SheetFooter className="px-5 py-4 border-t border-border bg-muted/30 gap-0">
             {/* Totals */}
             <div className="flex flex-col gap-1.5 mb-4 w-full">
-              <div className="flex justify-between text-sm text-muted-foreground">
+              <div className="flex justify-between items-start gap-3 text-sm text-muted-foreground">
                 <span>{count} artículo{count !== 1 ? 's' : ''}</span>
-                <span>${total.toFixed(2)} USD</span>
+                <PriceTag amountUsd={total} size="sm" />
               </div>
-              <div className="flex justify-between font-bold text-foreground text-base">
+              <div className="flex justify-between items-start gap-3 font-bold text-foreground text-base">
                 <span>Total estimado</span>
-                <span>${total.toFixed(2)} USD</span>
+                <PriceTag amountUsd={total} size="md" />
               </div>
               <p className="text-xs text-muted-foreground mt-1">
                 El precio final puede variar según el tipo de cambio.

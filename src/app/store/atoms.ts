@@ -15,6 +15,18 @@ export interface CartItem {
   size: string | null;
   color: string | null;
   minOrderQty: number;
+  /**
+   * Diseño del catálogo que se pide (código corto y nombre).
+   *
+   * Sin esto, un pedido de «Franela sencilla» no dice QUÉ diseño hay que
+   * imprimir: el estudio recibe una prenda sin motivo. Va en `null` cuando
+   * el cliente pide la prenda suelta.
+   *
+   * Opcionales porque el carrito vive en `localStorage`: los pedidos hechos
+   * antes de esta campo siguen siendo válidos.
+   */
+  designCode?: string | null;
+  designTitle?: string | null;
 }
 
 export const cartAtom = atomWithStorage<CartItem[]>('cyf-cart-v1', []);

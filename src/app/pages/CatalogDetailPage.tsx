@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, MessageCircle, Palette, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Palette, PenTool, ShoppingCart } from 'lucide-react';
 import { getCatalogItem } from '../lib/catalog';
+import { catalogPriceUsd } from '../lib/catalogCode';
+import { PriceTag } from '../components/PriceTag';
 import type { CatalogItem } from '../lib/catalog';
 import { useCompanyInfo } from '../hooks/useCompanyInfo';
 import { useAuth } from '../hooks/useAuth';
@@ -63,6 +65,9 @@ export function CatalogDetailPage() {
   // Personalizar en 3D exige sesión: la biblioteca de diseños es privada y
   // el configurador es una ruta protegida.
   const canPersonalize = Boolean(item?.designId && authUser);
+
+  // El precio del diseño, en dólares. `null` cuando el negocio no lo fijó.
+  const priceUsd = catalogPriceUsd(item?.priceCents ?? null);
 
   if (loading) {
     return (
@@ -139,10 +144,8 @@ export function CatalogDetailPage() {
           <div className="flex flex-col">
             <h1 className="text-3xl sm:text-4xl font-bold">{item.title}</h1>
 
-            {typeof item.priceCents === 'number' ? (
-              <p className="mt-3 text-2xl font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-                ${(item.priceCents / 100).toFixed(2)}
-              </p>
+            {priceUsd !== null ? (
+              <PriceTag amountUsd={priceUsd} size="lg" className="mt-3" />
             ) : (
               <p className="mt-3 text-lg font-semibold text-muted-foreground">Consultar precio</p>
             )}
@@ -163,7 +166,7 @@ export function CatalogDetailPage() {
             <div className="mt-8 flex flex-col gap-3">
               {item.productId && (
                 <Link
-                  to={`/product/${item.productId}`}
+                  to={`/product/${item.productId}?design=${item.slug}`}
                   className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold transition-transform hover:scale-[1.02] active:scale-[0.98]"
                   style={{ backgroundColor: 'var(--electric-blue)', color: 'var(--dark-text)' }}
                 >
@@ -183,6 +186,19 @@ export function CatalogDetailPage() {
                 </Link>
               )}
 
+              {/* Maquetador 2D: siempre disponible, incluso sin sesión y
+                  aunque el diseño no tenga arte plano todavía. El visitante
+                  sube su archivo y ve cómo queda en la prenda. El diseño
+                  viaja en la URL para que llegue ya seleccionado. */}
+              <Link
+                to={`/maquetador?design=${item.slug}`}
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-bold transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                style={{ backgroundColor: 'var(--primary)', color: 'var(--primary-foreground)' }}
+              >
+                <PenTool size={18} />
+                Maqueta en 2D
+              </Link>
+
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -196,8 +212,8 @@ export function CatalogDetailPage() {
 
             {!item.designId && (
               <p className="mt-4 text-sm text-muted-foreground">
-                Este diseño todavía no está disponible para personalizar en 3D. Consúltanos y te
-                decimos qué podemos hacer con él.
+                Este diseño todavía no está disponible para personalizar en 3D. Maquetalo en 2D
+                o consúltanos y te decimos qué podemos hacer con él.
               </p>
             )}
 

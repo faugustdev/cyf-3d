@@ -13,6 +13,7 @@ import { cn } from '../components/ui/utils';
 import { usePaymentMethods } from '../hooks/usePaymentMethods';
 import type { PaymentMethod } from '../hooks/usePaymentMethods';
 import { useCompanyInfo } from '../hooks/useCompanyInfo';
+import { PriceTag } from '../components/PriceTag';
 
 // ─── Zod schema ────────────────────────────────────────────────────────────
 
@@ -60,9 +61,9 @@ function OrderSummary({ collapsed }: { collapsed?: boolean }) {
 
   if (collapsed) {
     return (
-      <div className="flex justify-between items-center text-sm">
+      <div className="flex justify-between items-start gap-3 text-sm">
         <span className="text-muted-foreground">{count} artículo{count !== 1 ? 's' : ''}</span>
-        <span className="font-bold text-foreground">${total.toFixed(2)} USD</span>
+        <PriceTag amountUsd={total} size="sm" />
       </div>
     );
   }
@@ -78,6 +79,9 @@ function OrderSummary({ collapsed }: { collapsed?: boolean }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-foreground truncate">{item.productName}</p>
+            {item.designTitle && (
+              <p className="text-xs text-foreground truncate">Diseño {item.designCode} · {item.designTitle}</p>
+            )}
             <p className="text-xs text-muted-foreground">
               {[item.size, item.color].filter(Boolean).join(' · ')}
               {item.size || item.color ? ' · ' : ''}x{item.quantity}
@@ -90,9 +94,9 @@ function OrderSummary({ collapsed }: { collapsed?: boolean }) {
       ))}
 
       <div className="border-t border-border pt-3 mt-1">
-        <div className="flex justify-between font-bold text-base">
+        <div className="flex justify-between items-start gap-3 font-bold text-base">
           <span>Total estimado</span>
-          <span style={{ color: 'var(--vibrant-orange)' }}>${total.toFixed(2)} USD</span>
+          <PriceTag amountUsd={total} size="md" />
         </div>
         <p className="text-xs text-muted-foreground mt-1">
           El precio final puede variar según el tipo de cambio al momento del pago.
@@ -237,6 +241,11 @@ export function CheckoutPage() {
           print_technique: item.printTechnique ?? undefined,
           size: item.size ?? undefined,
           color: item.color ?? undefined,
+          // El diseño es lo que hay que imprimir: sin esto, el estudio
+          // recibe una prenda sin saber qué motivo va en ella.
+          custom_notes: item.designCode
+            ? `Diseño ${item.designCode} — ${item.designTitle ?? ''}`.trim()
+            : undefined,
           quantity: item.quantity,
           unit_price_usd: item.unitPriceUsd,
         }))
