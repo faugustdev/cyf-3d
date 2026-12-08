@@ -27,9 +27,9 @@ export const PAYMENT_METHODS_DATA_PATH = 'scripts/seed-data/payment-methods.json
  */
 export const PAYMENT_METHOD_SEEDS = [
   { slug: 'pago_movil', name: 'Pago Móvil' },
-  { slug: 'zelle', name: 'Zelle' },
   { slug: 'binance', name: 'Binance Pay' },
-  { slug: 'efectivo', name: 'Efectivo' },
+  { slug: 'paypal', name: 'PayPal' },
+  { slug: 'zinli', name: 'Zinli' },
 ];
 
 /**

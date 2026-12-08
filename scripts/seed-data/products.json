@@ -3,30 +3,33 @@
     {
       "name": "Franela sencilla",
       "category": "franelas",
-      "base_price": 0,
-      "description": "",
+      "base_price": 12,
+      "description": "Impresión DTF a todo color.",
       "print_techniques": ["DTF"],
-      "tags": [],
-      "min_order_qty": 1
+      "tags": ["navidad"],
+      "min_order_qty": 1,
+      "lead_time_days": 3
     },
     {
       "name": "Taza",
       "category": "tazas",
-      "base_price": 0,
-      "description": "",
-      "print_techniques": [],
-      "tags": [],
-      "min_order_qty": 1
+      "base_price": 6,
+      "description": "Taza de 11 oz. Impresión a todo color.",
+      "print_techniques": ["Sublimación"],
+      "tags": ["navidad"],
+      "min_order_qty": 1,
+      "lead_time_days": 3
     },
     {
       "name": "Termo",
       "category": "termos",
-      "base_price": 0,
-      "description": "",
-      "print_techniques": [],
-      "tags": [],
-      "min_order_qty": 1
+      "base_price": 10,
+      "description": "Termo con impresión a todo color.",
+      "print_techniques": ["Sublimación"],
+      "tags": ["navidad"],
+      "min_order_qty": 1,
+      "lead_time_days": 3
     }
   ],
-  "sizes": []
+  "sizes": ["2", "4", "6", "8", "10", "12", "14", "16", "S", "M", "L", "XL"]
 }
