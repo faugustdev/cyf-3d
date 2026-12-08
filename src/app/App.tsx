@@ -44,6 +44,7 @@ const AdminConfigPage       = lazyPage(() => import('./pages/admin/AdminConfigPa
 const AdminConfigEditor     = lazyPage(() => import('./pages/admin/AdminConfigEditor'),      'AdminConfigEditor');
 const AdminContactPage      = lazyPage(() => import('./pages/admin/AdminContactPage'),       'AdminContactPage');
 const AdminModelsPage       = lazyPage(() => import('./pages/admin/AdminModelsPage'),        'AdminModelsPage');
+const AdminExchangeRatePage = lazyPage(() => import('./pages/admin/AdminExchangeRatePage'), 'AdminExchangeRatePage');
 const AdminUsersPage        = lazyPage(() => import('./pages/admin/AdminUsersPage'),         'AdminUsersPage');
 const AdminAuditPage        = lazyPage(() => import('./pages/admin/AdminAuditPage'),         'AdminAuditPage');
 const AdminHistoryPage      = lazyPage(() => import('./pages/admin/AdminHistoryPage'),       'AdminHistoryPage');
@@ -170,6 +171,7 @@ export default function App() {
               <Route path="/admin/config/contact"      element={<AdminRoute><AdminContactPage /></AdminRoute>} />
               <Route path="/admin/config/:module"      element={<AdminRoute><AdminConfigEditor /></AdminRoute>} />
               <Route path="/admin/models"              element={<AdminRoute><AdminModelsPage /></AdminRoute>} />
+              <Route path="/admin/tasa"                element={<AdminRoute><AdminExchangeRatePage /></AdminRoute>} />
               <Route path="/admin/model-preview"      element={<AdminRoute><ModelPreviewPage /></AdminRoute>} />
               <Route path="/admin/users"               element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
               <Route path="/admin/audit"               element={<AdminRoute><AdminAuditPage /></AdminRoute>} />

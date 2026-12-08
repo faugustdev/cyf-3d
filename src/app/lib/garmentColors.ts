@@ -25,5 +25,11 @@ export const GARMENT_COLORS: GarmentColor[] = [
   { key: 'yellow', value: '#FFD600' },
 ];
 
-/** Tallas de la franela: de S a XL. */
-export const FRANELA_SIZES = ['S', 'M', 'L', 'XL'] as const;
+/**
+ * Tallas de la franela: las de niños (de la 2 a la 16) y las de adultos
+ * (de la S a la XL). Son las que confirmó el negocio.
+ */
+export const FRANELA_SIZES = [
+  '2', '4', '6', '8', '10', '12', '14', '16',
+  'S', 'M', 'L', 'XL',
+] as const;

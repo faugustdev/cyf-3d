@@ -61,7 +61,7 @@
     "zonesHint": "Elige en qué una quieres estampar. Puedes usar varias.",
     "color": "Color de la prenda",
     "size": "Talla",
-    "sizeHint": "De S a XL.",
+    "sizeHint": "Niños de la 2 a la 16. Adultos de la S a la XL.",
     "active": "Activa",
     "noModels": "No hay prendas disponibles ahora mismo."
   },
@@ -83,10 +83,12 @@
     "zone": "Zona",
     "color": "Color",
     "size": "Talla",
+    "price": "Precio",
+    "priceOnRequest": "Consultar precio",
     "notSelected": "Sin elegir",
     "cta": "Enviar mi maqueta por WhatsApp",
     "ctaHint": "Te respondemos con el precio, la talla y el plazo antes de cobrar.",
-    "priceNote": "El precio se confirma con la maqueta: todavía no está publicado.",
+    "priceNote": "El precio es el que ves, cotizado a la tasa del día. La talla y el plazo de entrega los confirmamos contigo antes de cobrar.",
     "empty": "Maqueta un diseño para poder pedirlo."
   },
   "footer": {

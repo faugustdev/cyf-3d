@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalogCode, catalogPriceLabel } from './catalogCode';
+import { catalogCode, catalogPriceUsd } from './catalogCode';
 
 describe('catalogCode', () => {
   it('deriva el codigo corto del slug de navidad', () => {
@@ -10,11 +10,14 @@ describe('catalogCode', () => {
   });
 });
 
-describe('catalogPriceLabel', () => {
-  it('formatea los centavos como dolares', () => {
-    expect(catalogPriceLabel(2000)).toBe('Desde $20,00');
+describe('catalogPriceUsd', () => {
+  it('convierte los centavos a dolares', () => {
+    expect(catalogPriceUsd(2000)).toBe(20);
   });
   it('devuelve null cuando no hay precio, no un cero', () => {
-    expect(catalogPriceLabel(null)).toBeNull();
+    expect(catalogPriceUsd(null)).toBeNull();
+  });
+  it('devuelve null cuando el precio es cero', () => {
+    expect(catalogPriceUsd(0)).toBeNull();
   });
 });

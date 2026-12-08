@@ -9,6 +9,7 @@ import {
 import type { Section, SectionId } from '../../types/sections';
 import { SectionsPanel } from './SectionsPanel';
 import { ToolSidebar } from './ToolSidebar';
+import { PriceTag } from '../PriceTag';
 import type { ConfiguratorTool } from '../../store/atoms';
 import { EstampadoTool } from './EstampadoTool';
 import { BackgroundTool } from './BackgroundTool';
@@ -17,6 +18,14 @@ interface ToolsPanelProps {
   onColorChange: (color: string) => void;
   selectedColor: string;
   modelName?: string;
+  /**
+   * Precio del producto en dólares, o `null` si el negocio no lo ha fijado.
+   *
+   * Viene de la tabla `products`: el precio se muestra tal cual lo puso el
+   * negocio. Nunca se escribe a mano aquí —un número fijo en el código es un
+   * precio que nadie ha confirmado— y sin precio se dice «Consultar precio».
+   */
+  priceUsd?: number | null;
   activeSection: SectionId;
   onActiveSectionChange: (section: SectionId) => void;
   sections: Section[];
@@ -31,7 +40,7 @@ interface ToolsPanelProps {
  * Pedir" footer CTA, and the vertical ToolSidebar.
  */
 export function ToolsPanel({
-  onColorChange, selectedColor, modelName,
+  onColorChange, selectedColor, modelName, priceUsd,
   activeSection, onActiveSectionChange,
   sections,
   activeTool, onActiveToolChange,
@@ -76,9 +85,13 @@ export function ToolsPanel({
           <h2 className="text-xl lg:text-2xl mb-2 font-bold text-foreground">
             {t('toolsPanel.title')}
           </h2>
-          <div className="text-2xl lg:text-3xl font-extrabold text-foreground">
-            $15.00
-          </div>
+          {priceUsd !== null && priceUsd !== undefined ? (
+            <PriceTag amountUsd={priceUsd} size="lg" />
+          ) : (
+            <p className="text-lg font-semibold text-muted-foreground">
+              {t('toolsPanel.priceOnRequest')}
+            </p>
+          )}
         </div>
 
         {/* Scrollable content — switches on tool */}

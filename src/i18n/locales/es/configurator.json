@@ -37,6 +37,7 @@
   },
   "toolsPanel": {
     "title": "Personaliza tu Franela",
+    "priceOnRequest": "Consultar precio",
     "selectPart": "SELECCIONA LA PARTE",
     "baseColor": "COLOR DE LA BASE",
     "designLogo": "TU DISEÑO / LOGO",

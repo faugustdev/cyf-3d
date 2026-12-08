@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { MessageCircle } from 'lucide-react';
 import { useCompanyInfo } from '../../../hooks/useCompanyInfo';
 import { useProductCatalog } from '../../../hooks/useProductCatalog';
+import { useProducts } from '../../../hooks/useProducts';
+import { PriceTag } from '../../PriceTag';
 import { maquetadorAtom } from '../../../store/maquetadorAtoms';
 
 /**
@@ -21,10 +23,26 @@ export function MaquetadorOrderPanel() {
   const { t } = useTranslation('maquetador');
   const [maquetador] = useAtom(maquetadorAtom);
   const { info } = useCompanyInfo();
-  const { models } = useProductCatalog();
+  const { models, categories } = useProductCatalog();
+  const { products } = useProducts();
 
   const model = models.find((m) => m.slug === maquetador.modelSlug) ?? models[0];
   const zona = model?.sections.find((seccion) => seccion.id === maquetador.section);
+
+  /**
+   * Precio de la prenda que se está maquetando.
+   *
+   * Sale del producto de la misma categoría que el modelo 3D (el modelo
+   * existe solo para la franela, y la franela es su producto). `null` si el
+   * negocio no lo ha fijado: entonces se dice «Consultar precio».
+   */
+  const priceUsd = useMemo(() => {
+    if (!model) return null;
+    const slug = categories.find((c) => c.id === model.category_id)?.slug;
+    if (!slug) return null;
+    const product = products.find((p) => p.category === slug);
+    return product && product.basePrice > 0 ? product.basePrice : null;
+  }, [model, categories, products]);
 
   const whatsappUrl = useMemo(() => {
     const partes = [
@@ -96,6 +114,16 @@ export function MaquetadorOrderPanel() {
           <dt className="text-muted-foreground">{t('order.size')}</dt>
           <dd className="text-right font-medium text-foreground">
             {maquetador.size ?? t('order.notSelected')}
+          </dd>
+        </div>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-muted-foreground">{t('order.price')}</dt>
+          <dd className="text-right font-medium text-foreground">
+            {priceUsd !== null ? (
+              <PriceTag amountUsd={priceUsd} size="sm" />
+            ) : (
+              t('order.priceOnRequest')
+            )}
           </dd>
         </div>
       </dl>

@@ -3,8 +3,7 @@
     "eyebrow": "Hecho en Mérida, Venezuela · Impresión DTF a todo color",
     "title": "Tu diseño. Tu franela.",
     "subtitle": "Elige un diseño de nuestro catálogo, mira cómo queda en 3D y personalízalo antes de pedirlo.",
-    "promise": "Envíos a toda Venezuela",
-    "promiseWithDays": "Envíos a toda Venezuela · {{days}}",
+    "promise": "Envíos a toda Venezuela · En Mérida, de 48 a 72 horas hábiles",
     "ctaPrimary": "Explorar los diseños",
     "ctaPrimaryCount": "Explorar los {{count}} diseños",
     "ctaSecondary": "Diseñar en 3D desde cero",
@@ -31,7 +30,7 @@
     "step1Title": "Elige tu diseño",
     "step1Text": "Explora el catálogo y mira el diseño en 3D.",
     "step2Title": "Personalízalo en 3D",
-    "step2Text": "Sube tu foto o elige uno de nuestros diseños y colócalo donde quieras. Ves el precio al instante.",
+    "step2Text": "Sube tu foto o elige uno de nuestros diseños y colócalo donde quieras. Ves el precio y la cotización del día al instante.",
     "step3Title": "Lo imprimimos y te llega",
     "step3Text": "Impresión DTF a todo color, sin mínimo de unidades. Pagas como te quede cómodo y lo enviamos a toda Venezuela."
   },
@@ -48,7 +47,7 @@
   "trust": {
     "title": "Por qué comprar aquí",
     "shippingTitle": "Envío a toda Venezuela",
-    "shippingText": "Te lo enviamos a la puerta de tu casa.",
+    "shippingText": "En Mérida, de 48 a 72 horas hábiles. Al resto del país, según el destino.",
     "techniquesTitle": "DTF y sublimación",
     "techniquesText": "Impresión a todo color, resistente a los lavados.",
     "paymentTitle": "Pagas como te quede cómodo",
@@ -70,7 +69,6 @@
     "customize2d": "Maqueta en 2D",
     "customizeModel": "Personalizar en 3D",
     "buyTitle": "O pídelo directo",
-    "fromPrice": "Desde ${{price}}",
-    "freeShipping": "¡Envío gratis en pedidos mayores a $50!"
+    "shippingPromise": "Envíos a toda Venezuela · En Mérida, de 48 a 72 horas hábiles"
   }
 }

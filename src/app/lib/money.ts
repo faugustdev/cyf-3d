@@ -30,6 +30,21 @@ export function formatNumber(value: number, digits = 2): string {
   }).format(isFinite(value) ? value : 0);
 }
 
+/**
+ * Precio en dólares con el símbolo corto: «$12,00».
+ *
+ * `formatMoney` en es-VE devuelve «USD 12,00»: el símbolo largo se sustituye
+ * por el corto, que es como se escriben los precios en la web.
+ */
+export function formatUsd(value: number): string {
+  return formatMoney(value, 'USD').replace(/^USD\s*/, '$');
+}
+
+/** Cantidad en bolívares: «Bs. 11.243,52». */
+export function formatBolivars(value: number): string {
+  return `Bs. ${formatNumber(value, 2)}`;
+}
+
 export function clampNumber(value: number, min = 0, max = Number.POSITIVE_INFINITY): number {
   if (!isFinite(value)) return min;
   return Math.min(Math.max(value, min), max);

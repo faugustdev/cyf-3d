@@ -19,17 +19,6 @@ const HERO_ITEM_LIMIT = 1;
 const FALLBACK_IMAGE = '/placeholder.jpg';
 
 /**
- * Plazo de entrega, en días, de la línea de promesa.
- *
- * El negocio TODAVÍA NO CONFIRMA el plazo (spec §12): mientras sea `null` el
- * hero pinta `hero.promise` («Envíos a toda Venezuela») sin plazo, porque un
- * SLA inventado es una promesa falsa. El hueco queda listo: cuando el negocio
- * dé el número, basta con ponerlo aquí y el hero pasa a pintar
- * `hero.promiseWithDays`.
- */
-const DELIVERY_DAYS: number | null = null;
-
-/**
  * Hero de la portada.
  *
  * Sustituye al hero viejo, que tenía dos `<button>` sin `onClick` (CTA
@@ -77,9 +66,9 @@ export function HeroSection() {
     return t(HERO_ACTIONS.primary.labelKey);
   }
 
-  // La promesa solo lleva plazo cuando el negocio lo ha confirmado.
-  const promiseLabel =
-    DELIVERY_DAYS !== null ? t('hero.promiseWithDays', { days: DELIVERY_DAYS }) : t('hero.promise');
+  // La promesa de envío la fijó el negocio: "Envíos a toda Venezuela · En
+  // Mérida, de 48 a 72 horas hábiles".
+  const promiseLabel = t('hero.promise');
 
   /**
    * Si el mockup de R2 no carga, se enseña el placeholder del repo en vez

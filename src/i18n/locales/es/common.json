@@ -22,5 +22,10 @@
     "expandAll": "Expandir todo",
     "collapseAll": "Colapsar todo"
   },
-  "loading": "Cargando..."
+  "loading": "Cargando...",
+  "price": {
+    "from": "Desde",
+    "bcvRate": "Tasa BCV del {{date}}",
+    "stale": "tasa desactualizada"
+  }
 }

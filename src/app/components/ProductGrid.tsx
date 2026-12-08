@@ -3,11 +3,11 @@ import { Palette, Sparkles, Clock, PackageOpen } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
-import { formatMoney } from '../lib/money';
 import { useProductCatalog, type ProductCategory, type ProductModel } from '../hooks/useProductCatalog';
 import type { Database } from '../types/supabase';
 import { Badge } from './ui/badge';
 import { Skeleton } from './ui/skeleton';
+import { PriceTag } from './PriceTag';
 
 type Product = Database['public']['Tables']['products']['Row'];
 type Availability = Product['availability'];
@@ -27,17 +27,6 @@ const EMPTY_COPY = {
   title: 'Todavía no hay productos publicados',
   text: 'Estamos preparando la colección. Mientras tanto, diseña en 3D y mira cómo queda.',
 };
-
-/**
- * Importe del precio de un producto, listo para el copy de «Desde $…».
- *
- * `formatMoney` formatea en es-VE y escribe la moneda delante («USD 20,00»):
- * aquí se deja solo el número porque el símbolo y la palabra «Desde» ya
- * vienen en el copy (`products.fromPrice`).
- */
-function priceAmount(price: number): string {
-  return formatMoney(price, 'USD').replace(/\s?USD\s?/g, '').trim();
-}
 
 // ─── Availability config ───────────────────────────────────────────────────
 
@@ -232,11 +221,9 @@ function ProductCard({ product, onCustomize }: { product: Product; onCustomize: 
           </p>
         )}
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-start justify-between gap-3">
           {hasPrice && (
-            <span className="text-lg font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-              {t('products.fromPrice', { price: priceAmount(product.base_price) })}
-            </span>
+            <PriceTag amountUsd={product.base_price} size="md" />
           )}
 
           {isUnavailable ? (
@@ -377,7 +364,7 @@ export function ProductGrid() {
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-yellow-400 rounded-full">
             <Sparkles className="text-white" size={20} />
-            <span className="text-white font-bold">{t('products.freeShipping')}</span>
+            <span className="text-white font-bold">{t('products.shippingPromise')}</span>
           </div>
         </div>
       </div>

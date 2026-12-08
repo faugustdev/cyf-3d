@@ -67,6 +67,7 @@ export type Database = {
       exchange_rates: {
         Row: {
           currency_type: string
+          effective_date: string
           id: string
           rate_value: number
           updated_at: string | null
@@ -74,6 +75,7 @@ export type Database = {
         }
         Insert: {
           currency_type: string
+          effective_date: string
           id?: string
           rate_value: number
           updated_at?: string | null
@@ -81,6 +83,7 @@ export type Database = {
         }
         Update: {
           currency_type?: string
+          effective_date?: string
           id?: string
           rate_value?: number
           updated_at?: string | null

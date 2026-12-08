@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Palette, ShoppingCart } from 'lucide-react';
-import { catalogCode, catalogPriceLabel } from '../../lib/catalogCode';
+import { catalogCode, catalogPriceUsd } from '../../lib/catalogCode';
+import { PriceTag } from '../PriceTag';
 import type { CatalogItem } from '../../lib/catalog';
 
 interface CatalogCardProps {
@@ -17,14 +18,15 @@ interface CatalogCardProps {
  * spec): el `<Link>` se estira sobre la tarjeta con `after:inset-0`, así toda
  * la card es pulsable y sigue habiendo un único enlace navegable por teclado.
  *
- * El precio sale de `catalogPriceLabel`: si el diseño no tiene precio, la
- * etiqueta es `null` y no se pinta nada — nunca «$0,00» ni «Consultar precio».
- * El código corto (`NA-26389`) se deriva del slug, nunca se inventa.
+ * El precio sale de `catalog_items.price_cents`, que es lo que fijó el
+ * negocio: si el diseño no tiene precio, no se pinta nada — nunca «$0,00» ni
+ * «Consultar precio». El código corto (`NA-26389`) se deriva del slug, nunca
+ * se inventa.
  */
 export function CatalogCard({ item }: CatalogCardProps) {
   const hasPersonalization = Boolean(item.artworkUrl || item.designId);
-  const priceLabel = catalogPriceLabel(item.priceCents);
   const code = catalogCode(item.slug);
+  const priceUsd = catalogPriceUsd(item.priceCents);
 
   return (
     <article className="group relative block h-full bg-card rounded-2xl overflow-hidden border border-border shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
@@ -65,11 +67,9 @@ export function CatalogCard({ item }: CatalogCardProps) {
           </span>
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2">
-          {priceLabel && (
-            <span className="text-lg font-bold" style={{ color: 'var(--vibrant-orange)' }}>
-              {priceLabel}
-            </span>
+        <div className="mt-2 flex items-start justify-between gap-2">
+          {priceUsd !== null && (
+            <PriceTag amountUsd={priceUsd} size="md" showRateDate={false} />
           )}
           {item.productId && <ShoppingCart size={16} className="text-muted-foreground" aria-hidden />}
         </div>

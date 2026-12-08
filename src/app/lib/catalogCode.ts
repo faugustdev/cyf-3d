@@ -1,5 +1,3 @@
-import { formatMoney } from './money';
-
 /**
  * Código corto visible de un diseño del catálogo.
  *
@@ -17,17 +15,16 @@ export function catalogCode(slug: string): string {
 }
 
 /**
- * Etiqueta de precio de una card. `null` cuando el diseño no tiene precio.
+ * Precio de un diseño en dólares. `null` cuando el diseño no tiene precio.
  *
  * OJO CON LAS UNIDADES: `catalog_items.price_cents` está en CENTAVOS
- * (`2000` son $20,00), mientras que `products.base_price` está en DÓLARES.
- * Aquí se divide entre 100 antes de formatear.
+ * (`1200` son $12,00), mientras que `products.base_price` está en DÓLARES.
+ * Aquí se divide entre 100.
  *
- * `formatMoney` formatea en es-VE, donde el dólar se escribe «USD 20,00»;
- * la card usa el símbolo corto: «Desde $20,00».
+ * `null` y no cero: un diseño sin precio no vale «$0,00», y la web lo
+ * diferencia de uno que sí lo tiene.
  */
-export function catalogPriceLabel(priceCents: number | null): string | null {
+export function catalogPriceUsd(priceCents: number | null): number | null {
   if (priceCents === null || !Number.isFinite(priceCents) || priceCents <= 0) return null;
-  const amount = formatMoney(priceCents / 100, 'USD').replace(/^USD\s*/, '$');
-  return `Desde ${amount}`;
+  return priceCents / 100;
 }

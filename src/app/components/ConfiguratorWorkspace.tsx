@@ -14,6 +14,7 @@ import { SuccessModal } from './SuccessModal';
 import { LoadingOverlay } from './LoadingOverlay';
 import { loadingStateAtom, modelSectionsMapAtom, activeSectionAtom, activeToolAtom, activeFolderAtom } from '../store/atoms';
 import { useProductCatalog, ProductModel } from '../hooks/useProductCatalog';
+import { useProducts } from '../hooks/useProducts';
 import { useDesignLibrary } from '../hooks/useDesignLibrary';
 import type { Section, SectionId } from '../types/sections';
 
@@ -27,7 +28,8 @@ export function ConfiguratorWorkspace() {
   const [activeTool, setActiveTool] = useAtom(activeToolAtom);
   const setActiveFolder = useSetAtom(activeFolderAtom);
   const canvasRef = useRef<BabylonCanvasHandle>(null);
-  const { models } = useProductCatalog();
+  const { models, categories } = useProductCatalog();
+  const { products } = useProducts();
 
   // Diseño que llega por ?design=<saved_design_id> (el CTA "Personalizar en
   // 3D" del catálogo). La biblioteca de diseños es privada: sólo el usuario
@@ -105,6 +107,21 @@ export function ConfiguratorWorkspace() {
       return { ...prev, [modelKey]: next };
     });
   }, [modelKey, selectedModel, setSectionsMap]);
+
+  // Precio del producto que se está configurando.
+  //
+  // El precio lo fija el negocio y vive en `products`: se busca el producto
+  // de la MISMA categoría que el modelo 3D (el modelo 3D solo existe para la
+  // franela, y la franela es su producto). Si no hay producto o no tiene
+  // precio, se queda en `null` y el panel dice «Consultar precio»: un número
+  // escrito a mano sería un precio inventado.
+  const priceUsd = useMemo(() => {
+    if (!selectedModel) return null;
+    const slug = categories.find((c) => c.id === selectedModel.category_id)?.slug;
+    if (!slug) return null;
+    const product = products.find((p) => p.category === slug);
+    return product && product.basePrice > 0 ? product.basePrice : null;
+  }, [selectedModel, categories, products]);
 
   // Active section's color (derived) — fed into ToolsPanel for the picker UI.
   const activeColor = sections.find(s => s.id === activeSection)?.color ?? '#FFFFFF';
@@ -184,6 +201,7 @@ export function ConfiguratorWorkspace() {
                   onColorChange={handleColorChange}
                   selectedColor={activeColor}
                   modelName={selectedModel.name}
+                  priceUsd={priceUsd}
                   activeSection={activeSection}
                   onActiveSectionChange={setActiveSection}
                   sections={sections}

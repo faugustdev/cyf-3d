@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ShoppingBag, Palette, Settings, FileText, Users, Shield,
   LogOut, ExternalLink, Menu, ChevronRight, Calculator,
-  PanelLeftClose, PanelLeftOpen,
+  PanelLeftClose, PanelLeftOpen, DollarSign,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { cn } from '../components/ui/utils';
@@ -34,6 +34,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Pedidos',    href: '/admin/orders',       icon: ShoppingBag },
       { label: 'Modelos 3D', href: '/admin/models',       icon: Palette },
+      { label: 'Tasa de cambio', href: '/admin/tasa',    icon: DollarSign },
     ],
   },
   {
