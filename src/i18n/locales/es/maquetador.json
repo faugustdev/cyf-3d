@@ -1,0 +1,97 @@
+{
+  "colors": {
+    "white": "Blanco",
+    "black": "Negro",
+    "blue": "Azul",
+    "red": "Rojo",
+    "gray": "Gris",
+    "green": "Verde",
+    "yellow": "Amarillo"
+  },
+  "cover": {
+    "eyebrow": "Maquetador 2D",
+    "title": "Maqueta tu diseño antes de pedirlo.",
+    "subtitle": "Coloca tu arte en el frente, la espalda o las mangas y mira cómo queda al momento. Sin esperas y sin bajar nada.",
+    "ctaPrimary": "Empezar a maquetar",
+    "ctaSecondary": "Ver los diseños",
+    "fact": "Impresión DTF a todo color · Envíos a toda Venezuela"
+  },
+  "paths": {
+    "title": "¿Por dónde quieres empezar?",
+    "subtitle": "El maquetador funciona igual en los dos sentidos.",
+    "garmentTitle": "Por la prenda o el souvenir",
+    "garmentText": "Elige primero qué vas a llevar: la franela y su color. Después metes tu diseño encima.",
+    "garmentCta": "Ver la franela",
+    "designTitle": "Por el diseño",
+    "designText": "Elige uno de los diseños de Navidad y mira cómo se ve ya impreso en la prenda.",
+    "designCta": "Ver los diseños"
+  },
+  "steps": {
+    "title": "Cuatro pasos, una sola página",
+    "subtitle": "Baja y el paso cambia solo.",
+    "railLabel": "Pasos del maquetador",
+    "disenos": {
+      "title": "Elige tu diseño",
+      "text": "Los diseños de Navidad están ordenados por categoría y todos tienen nombre. Mira las fotos: cada una es el diseño ya impreso."
+    },
+    "prenda": {
+      "title": "Elige la prenda",
+      "text": "Franela sencilla con seis zonas imprimibles: frente, espalda, interior, cuello y las dos mangas. El color lo eliges tú."
+    },
+    "maqueta": {
+      "title": "Maqueta en 2D",
+      "text": "Sube tu arte y arrástralo dentro de la zona punteada. Lo escalas, lo giras y lo centras; la maqueta se actualiza al momento."
+    },
+    "pide": {
+      "title": "Pide",
+      "text": "Te enviamos la maqueta por WhatsApp con el diseño, la zona y el color. Confirmamos precio, talla y plazo antes de cobrar."
+    }
+  },
+  "designs": {
+    "title": "Diseños de Navidad",
+    "empty": "No hay diseños publicados ahora mismo.",
+    "emptyCta": "Ver el catálogo",
+    "selected": "Elegido",
+    "choose": "Elegir",
+    "change": "Cambiar"
+  },
+  "garment": {
+    "title": "Franela sencilla",
+    "zones": "Zonas imprimibles",
+    "zonesHint": "Elige en qué una quieres estampar. Puedes usar varias.",
+    "color": "Color de la prenda",
+    "size": "Talla",
+    "sizeHint": "De S a XL.",
+    "active": "Activa",
+    "noModels": "No hay prendas disponibles ahora mismo."
+  },
+  "canvas": {
+    "upload": "Subir tu arte",
+    "uploading": "Subiendo…",
+    "hint": "Arrastra para posicionar · usa las esquinas para redimensionar",
+    "reference": "Tu diseño elegido",
+    "noDesign": "Aún no has elegido un diseño.",
+    "flatArtNote": "Este diseño todavía no tiene arte plano, así que el lienzo abre con tu archivo. Cuando el estudio entregue los PNG, el diseño entra solo en el lienzo.",
+    "hasFlatArt": "El arte plano de este diseño ya está en el lienzo.",
+    "emptyCanvas": "Sube tu arte para empezar a maquetar.",
+    "removeArt": "Quitar el arte"
+  },
+  "order": {
+    "title": "Tu maqueta",
+    "design": "Diseño",
+    "garment": "Prenda",
+    "zone": "Zona",
+    "color": "Color",
+    "size": "Talla",
+    "notSelected": "Sin elegir",
+    "cta": "Enviar mi maqueta por WhatsApp",
+    "ctaHint": "Te respondemos con el precio, la talla y el plazo antes de cobrar.",
+    "priceNote": "El precio se confirma con la maqueta: todavía no está publicado.",
+    "empty": "Maqueta un diseño para poder pedirlo."
+  },
+  "footer": {
+    "title": "¿Listo para tu primera maqueta?",
+    "text": "Elige un diseño, colócalo en la franela y mándanos la maqueta.",
+    "cta": "Empezar a maquetar"
+  }
+}

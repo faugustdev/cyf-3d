@@ -32,6 +32,7 @@ const CalculatorSuitePage = lazyPage(() => import('./pages/CalculatorSuitePage')
 const JuntosASeulPage     = lazyPage(() => import('./pages/JuntosASeulPage'),     'JuntosASeulPage');
 const CatalogPage         = lazyPage(() => import('./pages/CatalogPage'),         'CatalogPage');
 const CatalogDetailPage   = lazyPage(() => import('./pages/CatalogDetailPage'),   'CatalogDetailPage');
+const MaquetadorPage      = lazyPage(() => import('./pages/MaquetadorPage'),      'MaquetadorPage');
 const NotFoundPage        = lazyPage(() => import('./pages/NotFoundPage'),        'NotFoundPage');
 
 // ── Admin pages (lazy) — never downloaded by non-admin visitors ───────────
@@ -147,6 +148,9 @@ export default function App() {
               <Route path="/catalogo/:slug" element={
                 <ConsumerLayout><CatalogDetailPage /></ConsumerLayout>
               } />
+              {/* Maquetador 2D: página propia, sin ConsumerLayout porque lleva
+                  su propia Navbar, su Footer y su Carrito. */}
+              <Route path="/maquetador" element={<MaquetadorPage />} />
 
               {/* ── Admin login ─────────────────────────────────────────── */}
               <Route path="/cyf-admin-access" element={<AdminLogin />} />

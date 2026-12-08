@@ -44,6 +44,14 @@ export function Navbar() {
               {t('nav.catalog')}
             </Link>
 
+            {/* Maquetador 2D — desktop only */}
+            <Link
+              to="/maquetador"
+              className="hidden md:flex items-center text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {t('nav.maquetador')}
+            </Link>
+
           {/* Cart icon */}
             <button
               onClick={() => setCartOpen(true)}

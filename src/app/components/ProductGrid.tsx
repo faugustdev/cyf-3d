@@ -143,6 +143,12 @@ function ModelCard({ model, category }: { model: ProductModel; category?: Produc
             <Palette size={18} />
             {t('products.customizeModel')}
           </Link>
+          <Link
+            to="/maquetador"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {t('products.customize2d')}
+          </Link>
         </div>
       </div>
     </article>

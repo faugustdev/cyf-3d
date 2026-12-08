@@ -5,6 +5,7 @@ import common from './locales/es/common.json';
 import landing from './locales/es/landing.json';
 import calculator from './locales/es/calculator.json';
 import configurator from './locales/es/configurator.json';
+import maquetador from './locales/es/maquetador.json';
 import admin from './locales/es/admin.json';
 
 const resources = {
@@ -13,6 +14,7 @@ const resources = {
     landing,
     calculator,
     configurator,
+    maquetador,
     admin,
   },
 };
@@ -22,7 +24,7 @@ i18n.use(initReactI18next).init({
   lng: 'es',
   fallbackLng: 'es',
   defaultNS: 'common',
-  ns: ['common', 'landing', 'calculator', 'configurator', 'admin'],
+  ns: ['common', 'landing', 'calculator', 'configurator', 'maquetador', 'admin'],
   interpolation: {
     escapeValue: false,
   },

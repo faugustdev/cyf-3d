@@ -67,6 +67,7 @@
     "titleHighlight": "qué personalizar",
     "description": "Ropa, tazas, termos y artículos promocionales. Mira cómo queda tu diseño en 3D antes de pedirlo.",
     "customize": "Personalizar",
+    "customize2d": "Maqueta en 2D",
     "customizeModel": "Personalizar en 3D",
     "buyTitle": "O pídelo directo",
     "fromPrice": "Desde ${{price}}",
