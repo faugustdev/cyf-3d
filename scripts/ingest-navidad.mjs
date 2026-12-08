@@ -163,8 +163,27 @@ export function mergeEnrichment(entries, existing) {
     if ((merged.sizes ?? null) === null && previous.sizes != null) {
       merged.sizes = previous.sizes;
     }
-    return merged;
+    return ordenarComo(merged, previous);
   });
+}
+
+/**
+ * Reordena las claves de `merged` siguiendo el orden de `previous`.
+ *
+ * Sin esto, cada reejecucion de la ingesta deja `category` y `tags` al final
+ * del objeto y el diff del manifiesto sale enorme aunque no haya cambiado ni
+ * un solo valor: el enriquecimiento con IA no se puede revisar de un vistazo.
+ */
+function ordenarComo(merged, previous) {
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const ordered = {};
+  for (const key of Object.keys(previous)) {
+    if (own(merged, key)) ordered[key] = merged[key];
+  }
+  for (const key of Object.keys(merged)) {
+    if (!own(ordered, key)) ordered[key] = merged[key];
+  }
+  return ordered;
 }
 
 /** MD5 del fichero, leído en streaming para no cargar el archivo en memoria. */

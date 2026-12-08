@@ -409,6 +409,28 @@ describe('mergeEnrichment', () => {
     expect(merged[0].tags).toEqual(['grinch', 'vestido']);
   });
 
+  it('conserva el orden de claves del manifiesto previo', () => {
+    const merged = mergeEnrichment(
+      [{ slug: 'navidad-26389', title: 'navidad-26389', mockup_url: 'na/navidad-26389.jpg' }],
+      [
+        {
+          slug: 'navidad-26389',
+          title: 'Grinch con vestido',
+          category: 'otros',
+          tags: ['grinch', 'vestido'],
+          mockup_url: 'na/navidad-26389.jpg',
+        },
+      ],
+    );
+    expect(Object.keys(merged[0])).toEqual([
+      'slug',
+      'title',
+      'category',
+      'tags',
+      'mockup_url',
+    ]);
+  });
+
   it('deja el titulo en el slug cuando el design es nuevo', () => {
     const merged = mergeEnrichment(
       [{ slug: 'navidad-99999', title: 'navidad-99999', mockup_url: 'na/navidad-99999.jpg' }],
