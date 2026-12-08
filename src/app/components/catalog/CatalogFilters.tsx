@@ -42,7 +42,9 @@ const CHIP_BASE =
  * y el número de designs que deja el filtro no pueden discrepar.
  *
  * El chip «Personalizables» se conserva: filtra de verdad por `artworkUrl` o
- * `designId` y su contador se calcula sobre los designs cargados.
+ * `designId` y su contador se calcula sobre los designs cargados. Si no hay
+ * ningún design personalizable, el chip no se pinta: un filtro que solo puede
+ * devolver una lista vacía es ruido, no una opción.
  */
 export function CatalogFilters({ categories, items, value, onChange }: CatalogFiltersProps) {
   const personalizableCount = items.filter((item) => Boolean(item.artworkUrl || item.designId)).length;
@@ -68,28 +70,32 @@ export function CatalogFilters({ categories, items, value, onChange }: CatalogFi
             }`}
           >
             {category.name}{' '}
-            <span className={active ? 'opacity-80' : 'text-muted-foreground'}>({category.count})</span>
+            <span className={active ? 'opacity-80' : 'text-muted-foreground'}>
+              ({category.count})
+            </span>
           </button>
         );
       })}
-      <button
-        type="button"
-        aria-pressed={value.hasArtwork}
-        onClick={() => onChange({ ...value, hasArtwork: !value.hasArtwork })}
-        className={`${CHIP_BASE} ${
-          value.hasArtwork ? '' : 'border border-border text-foreground hover:bg-muted'
-        }`}
-        style={
-          value.hasArtwork
-            ? { backgroundColor: 'var(--electric-blue)', color: 'var(--dark-text)' }
-            : undefined
-        }
-      >
-        Personalizables{' '}
-        <span className={value.hasArtwork ? 'opacity-80' : 'text-muted-foreground'}>
-          ({personalizableCount})
-        </span>
-      </button>
+      {personalizableCount > 0 && (
+        <button
+          type="button"
+          aria-pressed={value.hasArtwork}
+          onClick={() => onChange({ ...value, hasArtwork: !value.hasArtwork })}
+          className={`${CHIP_BASE} ${
+            value.hasArtwork ? '' : 'border border-border text-foreground hover:bg-muted'
+          }`}
+          style={
+            value.hasArtwork
+              ? { backgroundColor: 'var(--electric-blue)', color: 'var(--dark-text)' }
+              : undefined
+          }
+        >
+          Personalizables{' '}
+          <span className={value.hasArtwork ? 'opacity-80' : 'text-muted-foreground'}>
+            ({personalizableCount})
+          </span>
+        </button>
+      )}
     </div>
   );
 }
