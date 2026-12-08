@@ -28,6 +28,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MANIFEST_PATH = 'catalog-items.navidad.json';
 const ORIGEN_DIR = path.join(
@@ -41,8 +42,12 @@ const MAX_TITULO = 30;
 /**
  * Taxonomía cerrada de 12 ranuras (spec §5.2.2). El `sort_order` sigue el orden
  * de la lista: es el que la landing usa para ordenar los chips.
+ *
+ * Es la fuente de verdad de las categorías: la siembra de `catalog_categories`
+ * la importa de aquí, de modo que el catálogo y el enriquecimiento con IA no
+ * pueden separarse.
  */
-const TAXONOMIA = [
+export const TAXONOMIA = [
   { slug: 'regalos', name: 'Regalos', sort_order: 0 },
   { slug: 'santa', name: 'Santa Claus', sort_order: 1 },
   { slug: 'renos', name: 'Renos', sort_order: 2 },
@@ -494,7 +499,14 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exit(1);
-});
+// Solo se ejecuta cuando el fichero se invoca directamente. Importarlo (por
+// ejemplo, para reutilizar TAXONOMIA) no dispara el enriquecimiento.
+const esEjecucionDirecta =
+  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (esEjecucionDirecta) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
+}
