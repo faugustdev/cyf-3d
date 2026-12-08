@@ -8,7 +8,17 @@
  * Uso:
  *   node scripts/ingest-navidad.mjs \
  *     --src "$HOME/Google Drive/My Drive/JGraficos-Groups/navidad" \
+ *     [--art-src "<carpeta con los PNG planos>"] \
  *     [--bucket cyf-catalog] [--dry-run] [--manifest catalog-items.navidad.json]
+ *
+ * `--art-src` es opcional: por defecto el arte plano se busca en la misma
+ * carpeta que los mockups. Sirve para que el estudio entregue los PNG sueltos
+ * en una carpeta aparte, sin mezclarlos con el volcado de las fotos.
+ *
+ * El emparejamiento es por id: un PNG llamado `26389.png` es el arte plano
+ * del mockup `photo_2026-10-05_06-33-34_26389.jpg`. El nombre del PNG NO
+ * admite sufijos con palabras (`26389 editables.png` produce otro slug y se
+ * queda sin emparejar).
  *
  * Requiere un wrangler autenticado (`wrangler login`): el script no puede
  * autenticarse por su cuenta.
@@ -23,10 +33,15 @@
  * absolutas: el dominio del bucket todavía no existe y se decide en el
  * despliegue con VITE_CATALOG_ASSET_BASE. La app las resuelve con
  * catalogAsset(path) -> `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
+ *
+ * La ingesta NO es la fuente de verdad del título ni de la taxonomía: eso lo
+ * escribió el enriquecimiento con IA. Reejecutar la ingesta conserva el
+ * título, la categoría y las etiquetas que ya estén en el manifiesto
+ * (ver `mergeEnrichment`), de modo que subir imágenes no deshace ese trabajo.
  */
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
@@ -96,6 +111,7 @@ export function parseManifest(json) {
 function parseArgs(argv) {
   const args = {
     src: '',
+    artSrc: '',
     bucket: DEFAULT_BUCKET,
     dryRun: false,
     manifestPath: DEFAULT_MANIFEST_PATH,
@@ -103,12 +119,52 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--src') args.src = argv[++i] ?? '';
+    else if (a === '--art-src') args.artSrc = argv[++i] ?? '';
     else if (a === '--bucket') args.bucket = argv[++i] ?? DEFAULT_BUCKET;
     else if (a === '--manifest') args.manifestPath = argv[++i] ?? DEFAULT_MANIFEST_PATH;
     else if (a === '--dry-run') args.dryRun = true;
     else throw new Error(`Argumento desconocido: ${a}`);
   }
   return args;
+}
+
+/**
+ * Conserva el enriquecimiento de los entries que ya existen en el manifiesto.
+ *
+ * El título, la categoría y las etiquetas los escribió el enriquecimiento con
+ * IA (Task 5); la ingesta solo sabe de ficheros y de rutas. Si la ingesta
+ * escribiera `title: slug` y omitiera la categoría, reejecutarla borraría ese
+ * trabajo de un plumazo y el catálogo volvería a no tener ni nombre ni filtros.
+ *
+ * Solo se rellenan los campos que falten: lo que la ingesta sí sabe (la ruta
+ * del mockup, la del arte plano, el orden) manda siempre.
+ */
+export function mergeEnrichment(entries, existing) {
+  const bySlug = new Map();
+  for (const item of existing ?? []) {
+    if (item && typeof item.slug === 'string' && item.slug.length > 0) {
+      bySlug.set(item.slug, item);
+    }
+  }
+  return entries.map((entry) => {
+    const previous = bySlug.get(entry.slug);
+    if (!previous) return entry;
+    const merged = { ...entry };
+    if (!merged.title || merged.title === entry.slug) {
+      merged.title = previous.title ?? entry.slug;
+    }
+    if (!merged.category && previous.category) merged.category = previous.category;
+    if ((!Array.isArray(merged.tags) || merged.tags.length === 0) && Array.isArray(previous.tags)) {
+      merged.tags = previous.tags;
+    }
+    if ((merged.price_cents ?? null) === null && previous.price_cents != null) {
+      merged.price_cents = previous.price_cents;
+    }
+    if ((merged.sizes ?? null) === null && previous.sizes != null) {
+      merged.sizes = previous.sizes;
+    }
+    return merged;
+  });
 }
 
 /** MD5 del fichero, leído en streaming para no cargar el archivo en memoria. */
@@ -129,17 +185,32 @@ async function main() {
   // Orden explícito: readdir no garantiza orden entre máquinas, y de él
   // depende sort_order. El sort por defecto (orden de bytes UTF-16) es
   // determinista y no depende de la configuración regional del sistema.
-  const files = (await readdir(args.src))
-    .filter((f) => /\.(jpe?g|png)$/i.test(f))
-    .sort();
-  console.log(`Found ${files.length} files in ${args.src}`);
+  //
+  // Los mockups y el arte plano pueden venir de carpetas distintas: el
+  // estudio entrega los PNG sueltos, sin mezclarlos con el volcado de fotos.
+  const artSrc = args.artSrc || args.src;
+  const sameFolder = artSrc === args.src;
+  const mockupFiles = (await readdir(args.src)).filter((f) => /\.jpe?g$/i.test(f)).sort();
+  const artFiles = (await readdir(artSrc)).filter((f) => /\.png$/i.test(f)).sort();
+  console.log(`Found ${mockupFiles.length + artFiles.length} files in ${args.src}`);
+  if (!sameFolder) {
+    console.log(`Found ${artFiles.length} flat artwork files in ${artSrc}`);
+  }
 
   // Copia local: hashear y subir contra Google Drive es I/O de red.
   const stageDir = await mkdtemp(path.join(tmpdir(), 'cyf-ingest-navidad-'));
   try {
+    // Carpetas separadas en el temporal: un mockup y un arte plano nunca
+    // comparten nombre (extensión distinta), pero separarlos deja claro de
+    // qué carpeta salió cada fichero y evita que uno pise al otro.
+    const mockupStage = path.join(stageDir, 'mockups');
+    const artStage = path.join(stageDir, 'art');
+    await mkdir(mockupStage);
+    await mkdir(artStage);
+
     const withChecksums = [];
-    for (const file of files) {
-      const stagedPath = path.join(stageDir, file);
+    for (const file of mockupFiles) {
+      const stagedPath = path.join(mockupStage, file);
       await copyFile(path.join(args.src, file), stagedPath);
       const info = await stat(stagedPath);
       withChecksums.push({
@@ -148,10 +219,21 @@ async function main() {
         checksum: await checksum(stagedPath),
       });
     }
+    const artWithChecksums = [];
+    for (const file of artFiles) {
+      const stagedPath = path.join(artStage, file);
+      await copyFile(path.join(artSrc, file), stagedPath);
+      const info = await stat(stagedPath);
+      artWithChecksums.push({
+        file,
+        bytes: info.size,
+        checksum: await checksum(stagedPath),
+      });
+    }
 
     const unique = dedupeByChecksum(withChecksums);
-    const uniqueMockups = unique.filter((f) => /\.(jpe?g)$/i.test(f.file));
-    const uniqueArtwork = unique.filter((f) => /\.png$/i.test(f.file));
+    const uniqueMockups = unique;
+    const uniqueArtwork = dedupeByChecksum(artWithChecksums);
     console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
     console.log(`${uniqueMockups.length} mockups, ${uniqueArtwork.length} flat artwork`);
 
@@ -213,8 +295,8 @@ async function main() {
         // Campos internos: no forman parte del manifiesto.
         file: item.file,
         // Ruta local ya copiada: se sube desde aquí, no desde Google Drive.
-        stagedPath: path.join(stageDir, item.file),
-        artworkStagedPath: artwork ? path.join(stageDir, artwork.file) : null,
+        stagedPath: path.join(mockupStage, item.file),
+        artworkStagedPath: artwork ? path.join(artStage, artwork.file) : null,
       });
     }
 
@@ -233,7 +315,22 @@ async function main() {
       bySlug.set(entry.slug, entry);
     }
 
-    const manifest = entries.map(
+    // El manifiesto que ya existe es la fuente de verdad del enriquecimiento
+    // (título, categoría, etiquetas). Sin esta fusión, reejecutar la ingesta
+    // dejaría los 292 designs sin nombre ni categoría: la ingesta solo sabe
+    // de ficheros, no de taxonomía.
+    let previousManifest = [];
+    try {
+      previousManifest = parseManifest(await readFile(args.manifestPath, 'utf8'));
+    } catch (error) {
+      // No hay manifiesto previo: es la primera ingesta.
+      if (error && error.code !== 'ENOENT') throw error;
+    }
+    if (previousManifest.length > 0) {
+      console.log(`Manifiesto previo: ${previousManifest.length} entradas (se conserva su enriquecimiento)`);
+    }
+
+    const manifest = mergeEnrichment(entries, previousManifest).map(
       ({ mockup_key, artwork_key, bytes, checksum, file, stagedPath, artworkStagedPath, ...rest }) => rest,
     );
 

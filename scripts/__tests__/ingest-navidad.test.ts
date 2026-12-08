@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { slugFromFilename, dedupeByChecksum, parseManifest } from '../ingest-navidad.mjs';
+import { slugFromFilename, dedupeByChecksum, parseManifest, mergeEnrichment } from '../ingest-navidad.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -323,5 +323,121 @@ describe('ingest-navidad (CLI)', () => {
       const manifest = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
       expect(manifest[0].mockup_url).toBe('na/navidad-26389.jpg');
     });
+  });
+
+  it('empareja el arte plano que llega en otra carpeta (--art-src)', async () => {
+    await withTempDir(async (dir) => {
+      const mockupDir = path.join(dir, 'mockups');
+      const artDir = path.join(dir, 'plano');
+      await mkdir(mockupDir);
+      await mkdir(artDir);
+      // El PNG se llama por id a secas: el emparejamiento es por id final.
+      await writeFile(path.join(mockupDir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      await writeFile(path.join(artDir, '26389.png'), 'arte-plano');
+
+      const manifestPath = path.join(dir, 'manifest.json');
+      await execFileAsync(
+        process.execPath,
+        [
+          SCRIPT_PATH,
+          '--src', mockupDir,
+          '--art-src', artDir,
+          '--dry-run',
+          '--manifest', manifestPath,
+        ],
+        { cwd: REPO_ROOT },
+      );
+
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      expect(manifest).toHaveLength(1);
+      expect(manifest[0].artwork_url).toBe('art/navidad-26389.png');
+    });
+  });
+
+  it('reejecutar la ingesta no borra el enriquecimiento del manifiesto', async () => {
+    await withTempDir(async (dir) => {
+      await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      const manifestPath = path.join(dir, 'manifest.json');
+      // Manifiesto ya enriquecido, como lo deja el enriquecimiento con IA.
+      await writeFile(
+        manifestPath,
+        JSON.stringify([
+          {
+            slug: 'navidad-26389',
+            title: 'Grinch con vestido',
+            category: 'otros',
+            tags: ['grinch', 'vestido'],
+            mockup_url: 'na/navidad-26389.jpg',
+            artwork_url: null,
+          },
+        ]),
+        'utf8',
+      );
+
+      await execFileAsync(
+        process.execPath,
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        { cwd: REPO_ROOT },
+      );
+
+      // Regresión: la ingesta solo sabe de ficheros. Si escribiera
+      // `title: slug` perderíamos los 292 nombres y las 12 categorías.
+      const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+      expect(manifest[0].title).toBe('Grinch con vestido');
+      expect(manifest[0].category).toBe('otros');
+      expect(manifest[0].tags).toEqual(['grinch', 'vestido']);
+    });
+  });
+});
+
+describe('mergeEnrichment', () => {
+  it('conserva el titulo, la categoria y las etiquetas del manifiesto previo', () => {
+    const merged = mergeEnrichment(
+      [{ slug: 'navidad-26389', title: 'navidad-26389', mockup_url: 'na/navidad-26389.jpg' }],
+      [
+        {
+          slug: 'navidad-26389',
+          title: 'Grinch con vestido',
+          category: 'otros',
+          tags: ['grinch', 'vestido'],
+          mockup_url: 'na/navidad-26389.jpg',
+        },
+      ],
+    );
+    expect(merged[0].title).toBe('Grinch con vestido');
+    expect(merged[0].category).toBe('otros');
+    expect(merged[0].tags).toEqual(['grinch', 'vestido']);
+  });
+
+  it('deja el titulo en el slug cuando el design es nuevo', () => {
+    const merged = mergeEnrichment(
+      [{ slug: 'navidad-99999', title: 'navidad-99999', mockup_url: 'na/navidad-99999.jpg' }],
+      [],
+    );
+    expect(merged[0].title).toBe('navidad-99999');
+    expect(merged[0].category).toBeUndefined();
+  });
+
+  it('la ingesta manda en las rutas, que es lo que si sabe', () => {
+    const merged = mergeEnrichment(
+      [
+        {
+          slug: 'navidad-26389',
+          title: 'navidad-26389',
+          mockup_url: 'na/navidad-26389.jpg',
+          artwork_url: 'art/navidad-26389.png',
+        },
+      ],
+      [
+        {
+          slug: 'navidad-26389',
+          title: 'Grinch con vestido',
+          mockup_url: 'na/ANTIGUO.jpg',
+          artwork_url: null,
+        },
+      ],
+    );
+    expect(merged[0].mockup_url).toBe('na/navidad-26389.jpg');
+    expect(merged[0].artwork_url).toBe('art/navidad-26389.png');
   });
 });
