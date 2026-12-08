@@ -113,6 +113,8 @@ function callsOf(method: string): Array<{ method: string; args: unknown[] }> {
  */
 async function importCatalog(): Promise<typeof import('./catalog')> {
   vi.stubEnv('VITE_CATALOG_ASSET_BASE', CATALOG_BASE);
+  // Sin versión: las URL esperadas por estos tests son las URLs peladas.
+  vi.stubEnv('VITE_CATALOG_ASSET_VERSION', '');
   vi.resetModules();
   return import('./catalog');
 }

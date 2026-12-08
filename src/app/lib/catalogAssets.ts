@@ -17,9 +17,32 @@
  * El manifiesto guarda CLAVES RELATIVAS (`na/<slug>.jpg`), no URLs: el
  * dominio del bucket se decide en el despliegue, no se congela en los datos.
  */
+
+/**
+ * Versión del conjunto de assets. Vacía = sin parámetro de versión.
+ *
+ * No es decoración: Cloudflare cachea en el edge los objetos de R2 tal y como
+ * los devolvió R2 la PRIMERA vez, cabeceras incluidas. Si la política CORS
+ * del bucket se crea o cambia después de que un asset entre en caché, esa
+ * copia sigue sirviendo las cabeceras viejas — sin `Access-Control-Allow-Origin`.
+ * El lienzo de Fabric y las texturas 3D cargan con `crossOrigin='anonymous'`,
+ * así que el navegador rechaza esas imágenes y el lienzo se queda en blanco.
+ *
+ * Cambiar la versión cambia la URL y, con ella, la entrada de caché: es la
+ * forma de purgar sin depender del panel de Cloudflare (el token de la
+ * cuenta solo tiene permisos de R2, no de zona, así que no puede llamar a
+ * la API de purge). Subir un asset corregido bajo la misma clave exige
+ * subir también la versión; con los assets inmutables, una versión por
+ * despliegue basta.
+ */
+const rawVersion: string = import.meta.env.VITE_CATALOG_ASSET_VERSION ?? '';
+
 const rawBase: string = import.meta.env.VITE_CATALOG_ASSET_BASE ?? '';
 
 export const CATALOG_ASSET_BASE: string = rawBase.replace(/\/$/, '');
+
+/** Versión normalizada del conjunto de assets ('' si no hay). */
+export const CATALOG_ASSET_VERSION: string = rawVersion.trim();
 
 /** Indica si hay una base de assets del catálogo configurada. */
 export function isCatalogConfigured(): boolean {
@@ -28,5 +51,7 @@ export function isCatalogConfigured(): boolean {
 
 /** Devuelve la URL absoluta de un asset del catálogo bajo /catalog/. */
 export function catalogAsset(path: string): string {
-  return `${CATALOG_ASSET_BASE}/catalog/${path}`;
+  const url = `${CATALOG_ASSET_BASE}/catalog/${path}`;
+  if (!CATALOG_ASSET_VERSION) return url;
+  return `${url}?v=${encodeURIComponent(CATALOG_ASSET_VERSION)}`;
 }

@@ -150,6 +150,8 @@ async function importHook(
   assetBase: string = CATALOG_BASE,
 ): Promise<typeof import('./useFeaturedCatalog')> {
   vi.stubEnv('VITE_CATALOG_ASSET_BASE', assetBase);
+  // Sin versión: las URL esperadas por estos tests son las URLs peladas.
+  vi.stubEnv('VITE_CATALOG_ASSET_VERSION', '');
   vi.resetModules();
   return import('./useFeaturedCatalog');
 }

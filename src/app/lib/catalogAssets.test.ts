@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 
 /**
  * El manifiesto (catalog-items.navidad.json) guarda CLAVES RELATIVAS
@@ -7,6 +7,11 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
  * relativa y no una URL absoluta.
  */
 describe('catalogAsset', () => {
+  beforeEach(() => {
+    // Sin versión por defecto: los tests de URL fija no quieren el `?v=`.
+    vi.stubEnv('VITE_CATALOG_ASSET_VERSION', '');
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
@@ -41,6 +46,26 @@ describe('catalogAsset', () => {
     expect(catalogAsset('na/navidad-26389.jpg')).toBe(
       'https://cdn.cyfcustom.site/catalog/na/navidad-26389.jpg',
     );
+  });
+
+  it('añade la versión a la URL cuando está configurada', async () => {
+    vi.stubEnv('VITE_CATALOG_ASSET_BASE', 'https://cdn.cyfcustom.site');
+    vi.stubEnv('VITE_CATALOG_ASSET_VERSION', '2');
+    vi.resetModules();
+    const { catalogAsset } = await import('./catalogAssets');
+
+    // La versión cambia la URL y, con ella, la entrada de caché del edge: es
+    // lo que purga las copias servidas sin las cabeceras CORS nuevas.
+    expect(catalogAsset('na/abc.jpg')).toBe('https://cdn.cyfcustom.site/catalog/na/abc.jpg?v=2');
+    expect(catalogAsset('art/abc.png')).toBe('https://cdn.cyfcustom.site/catalog/art/abc.png?v=2');
+  });
+
+  it('no añade parámetro de versión cuando no está configurada', async () => {
+    vi.stubEnv('VITE_CATALOG_ASSET_BASE', 'https://cdn.cyfcustom.site');
+    vi.resetModules();
+    const { catalogAsset } = await import('./catalogAssets');
+
+    expect(catalogAsset('na/abc.jpg')).not.toContain('?');
   });
 
   it('avisa cuando no hay base configurada', async () => {
