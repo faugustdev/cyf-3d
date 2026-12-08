@@ -1,57 +1,66 @@
 #!/usr/bin/env bash
 #
-# Inicia sesión en Supabase y deja el token SOLO en .envrc.secrets.
+# Deja el token de acceso de Supabase SOLO en .envrc.secrets de este repo.
 #
-# Este repo no usa login global a propósito: cada carpeta lleva sus propias
+# Este repo no usa login global a proposito: cada carpeta lleva sus propias
 # credenciales (ver .envrc), para que dos repos no se pisen y se pueda usar
 # una cuenta distinta por proyecto. Pero `supabase login` guarda el token en
-# el llavero de macOS, que es global para toda la máquina.
+# un sitio global de la maquina: en macOS, `~/.supabase/access-token` (o, en
+# versiones antiguas, el llavero).
 #
-# Este script hace el ciclo completo:
-#   1. `supabase login` (interactivo, o --token para no pedir nada).
-#   2. Extrae el token de donde la CLI lo dejó: el llavero de macOS o, si no
-#      hay llavero disponible, el fichero de texto plano ~/.supabase/access-token.
-#   3. Lo escribe en .envrc.secrets (gitignored) sustituyendo la línea
+# Este script NO usa `supabase login` para obtener el token, porque su flujo
+# automatico con navegador exige una terminal (TTY) y, ademas, la CLI escribe
+# el token en el fichero global antes de que nada pueda limpiarlo.
+#
+# El flujo es:
+#   1. Muestra la URL donde se crea el token de acceso.
+#   2. Lo lee de la variable SUPABASE_TOKEN o del pegado del usuario.
+#   3. Lo escribe en .envrc.secrets (gitignored) sustituyendo la linea
 #      `export SUPABASE_ACCESS_TOKEN=`.
-#   4. `supabase logout`: borra la credencial global.
+#   4. Borra la credencial global que pueda haber quedado (fichero de la CLI
+#      y llavero de macOS), para que el token no exista fuera de este repo.
 #
-# Resultado: el token sale del llavero y vive solo en este repo. La CLI sigue
-# funcionando porque SUPABASE_ACCESS_TOKEN tiene prioridad sobre el login
-# global (comprobado: con la variable puesta, la CLI valida el token y no
-# pide login).
+# La CLI de Supabase sigue funcionando porque SUPABASE_ACCESS_TOKEN tiene
+# prioridad sobre cualquier login general (comprobado: con la variable puesta
+# la CLI valida el token y no pide login).
 #
 # Uso:
-#   ./scripts/supabase-login-env.sh                    # login interactivo
-#   ./scripts/supabase-login-env.sh --token sbp_...    # login sin interacción
-#   ./scripts/supabase-login-env.sh --skip-login       # usa la credencial ya existente
-#   ./scripts/supabase-login-env.sh --keep-global      # no borra la global
+#   ./scripts/supabase-login-env.sh                    # pegado manual (con TTY oculta)
+#   ./scripts/supabase-login-env.sh --from-env         # lee SUPABASE_TOKEN del entorno
+#   ./scripts/supabase-login-env.sh --token sbp_...     # token como argumento
+#   ./scripts/supabase-login-env.sh --login             # flujo de la CLI (exige TTY)
+#   ./scripts/supabase-login-env.sh --keep-global       # no borra la config global
+#   ./scripts/supabase-login-env.sh --secrets <ruta>    # otro fichero de secretos
 #
-# Después hay que ejecutar una vez:  direnv allow
+# Despues hay que ejecutar una vez:  direnv allow
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SECRETS="$RAIZ/.envrc.secrets"
 FORMATO_TOKEN='^sbp_[0-9a-f]{40}$'
+URL_TOKENS="https://supabase.com/dashboard/account/tokens"
 BORRAR_GLOBAL=1
-HACER_LOGIN=1
+MODO="manual"
 PASAR_TOKEN=""
+
+mostrar_ayuda() {
+  sed -n '2,32p' "$0" | sed 's/^#\{1\} \{0,1\}//'
+}
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --token) PASAR_TOKEN="${2:-}"; shift 2 ;;
-    --skip-login) HACER_LOGIN=0; shift ;;
+    --from-env) MODO="entorno"; shift ;;
+    --login) MODO="login"; shift ;;
     --keep-global) BORRAR_GLOBAL=0; shift ;;
     --secrets) SECRETS="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,26p' "$0" | sed 's/^#\{1\} \{0,1\}//'; exit 0 ;;
+    -h|--help) mostrar_ayuda; exit 0 ;;
     *) echo "Argumento desconocido: $1" >&2; exit 1 ;;
   esac
 done
 
 es_token_valido() { [[ "$1" =~ $FORMATO_TOKEN ]]; }
 
-# La CLI guarda el token en el llavero de macOS. El servicio es "Supabase CLI"
-# y la cuenta depende del perfil, así que se prueban varias y se valida el
-# resultado: un valor con formato de token es el bueno, cualquier otra cosa no.
 leer_del_llavero() {
   local servicio cuenta token
   for servicio in "Supabase CLI" "supabase-cli"; do
@@ -66,7 +75,7 @@ leer_del_llavero() {
   return 1
 }
 
-# Fallback de la propia CLI cuando no hay llavero disponible.
+# Fichero de texto plano que usa la CLI cuando no hay llavero.
 leer_del_fichero() {
   local fichero="${SUPABASE_HOME:-$HOME/.supabase}/access-token"
   local token
@@ -76,12 +85,34 @@ leer_del_fichero() {
   printf '%s' "$token"
 }
 
-extraer_token() {
+obtener_token_del_entorno_o_pegado() {
   local token
-  # $SUPABASE_TOKEN tiene prioridad: sirve para CI y para probar el script.
-  if [[ -n "${SUPABASE_TOKEN:-}" ]] && es_token_valido "$SUPABASE_TOKEN"; then
-    printf '%s' "$SUPABASE_TOKEN"; return 0
+  if [[ -n "${SUPABASE_TOKEN:-}" ]]; then
+    printf '%s' "$SUPABASE_TOKEN"
+    return 0
   fi
+  # Todo esto va a stderr: la funcion se llama dentro de $(...) y stdout esta
+  # reservado para el token.
+  echo >&2
+  echo "==> Crear un token de acceso en:" >&2
+  echo "    $URL_TOKENS" >&2
+  echo "    (boton 'Generate new token' -> copiar el valor sbp_...)" >&2
+  echo >&2
+  echo -n "==> Pega el token: " >&2
+  if [[ -t 0 ]]; then
+    read -rs token
+    echo >&2
+  else
+    read -r token
+  fi
+  printf '%s' "$token"
+}
+
+obtener_token_de_la_cli() {
+  local token
+  # stderr: stdout se reserva para el token (se llama dentro de $(...)).
+  echo "==> Iniciando sesion con la CLI (exige terminal)" >&2
+  supabase login >&2
   token="$(leer_del_llavero || true)"
   if es_token_valido "$token"; then printf '%s' "$token"; return 0; fi
   token="$(leer_del_fichero || true)"
@@ -108,22 +139,73 @@ escribir_en_secrets() {
   fi
 }
 
-main() {
-  if [[ "$HACER_LOGIN" == "1" ]]; then
-    echo "==> Iniciando sesión en Supabase"
-    if [[ -n "$PASAR_TOKEN" ]]; then
-      supabase login --token "$PASAR_TOKEN" --no-browser
+# Deja el token fuera de la config global: fichero de la CLI y llavero.
+borrar_credencial_global() {
+  local fallos=0
+  local fichero="${SUPABASE_HOME:-$HOME/.supabase}/access-token"
+  local servicio cuenta
+
+  if [[ -f "$fichero" ]]; then
+    if rm -f "$fichero" 2>/dev/null; then
+      echo "    borrado: $fichero"
     else
-      supabase login
+      echo "    aviso: no se ha podido borrar $fichero" >&2
+      fallos=1
     fi
   fi
 
-  echo "==> Extrayendo el token"
+  for servicio in "Supabase CLI" "supabase-cli"; do
+    for cuenta in "access-token" "supabase" ""; do
+      if [[ -n "$cuenta" ]]; then
+        if security delete-generic-password -s "$servicio" -a "$cuenta" >/dev/null 2>&1; then
+          echo "    borrado del llavero: $servicio ($cuenta)"
+        fi
+      else
+        if security delete-generic-password -s "$servicio" >/dev/null 2>&1; then
+          echo "    borrado del llavero: $servicio"
+        fi
+      fi
+    done
+  done
+
+  # La CLI tambien puede guardar el token en su propio perfil.
+  supabase logout >/dev/null 2>&1 || true
+
+  return "$fallos"
+}
+
+main() {
   local token
-  if ! token="$(extraer_token)"; then
-    echo "No se ha podido localizar el token." >&2
-    echo "Comprueba que `supabase login` haya funcionado y que el llavero" >&2
-    echo "sea accesible desde esta terminal." >&2
+
+  case "$MODO" in
+    login)
+      if ! token="$(obtener_token_de_la_cli)"; then
+        echo "No se ha podido localizar el token." >&2
+        echo "Comprueba que `supabase login` haya funcionado y que el llavero" >&2
+        echo "sea accesible desde esta terminal." >&2
+        exit 1
+      fi
+      ;;
+    entorno)
+      if [[ -z "${SUPABASE_TOKEN:-}" ]]; then
+        echo "La variable SUPABASE_TOKEN no esta definida." >&2
+        echo "Crea el token en $URL_TOKENS y vuelve a ejecutar." >&2
+        exit 1
+      fi
+      token="$SUPABASE_TOKEN"
+      ;;
+    *)
+      if [[ -n "$PASAR_TOKEN" ]]; then
+        token="$PASAR_TOKEN"
+      else
+        token="$(obtener_token_del_entorno_o_pegado)"
+      fi
+      ;;
+  esac
+
+  token="$(printf '%s' "$token" | tr -d '[:space:]')"
+  if ! es_token_valido "$token"; then
+    echo "El token no tiene el formato esperado (sbp_ seguido de 40 hex)." >&2
     exit 1
   fi
 
@@ -132,15 +214,12 @@ main() {
 
   if [[ "$BORRAR_GLOBAL" == "1" ]]; then
     echo "==> Borrando la credencial global"
-    if ! supabase logout; then
-      echo "aviso: `supabase logout` no ha podido borrar la credencial global." >&2
-      echo "Bórrala a mano:  security delete-generic-password -s \"Supabase CLI\"" >&2
-    fi
+    borrar_credencial_global || echo "    aviso: revisa a mano si queda algo global" >&2
     echo
-    echo "Listo. El token ya no está en el llavero: vive solo en $SECRETS (gitignored)."
+    echo "Listo. El token vive solo en $SECRETS (gitignored)."
   else
     echo
-    echo "Listo. El token está en $SECRETS (gitignored) y sigue en el llavero."
+    echo "Listo. El token esta en $SECRETS (gitignored)."
   fi
   echo "Ejecuta una vez:  direnv allow"
 }
