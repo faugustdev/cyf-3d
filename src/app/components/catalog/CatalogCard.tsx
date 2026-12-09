@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Palette, ShoppingCart } from 'lucide-react';
-import { catalogCode, catalogPriceUsd } from '../../lib/catalogCode';
+import { catalogCode, catalogPriceUsd, humanizeLabel } from '../../lib/catalogCode';
 import { PriceTag } from '../PriceTag';
 import type { CatalogItem } from '../../lib/catalog';
 
@@ -66,6 +66,12 @@ export function CatalogCard({ item }: CatalogCardProps) {
             {code}
           </span>
         </div>
+
+        {item.label && (
+          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            {humanizeLabel(item.label)}
+          </p>
+        )}
 
         <div className="mt-2 flex items-start justify-between gap-2">
           {priceUsd !== null && (

@@ -8,14 +8,15 @@
       "vestido",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26389.jpg",
+    "mockup_url": "navidad/grinch/navidad-26389.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 0,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26390",
@@ -26,14 +27,15 @@
       "t-rex",
       "patron"
     ],
-    "mockup_url": "na/navidad-26390.jpg",
+    "mockup_url": "navidad/navidad/navidad-26390.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 1,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26391",
@@ -44,14 +46,15 @@
       "gorro de santa",
       "patrón nórdico"
     ],
-    "mockup_url": "na/navidad-26391.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26391.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 2,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26392",
@@ -63,14 +66,15 @@
       "huella",
       "mascota"
     ],
-    "mockup_url": "na/navidad-26392.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26392.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 3,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26393",
@@ -82,14 +86,15 @@
       "invierno",
       "copos de nieve"
     ],
-    "mockup_url": "na/navidad-26393.jpg",
+    "mockup_url": "navidad/frases/navidad-26393.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 4,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26394",
@@ -101,14 +106,15 @@
       "renos",
       "navideño"
     ],
-    "mockup_url": "na/navidad-26394.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26394.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 5,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26395",
@@ -119,14 +125,15 @@
       "barba",
       "frase"
     ],
-    "mockup_url": "na/navidad-26395.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26395.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 6,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26396",
@@ -138,14 +145,15 @@
       "nieve",
       "pixel art"
     ],
-    "mockup_url": "na/navidad-26396.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26396.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 7,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26397",
@@ -156,14 +164,15 @@
       "arboles",
       "tejido"
     ],
-    "mockup_url": "na/navidad-26397.jpg",
+    "mockup_url": "navidad/navidad/navidad-26397.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 8,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26398",
@@ -175,14 +184,15 @@
       "bebe",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26398.jpg",
+    "mockup_url": "navidad/navidad/navidad-26398.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 9,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26399",
@@ -193,14 +203,15 @@
       "armas",
       "patron"
     ],
-    "mockup_url": "na/navidad-26399.jpg",
+    "mockup_url": "navidad/navidad/navidad-26399.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 10,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26400",
@@ -212,14 +223,15 @@
       "renos",
       "arbol"
     ],
-    "mockup_url": "na/navidad-26400.jpg",
+    "mockup_url": "navidad/navidad/navidad-26400.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 11,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26401",
@@ -231,14 +243,15 @@
       "lechuza",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26401.jpg",
+    "mockup_url": "navidad/familia/navidad-26401.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 12,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26402",
@@ -250,14 +263,15 @@
       "nieve",
       "botas"
     ],
-    "mockup_url": "na/navidad-26402.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26402.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 13,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26403",
@@ -269,14 +283,15 @@
       "humor",
       "arbol"
     ],
-    "mockup_url": "na/navidad-26403.jpg",
+    "mockup_url": "navidad/frases/navidad-26403.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 14,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26404",
@@ -288,14 +303,15 @@
       "traje",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26404.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26404.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 15,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26405",
@@ -307,14 +323,15 @@
       "cinturon",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26405.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26405.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 16,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26406",
@@ -325,14 +342,15 @@
       "elfo",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26406.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26406.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 17,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26407",
@@ -344,14 +362,15 @@
       "cinturon",
       "botones"
     ],
-    "mockup_url": "na/navidad-26407.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26407.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 18,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26408",
@@ -362,14 +381,15 @@
       "disfraz",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26408.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26408.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 19,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26409",
@@ -381,14 +401,15 @@
       "cinturon",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26409.jpg",
+    "mockup_url": "navidad/familia/navidad-26409.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 20,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26410",
@@ -400,14 +421,15 @@
       "brindis",
       "frase"
     ],
-    "mockup_url": "na/navidad-26410.jpg",
+    "mockup_url": "navidad/navidad/navidad-26410.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 21,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26411",
@@ -419,14 +441,15 @@
       "árbol",
       "cenefa"
     ],
-    "mockup_url": "na/navidad-26411.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26411.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 22,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26412",
@@ -437,14 +460,15 @@
       "santa claus",
       "cinturon"
     ],
-    "mockup_url": "na/navidad-26412.jpg",
+    "mockup_url": "navidad/familia/navidad-26412.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 23,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26413",
@@ -456,14 +480,15 @@
       "arboles",
       "saco"
     ],
-    "mockup_url": "na/navidad-26413.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26413.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 24,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26414",
@@ -474,14 +499,15 @@
       "frase",
       "humor"
     ],
-    "mockup_url": "na/navidad-26414.jpg",
+    "mockup_url": "navidad/grinch/navidad-26414.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 25,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26415",
@@ -493,14 +519,15 @@
       "cascabeles",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26415.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26415.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 26,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26416",
@@ -512,14 +539,15 @@
       "cinturon",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26416.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26416.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 27,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26417",
@@ -531,14 +559,15 @@
       "cinturon",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26417.jpg",
+    "mockup_url": "navidad/familia/navidad-26417.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 28,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26418",
@@ -550,14 +579,15 @@
       "botones",
       "disfraz"
     ],
-    "mockup_url": "na/navidad-26418.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26418.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 29,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26419",
@@ -569,14 +599,15 @@
       "traje",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26419.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26419.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 30,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26420",
@@ -588,14 +619,15 @@
       "cinturon",
       "bebidas"
     ],
-    "mockup_url": "na/navidad-26420.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26420.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 31,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26421",
@@ -607,14 +639,15 @@
       "barba",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26421.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26421.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 32,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26422",
@@ -625,14 +658,15 @@
       "frase",
       "buena vibra"
     ],
-    "mockup_url": "na/navidad-26422.jpg",
+    "mockup_url": "navidad/grinch/navidad-26422.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 33,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26423",
@@ -644,14 +678,15 @@
       "galleta de jengibre",
       "jersey"
     ],
-    "mockup_url": "na/navidad-26423.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26423.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 34,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26424",
@@ -663,14 +698,15 @@
       "nordico",
       "renos"
     ],
-    "mockup_url": "na/navidad-26424.jpg",
+    "mockup_url": "navidad/navidad/navidad-26424.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 35,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26425",
@@ -681,14 +717,15 @@
       "superheroe",
       "escudo"
     ],
-    "mockup_url": "na/navidad-26425.jpg",
+    "mockup_url": "navidad/otros/navidad-26425.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 36,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26426",
@@ -700,14 +737,15 @@
       "renos",
       "pixel"
     ],
-    "mockup_url": "na/navidad-26426.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26426.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 37,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26427",
@@ -718,14 +756,15 @@
       "superhéroe",
       "patrón nórdico"
     ],
-    "mockup_url": "na/navidad-26427.jpg",
+    "mockup_url": "navidad/otros/navidad-26427.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 38,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26428",
@@ -736,14 +775,15 @@
       "escudo",
       "superhéroe"
     ],
-    "mockup_url": "na/navidad-26428.jpg",
+    "mockup_url": "navidad/otros/navidad-26428.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 39,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26429",
@@ -755,14 +795,15 @@
       "pixel art",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26429.jpg",
-    "artwork_url": "art/navidad-26429.png",
+    "mockup_url": "navidad/star-wars/navidad-26429.jpg",
+    "artwork_url": "navidad/star-wars/art/navidad-26429.png",
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 40,
-    "is_public": true
+    "is_public": true,
+    "label": "star-wars"
   },
   {
     "slug": "navidad-26430",
@@ -773,14 +814,15 @@
       "grogu",
       "mandalorian"
     ],
-    "mockup_url": "na/navidad-26430.jpg",
+    "mockup_url": "navidad/star-wars/navidad-26430.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 41,
-    "is_public": true
+    "is_public": true,
+    "label": "star-wars"
   },
   {
     "slug": "navidad-26431",
@@ -791,14 +833,15 @@
       "baby yoda",
       "mandaloriano"
     ],
-    "mockup_url": "na/navidad-26431.jpg",
+    "mockup_url": "navidad/star-wars/navidad-26431.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 42,
-    "is_public": true
+    "is_public": true,
+    "label": "star-wars"
   },
   {
     "slug": "navidad-26432",
@@ -810,14 +853,15 @@
       "copos",
       "cenefa"
     ],
-    "mockup_url": "na/navidad-26432.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26432.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 43,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26433",
@@ -828,14 +872,15 @@
       "superheroe",
       "telaraña"
     ],
-    "mockup_url": "na/navidad-26433.jpg",
+    "mockup_url": "navidad/otros/navidad-26433.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 44,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26434",
@@ -847,14 +892,15 @@
       "star wars",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26434.jpg",
+    "mockup_url": "navidad/anime/navidad-26434.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 45,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-26435",
@@ -865,14 +911,15 @@
       "estrella de la muerte",
       "pixel"
     ],
-    "mockup_url": "na/navidad-26435.jpg",
+    "mockup_url": "navidad/anime/navidad-26435.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 46,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-26436",
@@ -883,14 +930,15 @@
       "star wars",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26436.jpg",
+    "mockup_url": "navidad/anime/navidad-26436.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 47,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-26437",
@@ -901,14 +949,15 @@
       "campanas",
       "nordico"
     ],
-    "mockup_url": "na/navidad-26437.jpg",
+    "mockup_url": "navidad/navidad/navidad-26437.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 48,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26438",
@@ -919,14 +968,15 @@
       "humor",
       "suéter navideño"
     ],
-    "mockup_url": "na/navidad-26438.jpg",
+    "mockup_url": "navidad/dulces/navidad-26438.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 49,
-    "is_public": true
+    "is_public": true,
+    "label": "dulces"
   },
   {
     "slug": "navidad-26439",
@@ -938,14 +988,15 @@
       "lechuza",
       "patron"
     ],
-    "mockup_url": "na/navidad-26439.jpg",
+    "mockup_url": "navidad/familia/navidad-26439.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 50,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26440",
@@ -957,14 +1008,15 @@
       "corazones",
       "arboles"
     ],
-    "mockup_url": "na/navidad-26440.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26440.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 51,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26441",
@@ -975,14 +1027,15 @@
       "patron punto",
       "arboles"
     ],
-    "mockup_url": "na/navidad-26441.jpg",
+    "mockup_url": "navidad/frases/navidad-26441.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 52,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26443",
@@ -994,14 +1047,15 @@
       "regalo",
       "frase"
     ],
-    "mockup_url": "na/navidad-26443.jpg",
+    "mockup_url": "navidad/flork/navidad-26443.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 53,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26444",
@@ -1013,14 +1067,15 @@
       "frase",
       "baston de caramelo"
     ],
-    "mockup_url": "na/navidad-26444.jpg",
+    "mockup_url": "navidad/flork/navidad-26444.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 54,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26445",
@@ -1032,14 +1087,15 @@
       "frase",
       "humor"
     ],
-    "mockup_url": "na/navidad-26445.jpg",
+    "mockup_url": "navidad/flork/navidad-26445.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 55,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26446",
@@ -1051,14 +1107,15 @@
       "humor",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26446.jpg",
+    "mockup_url": "navidad/flork/navidad-26446.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 56,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26447",
@@ -1070,14 +1127,15 @@
       "humor",
       "frase"
     ],
-    "mockup_url": "na/navidad-26447.jpg",
+    "mockup_url": "navidad/flork/navidad-26447.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 57,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26448",
@@ -1089,14 +1147,15 @@
       "meme",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26448.jpg",
+    "mockup_url": "navidad/flork/navidad-26448.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 58,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26449",
@@ -1108,14 +1167,15 @@
       "flork",
       "humor"
     ],
-    "mockup_url": "na/navidad-26449.jpg",
+    "mockup_url": "navidad/grinch/navidad-26449.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 59,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26450",
@@ -1127,14 +1187,15 @@
       "arbolito",
       "meme"
     ],
-    "mockup_url": "na/navidad-26450.jpg",
+    "mockup_url": "navidad/flork/navidad-26450.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 60,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26451",
@@ -1146,14 +1207,15 @@
       "ho ho ho",
       "copos"
     ],
-    "mockup_url": "na/navidad-26451.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26451.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 61,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26452",
@@ -1165,14 +1227,15 @@
       "arbol de navidad",
       "meme"
     ],
-    "mockup_url": "na/navidad-26452.jpg",
+    "mockup_url": "navidad/flork/navidad-26452.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 62,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26453",
@@ -1184,14 +1247,15 @@
       "frase",
       "deseos"
     ],
-    "mockup_url": "na/navidad-26453.jpg",
+    "mockup_url": "navidad/flork/navidad-26453.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 63,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26454",
@@ -1203,14 +1267,15 @@
       "frase",
       "meme"
     ],
-    "mockup_url": "na/navidad-26454.jpg",
+    "mockup_url": "navidad/flork/navidad-26454.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 64,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26455",
@@ -1222,14 +1287,15 @@
       "frase",
       "felicidad"
     ],
-    "mockup_url": "na/navidad-26455.jpg",
+    "mockup_url": "navidad/flork/navidad-26455.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 65,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26456",
@@ -1241,14 +1307,15 @@
       "humor",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26456.jpg",
+    "mockup_url": "navidad/flork/navidad-26456.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 66,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26457",
@@ -1260,14 +1327,15 @@
       "humor",
       "frase"
     ],
-    "mockup_url": "na/navidad-26457.jpg",
+    "mockup_url": "navidad/flork/navidad-26457.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 67,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26458",
@@ -1278,14 +1346,15 @@
       "regalo",
       "meme"
     ],
-    "mockup_url": "na/navidad-26458.jpg",
+    "mockup_url": "navidad/flork/navidad-26458.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 68,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26459",
@@ -1296,14 +1365,15 @@
       "meme",
       "caramelo"
     ],
-    "mockup_url": "na/navidad-26459.jpg",
+    "mockup_url": "navidad/flork/navidad-26459.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 69,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26460",
@@ -1315,14 +1385,15 @@
       "regalos",
       "meme"
     ],
-    "mockup_url": "na/navidad-26460.jpg",
+    "mockup_url": "navidad/flork/navidad-26460.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 70,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26464",
@@ -1333,14 +1404,15 @@
       "adorno",
       "feliz navidad"
     ],
-    "mockup_url": "na/navidad-26464.jpg",
+    "mockup_url": "navidad/navidad/navidad-26464.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 71,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26465",
@@ -1352,14 +1424,15 @@
       "sagrada familia",
       "noche de paz"
     ],
-    "mockup_url": "na/navidad-26465.jpg",
+    "mockup_url": "navidad/otros/navidad-26465.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 72,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26466",
@@ -1370,14 +1443,15 @@
       "corona",
       "poinsettia"
     ],
-    "mockup_url": "na/navidad-26466.jpg",
+    "mockup_url": "navidad/navidad/navidad-26466.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 73,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26467",
@@ -1389,14 +1463,15 @@
       "estrella",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26467.jpg",
+    "mockup_url": "navidad/navidad/navidad-26467.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 74,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26468",
@@ -1407,14 +1482,15 @@
       "botas navideñas",
       "dulce navidad"
     ],
-    "mockup_url": "na/navidad-26468.jpg",
+    "mockup_url": "navidad/otros/navidad-26468.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 75,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26469",
@@ -1425,14 +1501,15 @@
       "jo jo jo",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26469.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26469.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 76,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26646",
@@ -1444,14 +1521,15 @@
       "regalos",
       "letras"
     ],
-    "mockup_url": "na/navidad-26646.jpg",
+    "mockup_url": "navidad/familia/navidad-26646.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 77,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26647",
@@ -1462,14 +1540,15 @@
       "gorro de santa",
       "2026"
     ],
-    "mockup_url": "na/navidad-26647.jpg",
+    "mockup_url": "navidad/familia/navidad-26647.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 78,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26648",
@@ -1480,14 +1559,15 @@
       "luces",
       "arbol"
     ],
-    "mockup_url": "na/navidad-26648.jpg",
+    "mockup_url": "navidad/familia/navidad-26648.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 79,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26649",
@@ -1498,14 +1578,15 @@
       "2026",
       "estrellas"
     ],
-    "mockup_url": "na/navidad-26649.jpg",
+    "mockup_url": "navidad/familia/navidad-26649.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 80,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26650",
@@ -1516,14 +1597,15 @@
       "luces",
       "reno"
     ],
-    "mockup_url": "na/navidad-26650.jpg",
+    "mockup_url": "navidad/familia/navidad-26650.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 81,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26651",
@@ -1535,14 +1617,15 @@
       "luces",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26651.jpg",
+    "mockup_url": "navidad/familia/navidad-26651.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 82,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26652",
@@ -1554,14 +1637,15 @@
       "bastones de caramelo",
       "recuerdos"
     ],
-    "mockup_url": "na/navidad-26652.jpg",
+    "mockup_url": "navidad/familia/navidad-26652.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 83,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26653",
@@ -1572,14 +1656,15 @@
       "luces",
       "arbol"
     ],
-    "mockup_url": "na/navidad-26653.jpg",
+    "mockup_url": "navidad/familia/navidad-26653.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 84,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26654",
@@ -1590,14 +1675,15 @@
       "gorro de santa",
       "bastones de caramelo"
     ],
-    "mockup_url": "na/navidad-26654.jpg",
+    "mockup_url": "navidad/familia/navidad-26654.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 85,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26656",
@@ -1609,14 +1695,15 @@
       "regalos",
       "fuego"
     ],
-    "mockup_url": "na/navidad-26656.jpg",
+    "mockup_url": "navidad/regalos/navidad-26656.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 86,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26657",
@@ -1628,14 +1715,15 @@
       "astas",
       "muerdago"
     ],
-    "mockup_url": "na/navidad-26657.jpg",
+    "mockup_url": "navidad/navidad/navidad-26657.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 87,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26658",
@@ -1647,14 +1735,15 @@
       "reno",
       "elfo"
     ],
-    "mockup_url": "na/navidad-26658.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26658.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 88,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26659",
@@ -1666,14 +1755,15 @@
       "tipografia",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26659.jpg",
+    "mockup_url": "navidad/navidad/navidad-26659.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 89,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26660",
@@ -1684,14 +1774,15 @@
       "guirnalda",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26660.jpg",
+    "mockup_url": "navidad/navidad/navidad-26660.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 90,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26661",
@@ -1703,14 +1794,15 @@
       "magia",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26661.jpg",
+    "mockup_url": "navidad/regalos/navidad-26661.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 91,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26662",
@@ -1721,14 +1813,15 @@
       "brindis",
       "celebracion"
     ],
-    "mockup_url": "na/navidad-26662.jpg",
+    "mockup_url": "navidad/navidad/navidad-26662.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 92,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26663",
@@ -1739,14 +1832,15 @@
       "lazo",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26663.jpg",
+    "mockup_url": "navidad/navidad/navidad-26663.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 93,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26664",
@@ -1758,14 +1852,15 @@
       "arbol",
       "mascotas"
     ],
-    "mockup_url": "na/navidad-26664.jpg",
+    "mockup_url": "navidad/navidad/navidad-26664.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 94,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26665",
@@ -1776,14 +1871,15 @@
       "reno",
       "muñeco de nieve"
     ],
-    "mockup_url": "na/navidad-26665.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26665.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 95,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26666",
@@ -1795,14 +1891,15 @@
       "adornos",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26666.jpg",
+    "mockup_url": "navidad/textiles/navidad-26666.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 96,
-    "is_public": true
+    "is_public": true,
+    "label": "textiles"
   },
   {
     "slug": "navidad-26667",
@@ -1814,14 +1911,15 @@
       "esferas",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26667.jpg",
+    "mockup_url": "navidad/navidad/navidad-26667.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 97,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26668",
@@ -1833,14 +1931,15 @@
       "adornos",
       "lazos"
     ],
-    "mockup_url": "na/navidad-26668.jpg",
+    "mockup_url": "navidad/regalos/navidad-26668.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 98,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26669",
@@ -1852,14 +1951,15 @@
       "estrella",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26669.jpg",
+    "mockup_url": "navidad/navidad/navidad-26669.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 99,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26670",
@@ -1871,14 +1971,15 @@
       "regalos",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26670.jpg",
+    "mockup_url": "navidad/textiles/navidad-26670.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 100,
-    "is_public": true
+    "is_public": true,
+    "label": "textiles"
   },
   {
     "slug": "navidad-26671",
@@ -1889,14 +1990,15 @@
       "regalos",
       "tambor"
     ],
-    "mockup_url": "na/navidad-26671.jpg",
+    "mockup_url": "navidad/regalos/navidad-26671.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 101,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26672",
@@ -1907,14 +2009,15 @@
       "dulces",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26672.jpg",
+    "mockup_url": "navidad/regalos/navidad-26672.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 102,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26673",
@@ -1926,14 +2029,15 @@
       "duende",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26673.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26673.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 103,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26674",
@@ -1945,14 +2049,15 @@
       "renos",
       "crochet"
     ],
-    "mockup_url": "na/navidad-26674.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26674.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 104,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26675",
@@ -1964,14 +2069,15 @@
       "navidad",
       "activado"
     ],
-    "mockup_url": "na/navidad-26675.jpg",
+    "mockup_url": "navidad/frases/navidad-26675.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 105,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26676",
@@ -1982,14 +2088,15 @@
       "crochet",
       "galleta"
     ],
-    "mockup_url": "na/navidad-26676.jpg",
+    "mockup_url": "navidad/textiles/navidad-26676.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 106,
-    "is_public": true
+    "is_public": true,
+    "label": "textiles"
   },
   {
     "slug": "navidad-26677",
@@ -2001,14 +2108,15 @@
       "guirnalda",
       "bordado"
     ],
-    "mockup_url": "na/navidad-26677.jpg",
+    "mockup_url": "navidad/dulces/navidad-26677.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 107,
-    "is_public": true
+    "is_public": true,
+    "label": "dulces"
   },
   {
     "slug": "navidad-26678",
@@ -2020,14 +2128,15 @@
       "adornos",
       "lazo"
     ],
-    "mockup_url": "na/navidad-26678.jpg",
+    "mockup_url": "navidad/textiles/navidad-26678.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 108,
-    "is_public": true
+    "is_public": true,
+    "label": "textiles"
   },
   {
     "slug": "navidad-26679",
@@ -2039,14 +2148,15 @@
       "regalos",
       "crochet"
     ],
-    "mockup_url": "na/navidad-26679.jpg",
+    "mockup_url": "navidad/navidad/navidad-26679.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 109,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26680",
@@ -2058,14 +2168,15 @@
       "crochet",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26680.jpg",
+    "mockup_url": "navidad/regalos/navidad-26680.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 110,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26681",
@@ -2077,14 +2188,15 @@
       "adornos",
       "lazo"
     ],
-    "mockup_url": "na/navidad-26681.jpg",
+    "mockup_url": "navidad/navidad/navidad-26681.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 111,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26682",
@@ -2096,14 +2208,15 @@
       "crochet",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26682.jpg",
+    "mockup_url": "navidad/navidad/navidad-26682.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 112,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26683",
@@ -2114,14 +2227,15 @@
       "libro",
       "sillón"
     ],
-    "mockup_url": "na/navidad-26683.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26683.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 113,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26684",
@@ -2133,14 +2247,15 @@
       "lazo",
       "bordado"
     ],
-    "mockup_url": "na/navidad-26684.jpg",
+    "mockup_url": "navidad/navidad/navidad-26684.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 114,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26685",
@@ -2152,14 +2267,15 @@
       "adornos",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26685.jpg",
+    "mockup_url": "navidad/navidad/navidad-26685.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 115,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26687",
@@ -2171,14 +2287,15 @@
       "dorado",
       "estrellas"
     ],
-    "mockup_url": "na/navidad-26687.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26687.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 116,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26688",
@@ -2190,14 +2307,15 @@
       "dorado",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26688.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26688.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 117,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26689",
@@ -2209,14 +2327,15 @@
       "dorado",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26689.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26689.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 118,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26690",
@@ -2228,14 +2347,15 @@
       "castillo",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26690.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26690.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 119,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26691",
@@ -2247,14 +2367,15 @@
       "dólar",
       "billetes"
     ],
-    "mockup_url": "na/navidad-26691.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26691.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 120,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26692",
@@ -2265,14 +2386,15 @@
       "2027",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26692.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26692.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 121,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26693",
@@ -2284,14 +2406,15 @@
       "letras",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26693.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26693.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 122,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26694",
@@ -2302,14 +2425,15 @@
       "dorado",
       "tipografia"
     ],
-    "mockup_url": "na/navidad-26694.jpg",
+    "mockup_url": "navidad/frases/navidad-26694.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 123,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26695",
@@ -2321,14 +2445,15 @@
       "dorado",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26695.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26695.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 124,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26696",
@@ -2340,14 +2465,15 @@
       "humor",
       "verano"
     ],
-    "mockup_url": "na/navidad-26696.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26696.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 125,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26697",
@@ -2359,14 +2485,15 @@
       "brindis",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26697.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26697.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 126,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26698",
@@ -2378,14 +2505,15 @@
       "brindis",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26698.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26698.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 127,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26699",
@@ -2397,14 +2525,15 @@
       "2027",
       "brindis"
     ],
-    "mockup_url": "na/navidad-26699.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26699.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 128,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26700",
@@ -2415,14 +2544,15 @@
       "dorado",
       "letras"
     ],
-    "mockup_url": "na/navidad-26700.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26700.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 129,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26701",
@@ -2434,14 +2564,15 @@
       "arbol",
       "estrellas"
     ],
-    "mockup_url": "na/navidad-26701.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26701.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 130,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26702",
@@ -2453,14 +2584,15 @@
       "copas",
       "champán"
     ],
-    "mockup_url": "na/navidad-26702.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26702.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 131,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26703",
@@ -2472,14 +2604,15 @@
       "dorado",
       "estrellas"
     ],
-    "mockup_url": "na/navidad-26703.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26703.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 132,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26704",
@@ -2491,14 +2624,15 @@
       "reloj",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26704.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26704.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 133,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26705",
@@ -2509,14 +2643,15 @@
       "fuegos artificiales",
       "cohetes"
     ],
-    "mockup_url": "na/navidad-26705.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26705.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 134,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26706",
@@ -2528,14 +2663,15 @@
       "champan",
       "brindis"
     ],
-    "mockup_url": "na/navidad-26706.jpg",
+    "mockup_url": "navidad/flork/navidad-26706.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 135,
-    "is_public": true
+    "is_public": true,
+    "label": "flork"
   },
   {
     "slug": "navidad-26708",
@@ -2546,14 +2682,15 @@
       "feliz año",
       "año nuevo"
     ],
-    "mockup_url": "na/navidad-26708.jpg",
+    "mockup_url": "navidad/familia/navidad-26708.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 136,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-26709",
@@ -2565,14 +2702,15 @@
       "dorado",
       "fiesta"
     ],
-    "mockup_url": "na/navidad-26709.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26709.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 137,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26710",
@@ -2584,14 +2722,15 @@
       "globos",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26710.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26710.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 138,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26711",
@@ -2603,14 +2742,15 @@
       "bola disco",
       "lazo"
     ],
-    "mockup_url": "na/navidad-26711.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26711.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 139,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26712",
@@ -2622,14 +2762,15 @@
       "fiesta",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26712.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26712.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 140,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26713",
@@ -2641,14 +2782,15 @@
       "pesas",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26713.jpg",
+    "mockup_url": "navidad/navidad/navidad-26713.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 141,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26714",
@@ -2660,14 +2802,15 @@
       "año nuevo",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26714.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26714.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 142,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26715",
@@ -2679,14 +2822,15 @@
       "copas",
       "fuegos artificiales"
     ],
-    "mockup_url": "na/navidad-26715.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26715.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 143,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26716",
@@ -2698,14 +2842,15 @@
       "lazo",
       "corazones"
     ],
-    "mockup_url": "na/navidad-26716.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26716.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 144,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26717",
@@ -2717,14 +2862,15 @@
       "fiesta",
       "dorado"
     ],
-    "mockup_url": "na/navidad-26717.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26717.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 145,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26720",
@@ -2736,14 +2882,15 @@
       "calendario",
       "frase"
     ],
-    "mockup_url": "na/navidad-26720.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26720.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 146,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26721",
@@ -2755,14 +2902,15 @@
       "calendario",
       "girasoles"
     ],
-    "mockup_url": "na/navidad-26721.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26721.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 147,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26722",
@@ -2774,14 +2922,15 @@
       "woodstock",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26722.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26722.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 148,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26723",
@@ -2792,14 +2941,15 @@
       "machu picchu",
       "peru"
     ],
-    "mockup_url": "na/navidad-26723.jpg",
+    "mockup_url": "navidad/otros/navidad-26723.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 149,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26724",
@@ -2811,14 +2961,15 @@
       "girasoles",
       "frase"
     ],
-    "mockup_url": "na/navidad-26724.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26724.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 150,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26725",
@@ -2830,14 +2981,15 @@
       "flores",
       "frase"
     ],
-    "mockup_url": "na/navidad-26725.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26725.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 151,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26726",
@@ -2849,14 +3001,15 @@
       "calendario",
       "flores"
     ],
-    "mockup_url": "na/navidad-26726.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26726.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 152,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26727",
@@ -2868,14 +3021,15 @@
       "corazones",
       "frase"
     ],
-    "mockup_url": "na/navidad-26727.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26727.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 153,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26728",
@@ -2887,14 +3041,15 @@
       "dorado",
       "reloj"
     ],
-    "mockup_url": "na/navidad-26728.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26728.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 154,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26729",
@@ -2906,14 +3061,15 @@
       "cafe",
       "buen dia"
     ],
-    "mockup_url": "na/navidad-26729.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26729.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 155,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26744",
@@ -2924,14 +3080,15 @@
       "calendario 2027",
       "bob esponja"
     ],
-    "mockup_url": "na/navidad-26744.jpg",
+    "mockup_url": "navidad/anime/navidad-26744.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 156,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-26745",
@@ -2942,14 +3099,15 @@
       "bombón",
       "caricatura"
     ],
-    "mockup_url": "na/navidad-26745.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26745.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 157,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26746",
@@ -2960,14 +3118,15 @@
       "bellota",
       "2027"
     ],
-    "mockup_url": "na/navidad-26746.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26746.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 158,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26747",
@@ -2978,14 +3137,15 @@
       "calendario",
       "infantil"
     ],
-    "mockup_url": "na/navidad-26747.jpg",
+    "mockup_url": "navidad/anime/navidad-26747.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 159,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-26748",
@@ -2996,14 +3156,15 @@
       "calendario",
       "2027"
     ],
-    "mockup_url": "na/navidad-26748.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26748.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 160,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26749",
@@ -3015,14 +3176,15 @@
       "chicas superpoderosas",
       "dibujos"
     ],
-    "mockup_url": "na/navidad-26749.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26749.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 161,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26750",
@@ -3034,14 +3196,15 @@
       "dinero",
       "bob esponja"
     ],
-    "mockup_url": "na/navidad-26750.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26750.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 162,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26751",
@@ -3052,14 +3215,15 @@
       "calendario",
       "bob esponja"
     ],
-    "mockup_url": "na/navidad-26751.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26751.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 163,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26887",
@@ -3070,14 +3234,15 @@
       "frase",
       "venezuela"
     ],
-    "mockup_url": "na/navidad-26887.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26887.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 164,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26888",
@@ -3088,14 +3253,15 @@
       "gaitas",
       "musica"
     ],
-    "mockup_url": "na/navidad-26888.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26888.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 165,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26889",
@@ -3107,14 +3273,15 @@
       "comida",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26889.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26889.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 166,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26890",
@@ -3125,14 +3292,15 @@
       "comida navideña",
       "frase"
     ],
-    "mockup_url": "na/navidad-26890.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26890.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 167,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26891",
@@ -3143,14 +3311,15 @@
       "comida",
       "cocina"
     ],
-    "mockup_url": "na/navidad-26891.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26891.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 168,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26892",
@@ -3161,14 +3330,15 @@
       "guiso",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26892.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26892.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 169,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26893",
@@ -3180,14 +3350,15 @@
       "hojas",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26893.jpg",
+    "mockup_url": "navidad/hallacas/navidad-26893.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 170,
-    "is_public": true
+    "is_public": true,
+    "label": "hallacas"
   },
   {
     "slug": "navidad-26894",
@@ -3199,14 +3370,15 @@
       "bebidas",
       "frase"
     ],
-    "mockup_url": "na/navidad-26894.jpg",
+    "mockup_url": "navidad/frases/navidad-26894.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 171,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26896",
@@ -3218,14 +3390,15 @@
       "frase",
       "oficina"
     ],
-    "mockup_url": "na/navidad-26896.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26896.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 172,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26897",
@@ -3236,14 +3409,15 @@
       "calendario",
       "motivación"
     ],
-    "mockup_url": "na/navidad-26897.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26897.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 173,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26898",
@@ -3255,14 +3429,15 @@
       "guitarra",
       "cantante"
     ],
-    "mockup_url": "na/navidad-26898.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26898.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 174,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26899",
@@ -3274,14 +3449,15 @@
       "calendario",
       "motivación"
     ],
-    "mockup_url": "na/navidad-26899.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26899.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 175,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26900",
@@ -3292,14 +3468,15 @@
       "sonrisa",
       "calendario"
     ],
-    "mockup_url": "na/navidad-26900.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26900.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 176,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26901",
@@ -3311,14 +3488,15 @@
       "justicia",
       "motivacional"
     ],
-    "mockup_url": "na/navidad-26901.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26901.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 177,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26902",
@@ -3329,14 +3507,15 @@
       "motivacion",
       "calendario"
     ],
-    "mockup_url": "na/navidad-26902.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26902.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 178,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26903",
@@ -3347,14 +3526,15 @@
       "calendario",
       "construcción"
     ],
-    "mockup_url": "na/navidad-26903.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26903.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 179,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26904",
@@ -3366,14 +3546,15 @@
       "calendario",
       "frase"
     ],
-    "mockup_url": "na/navidad-26904.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26904.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 180,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26905",
@@ -3384,14 +3565,15 @@
       "profesora",
       "frase"
     ],
-    "mockup_url": "na/navidad-26905.jpg",
+    "mockup_url": "navidad/calendarios/navidad-26905.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 181,
-    "is_public": true
+    "is_public": true,
+    "label": "calendarios"
   },
   {
     "slug": "navidad-26930",
@@ -3403,14 +3585,15 @@
       "brillos",
       "copos"
     ],
-    "mockup_url": "na/navidad-26930.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26930.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 182,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26931",
@@ -3422,14 +3605,15 @@
       "nacimiento",
       "santa"
     ],
-    "mockup_url": "na/navidad-26931.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26931.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 183,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26932",
@@ -3441,14 +3625,15 @@
       "invierno",
       "2026"
     ],
-    "mockup_url": "na/navidad-26932.jpg",
+    "mockup_url": "navidad/navidad/navidad-26932.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 184,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26933",
@@ -3459,14 +3644,15 @@
       "ángeles",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26933.jpg",
+    "mockup_url": "navidad/regalos/navidad-26933.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 185,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26934",
@@ -3477,14 +3663,15 @@
       "gorro",
       "santa"
     ],
-    "mockup_url": "na/navidad-26934.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26934.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 186,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26935",
@@ -3495,14 +3682,15 @@
       "villancico",
       "luces"
     ],
-    "mockup_url": "na/navidad-26935.jpg",
+    "mockup_url": "navidad/navidad/navidad-26935.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 187,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26936",
@@ -3513,14 +3701,15 @@
       "regalo",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26936.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26936.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 188,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26937",
@@ -3532,14 +3721,15 @@
       "ho ho ho",
       "tejido"
     ],
-    "mockup_url": "na/navidad-26937.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26937.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 189,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26938",
@@ -3551,14 +3741,15 @@
       "crochet",
       "letras"
     ],
-    "mockup_url": "na/navidad-26938.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26938.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 190,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26939",
@@ -3569,14 +3760,15 @@
       "duende",
       "peluche"
     ],
-    "mockup_url": "na/navidad-26939.jpg",
+    "mockup_url": "navidad/navidad/navidad-26939.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 191,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26940",
@@ -3587,14 +3779,15 @@
       "bufanda",
       "gorro"
     ],
-    "mockup_url": "na/navidad-26940.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26940.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 192,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26941",
@@ -3606,14 +3799,15 @@
       "gafas de sol",
       "chicle"
     ],
-    "mockup_url": "na/navidad-26941.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26941.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 193,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26942",
@@ -3624,14 +3818,15 @@
       "luces",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26942.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26942.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 194,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26943",
@@ -3642,14 +3837,15 @@
       "feliz navidad",
       "copos"
     ],
-    "mockup_url": "na/navidad-26943.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26943.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 195,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26944",
@@ -3661,14 +3857,15 @@
       "bufanda",
       "invierno"
     ],
-    "mockup_url": "na/navidad-26944.jpg",
+    "mockup_url": "navidad/dulces/navidad-26944.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 196,
-    "is_public": true
+    "is_public": true,
+    "label": "dulces"
   },
   {
     "slug": "navidad-26945",
@@ -3680,14 +3877,15 @@
       "gafas",
       "chocolate"
     ],
-    "mockup_url": "na/navidad-26945.jpg",
+    "mockup_url": "navidad/mascotas/navidad-26945.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 197,
-    "is_public": true
+    "is_public": true,
+    "label": "mascotas"
   },
   {
     "slug": "navidad-26946",
@@ -3699,14 +3897,15 @@
       "campanas",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26946.jpg",
+    "mockup_url": "navidad/navidad/navidad-26946.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 198,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26947",
@@ -3718,14 +3917,15 @@
       "tejido",
       "luces"
     ],
-    "mockup_url": "na/navidad-26947.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26947.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 199,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26948",
@@ -3737,14 +3937,15 @@
       "reyes magos",
       "villancico"
     ],
-    "mockup_url": "na/navidad-26948.jpg",
+    "mockup_url": "navidad/otros/navidad-26948.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 200,
-    "is_public": true
+    "is_public": true,
+    "label": "otros"
   },
   {
     "slug": "navidad-26949",
@@ -3755,14 +3956,15 @@
       "reno",
       "gafas"
     ],
-    "mockup_url": "na/navidad-26949.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26949.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 201,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26950",
@@ -3773,14 +3975,15 @@
       "esfera",
       "adorno"
     ],
-    "mockup_url": "na/navidad-26950.jpg",
+    "mockup_url": "navidad/navidad/navidad-26950.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 202,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26951",
@@ -3791,14 +3994,15 @@
       "santa claus",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26951.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26951.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 203,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26952",
@@ -3810,14 +4014,15 @@
       "vestido",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26952.jpg",
+    "mockup_url": "navidad/navidad/navidad-26952.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 204,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26953",
@@ -3829,14 +4034,15 @@
       "gorro",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26953.jpg",
+    "mockup_url": "navidad/navidad/navidad-26953.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 205,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26954",
@@ -3847,14 +4053,15 @@
       "feliz navidad",
       "letras"
     ],
-    "mockup_url": "na/navidad-26954.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26954.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 206,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26955",
@@ -3865,14 +4072,15 @@
       "corona",
       "adornos"
     ],
-    "mockup_url": "na/navidad-26955.jpg",
+    "mockup_url": "navidad/navidad/navidad-26955.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 207,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26956",
@@ -3883,14 +4091,15 @@
       "feliz navidad",
       "acebo"
     ],
-    "mockup_url": "na/navidad-26956.jpg",
+    "mockup_url": "navidad/navidad/navidad-26956.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 208,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26957",
@@ -3902,14 +4111,15 @@
       "santa",
       "pesebre"
     ],
-    "mockup_url": "na/navidad-26957.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26957.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 209,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26958",
@@ -3921,14 +4131,15 @@
       "pinguino",
       "ho ho ho"
     ],
-    "mockup_url": "na/navidad-26958.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26958.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 210,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26959",
@@ -3939,14 +4150,15 @@
       "regalos",
       "juguetes"
     ],
-    "mockup_url": "na/navidad-26959.jpg",
+    "mockup_url": "navidad/regalos/navidad-26959.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 211,
-    "is_public": true
+    "is_public": true,
+    "label": "regalos"
   },
   {
     "slug": "navidad-26960",
@@ -3957,14 +4169,15 @@
       "guirnalda",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26960.jpg",
+    "mockup_url": "navidad/navidad/navidad-26960.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 212,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26961",
@@ -3976,14 +4189,15 @@
       "chicle",
       "corazon"
     ],
-    "mockup_url": "na/navidad-26961.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26961.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 213,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26963",
@@ -3994,14 +4208,15 @@
       "humor",
       "frase"
     ],
-    "mockup_url": "na/navidad-26963.jpg",
+    "mockup_url": "navidad/grinch/navidad-26963.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 214,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26964",
@@ -4012,14 +4227,15 @@
       "humor",
       "frase"
     ],
-    "mockup_url": "na/navidad-26964.jpg",
+    "mockup_url": "navidad/grinch/navidad-26964.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 215,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26965",
@@ -4031,14 +4247,15 @@
       "humor",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26965.jpg",
+    "mockup_url": "navidad/grinch/navidad-26965.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 216,
-    "is_public": true
+    "is_public": true,
+    "label": "grinch"
   },
   {
     "slug": "navidad-26967",
@@ -4050,14 +4267,15 @@
       "letras",
       "acebo"
     ],
-    "mockup_url": "na/navidad-26967.jpg",
+    "mockup_url": "navidad/navidad/navidad-26967.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 217,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26968",
@@ -4069,14 +4287,15 @@
       "bufanda",
       "ganchillo"
     ],
-    "mockup_url": "na/navidad-26968.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26968.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 218,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26969",
@@ -4087,14 +4306,15 @@
       "rudolph",
       "nariz roja"
     ],
-    "mockup_url": "na/navidad-26969.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26969.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 219,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26970",
@@ -4106,14 +4326,15 @@
       "lazo",
       "tejido"
     ],
-    "mockup_url": "na/navidad-26970.jpg",
+    "mockup_url": "navidad/navidad/navidad-26970.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 220,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26971",
@@ -4125,14 +4346,15 @@
       "tejido",
       "letras"
     ],
-    "mockup_url": "na/navidad-26971.jpg",
+    "mockup_url": "navidad/navidad/navidad-26971.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 221,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26972",
@@ -4143,14 +4365,15 @@
       "papa noel",
       "efecto 3d"
     ],
-    "mockup_url": "na/navidad-26972.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26972.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 222,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26973",
@@ -4162,14 +4385,15 @@
       "jengibre",
       "rosa"
     ],
-    "mockup_url": "na/navidad-26973.jpg",
+    "mockup_url": "navidad/navidad/navidad-26973.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 223,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26974",
@@ -4180,14 +4404,15 @@
       "ho ho ho",
       "infantil"
     ],
-    "mockup_url": "na/navidad-26974.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26974.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 224,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26975",
@@ -4198,14 +4423,15 @@
       "letras",
       "lazos"
     ],
-    "mockup_url": "na/navidad-26975.jpg",
+    "mockup_url": "navidad/navidad/navidad-26975.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 225,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26976",
@@ -4217,14 +4443,15 @@
       "crochet",
       "bufanda"
     ],
-    "mockup_url": "na/navidad-26976.jpg",
+    "mockup_url": "navidad/textiles/navidad-26976.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 226,
-    "is_public": true
+    "is_public": true,
+    "label": "textiles"
   },
   {
     "slug": "navidad-26977",
@@ -4236,14 +4463,15 @@
       "gorro",
       "bufanda"
     ],
-    "mockup_url": "na/navidad-26977.jpg",
+    "mockup_url": "navidad/navidad/navidad-26977.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 227,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26978",
@@ -4254,14 +4482,15 @@
       "tejido",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26978.jpg",
+    "mockup_url": "navidad/navidad/navidad-26978.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 228,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26979",
@@ -4273,14 +4502,15 @@
       "tejido",
       "estrellas"
     ],
-    "mockup_url": "na/navidad-26979.jpg",
+    "mockup_url": "navidad/frases/navidad-26979.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 229,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26980",
@@ -4291,14 +4521,15 @@
       "tejido",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26980.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26980.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 230,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26981",
@@ -4310,14 +4541,15 @@
       "lazos",
       "leopardo"
     ],
-    "mockup_url": "na/navidad-26981.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26981.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 231,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26982",
@@ -4329,14 +4561,15 @@
       "reno",
       "amigurumi"
     ],
-    "mockup_url": "na/navidad-26982.jpg",
+    "mockup_url": "navidad/navidad/navidad-26982.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 232,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26983",
@@ -4347,14 +4580,15 @@
       "feliz navidad",
       "lazos"
     ],
-    "mockup_url": "na/navidad-26983.jpg",
+    "mockup_url": "navidad/navidad/navidad-26983.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 233,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26984",
@@ -4365,14 +4599,15 @@
       "lazo",
       "arbol"
     ],
-    "mockup_url": "na/navidad-26984.jpg",
+    "mockup_url": "navidad/frases/navidad-26984.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 234,
-    "is_public": true
+    "is_public": true,
+    "label": "frases"
   },
   {
     "slug": "navidad-26985",
@@ -4384,14 +4619,15 @@
       "luces",
       "corazon"
     ],
-    "mockup_url": "na/navidad-26985.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26985.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 235,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26986",
@@ -4403,14 +4639,15 @@
       "gorro de santa",
       "campanas"
     ],
-    "mockup_url": "na/navidad-26986.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26986.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 236,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26987",
@@ -4422,14 +4659,15 @@
       "feliz navidad",
       "mascotas"
     ],
-    "mockup_url": "na/navidad-26987.jpg",
+    "mockup_url": "navidad/navidad/navidad-26987.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 237,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26988",
@@ -4440,14 +4678,15 @@
       "feliz navidad",
       "tejido"
     ],
-    "mockup_url": "na/navidad-26988.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26988.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 238,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26989",
@@ -4459,14 +4698,15 @@
       "tipografia",
       "santa"
     ],
-    "mockup_url": "na/navidad-26989.jpg",
+    "mockup_url": "navidad/navidad/navidad-26989.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 239,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26990",
@@ -4478,14 +4718,15 @@
       "bordado",
       "pino"
     ],
-    "mockup_url": "na/navidad-26990.jpg",
+    "mockup_url": "navidad/navidad/navidad-26990.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 240,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26991",
@@ -4497,14 +4738,15 @@
       "rosa",
       "leopardo"
     ],
-    "mockup_url": "na/navidad-26991.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26991.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 241,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26992",
@@ -4515,14 +4757,15 @@
       "santa",
       "jengibre"
     ],
-    "mockup_url": "na/navidad-26992.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26992.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 242,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-26993",
@@ -4534,14 +4777,15 @@
       "jengibre",
       "regalos"
     ],
-    "mockup_url": "na/navidad-26993.jpg",
+    "mockup_url": "navidad/navidad/navidad-26993.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 243,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26994",
@@ -4553,14 +4797,15 @@
       "feliz navidad",
       "invierno"
     ],
-    "mockup_url": "na/navidad-26994.jpg",
+    "mockup_url": "navidad/navidad/navidad-26994.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 244,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26995",
@@ -4572,14 +4817,15 @@
       "tejido",
       "lazo"
     ],
-    "mockup_url": "na/navidad-26995.jpg",
+    "mockup_url": "navidad/navidad/navidad-26995.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 245,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26996",
@@ -4590,14 +4836,15 @@
       "luces",
       "moño"
     ],
-    "mockup_url": "na/navidad-26996.jpg",
+    "mockup_url": "navidad/navidad/navidad-26996.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 246,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26997",
@@ -4609,14 +4856,15 @@
       "tejido",
       "navidad"
     ],
-    "mockup_url": "na/navidad-26997.jpg",
+    "mockup_url": "navidad/navidad/navidad-26997.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 247,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-26998",
@@ -4628,14 +4876,15 @@
       "gorro santa",
       "numeros"
     ],
-    "mockup_url": "na/navidad-26998.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-26998.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 248,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-26999",
@@ -4647,14 +4896,15 @@
       "pedreria",
       "joyas"
     ],
-    "mockup_url": "na/navidad-26999.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-26999.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 249,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27001",
@@ -4666,14 +4916,15 @@
       "trineo",
       "feliz navidad"
     ],
-    "mockup_url": "na/navidad-27001.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27001.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 250,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27002",
@@ -4685,14 +4936,15 @@
       "regalos",
       "feliz navidad"
     ],
-    "mockup_url": "na/navidad-27002.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27002.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 251,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27003",
@@ -4704,14 +4956,15 @@
       "feliz navidad",
       "regalos"
     ],
-    "mockup_url": "na/navidad-27003.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27003.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 252,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27004",
@@ -4723,14 +4976,15 @@
       "feliz navidad",
       "bufanda"
     ],
-    "mockup_url": "na/navidad-27004.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27004.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 253,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27005",
@@ -4742,14 +4996,15 @@
       "azul",
       "copos"
     ],
-    "mockup_url": "na/navidad-27005.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27005.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 254,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27006",
@@ -4760,14 +5015,15 @@
       "luces",
       "bufanda"
     ],
-    "mockup_url": "na/navidad-27006.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27006.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 255,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27007",
@@ -4778,14 +5034,15 @@
       "reno",
       "bufanda"
     ],
-    "mockup_url": "na/navidad-27007.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27007.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 256,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27008",
@@ -4797,14 +5054,15 @@
       "reno",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27008.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27008.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 257,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27009",
@@ -4816,14 +5074,15 @@
       "gorro",
       "luces"
     ],
-    "mockup_url": "na/navidad-27009.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27009.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 258,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27010",
@@ -4834,14 +5093,15 @@
       "reno",
       "copos de nieve"
     ],
-    "mockup_url": "na/navidad-27010.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27010.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 259,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27011",
@@ -4853,14 +5113,15 @@
       "arbol",
       "trineo"
     ],
-    "mockup_url": "na/navidad-27011.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27011.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 260,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27012",
@@ -4872,14 +5133,15 @@
       "trineo",
       "feliz navidad"
     ],
-    "mockup_url": "na/navidad-27012.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27012.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 261,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27013",
@@ -4891,14 +5153,15 @@
       "feliz navidad",
       "trineo"
     ],
-    "mockup_url": "na/navidad-27013.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27013.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 262,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27014",
@@ -4910,14 +5173,15 @@
       "regalos",
       "arbol"
     ],
-    "mockup_url": "na/navidad-27014.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27014.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 263,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27015",
@@ -4928,14 +5192,15 @@
       "estrellas",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27015.jpg",
+    "mockup_url": "navidad/navidad/navidad-27015.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 264,
-    "is_public": true
+    "is_public": true,
+    "label": "navidad"
   },
   {
     "slug": "navidad-27016",
@@ -4947,14 +5212,15 @@
       "regalo",
       "nieve"
     ],
-    "mockup_url": "na/navidad-27016.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27016.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 265,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27018",
@@ -4965,14 +5231,15 @@
       "anime",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27018.jpg",
+    "mockup_url": "navidad/anime/navidad-27018.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 266,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27019",
@@ -4984,14 +5251,15 @@
       "one piece",
       "anime"
     ],
-    "mockup_url": "na/navidad-27019.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27019.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 267,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   },
   {
     "slug": "navidad-27020",
@@ -5003,14 +5271,15 @@
       "anime",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27020.jpg",
+    "mockup_url": "navidad/anime/navidad-27020.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 268,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27021",
@@ -5022,14 +5291,15 @@
       "santa",
       "carne"
     ],
-    "mockup_url": "na/navidad-27021.jpg",
+    "mockup_url": "navidad/anime/navidad-27021.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 269,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27022",
@@ -5041,14 +5311,15 @@
       "gorro de santa",
       "one piece"
     ],
-    "mockup_url": "na/navidad-27022.jpg",
+    "mockup_url": "navidad/anime/navidad-27022.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 270,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27023",
@@ -5060,14 +5331,15 @@
       "chopper",
       "anime"
     ],
-    "mockup_url": "na/navidad-27023.jpg",
+    "mockup_url": "navidad/anime/navidad-27023.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 271,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27024",
@@ -5079,14 +5351,15 @@
       "anime",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27024.jpg",
+    "mockup_url": "navidad/anime/navidad-27024.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 272,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27025",
@@ -5097,14 +5370,15 @@
       "piratas",
       "feliz navidad"
     ],
-    "mockup_url": "na/navidad-27025.jpg",
+    "mockup_url": "navidad/anime/navidad-27025.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 273,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27026",
@@ -5115,14 +5389,15 @@
       "anime",
       "santa"
     ],
-    "mockup_url": "na/navidad-27026.jpg",
+    "mockup_url": "navidad/anime/navidad-27026.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 274,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27027",
@@ -5134,14 +5409,15 @@
       "piratas",
       "árbol"
     ],
-    "mockup_url": "na/navidad-27027.jpg",
+    "mockup_url": "navidad/anime/navidad-27027.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 275,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27070",
@@ -5152,14 +5428,15 @@
       "kpop",
       "gorro de santa"
     ],
-    "mockup_url": "na/navidad-27070.jpg",
+    "mockup_url": "navidad/anime/navidad-27070.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 276,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27071",
@@ -5171,14 +5448,15 @@
       "navideño",
       "musica"
     ],
-    "mockup_url": "na/navidad-27071.jpg",
+    "mockup_url": "navidad/anime/navidad-27071.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 277,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27072",
@@ -5190,14 +5468,15 @@
       "corona",
       "sueter"
     ],
-    "mockup_url": "na/navidad-27072.jpg",
+    "mockup_url": "navidad/anime/navidad-27072.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 278,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27073",
@@ -5209,14 +5488,15 @@
       "kpop",
       "corona"
     ],
-    "mockup_url": "na/navidad-27073.jpg",
+    "mockup_url": "navidad/anime/navidad-27073.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 279,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27074",
@@ -5228,14 +5508,15 @@
       "kpop",
       "corona"
     ],
-    "mockup_url": "na/navidad-27074.jpg",
+    "mockup_url": "navidad/anime/navidad-27074.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 280,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27075",
@@ -5247,14 +5528,15 @@
       "corona",
       "invierno"
     ],
-    "mockup_url": "na/navidad-27075.jpg",
+    "mockup_url": "navidad/anime/navidad-27075.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 281,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27076",
@@ -5266,14 +5548,15 @@
       "kpop",
       "corona"
     ],
-    "mockup_url": "na/navidad-27076.jpg",
+    "mockup_url": "navidad/anime/navidad-27076.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 282,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27077",
@@ -5285,14 +5568,15 @@
       "kpop",
       "corona"
     ],
-    "mockup_url": "na/navidad-27077.jpg",
+    "mockup_url": "navidad/anime/navidad-27077.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 283,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27078",
@@ -5304,14 +5588,15 @@
       "kpop",
       "corona"
     ],
-    "mockup_url": "na/navidad-27078.jpg",
+    "mockup_url": "navidad/anime/navidad-27078.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 284,
-    "is_public": true
+    "is_public": true,
+    "label": "anime"
   },
   {
     "slug": "navidad-27083",
@@ -5323,14 +5608,15 @@
       "letras",
       "navidad"
     ],
-    "mockup_url": "na/navidad-27083.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-27083.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 285,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-27084",
@@ -5341,14 +5627,15 @@
       "muñeco de nieve",
       "2026"
     ],
-    "mockup_url": "na/navidad-27084.jpg",
+    "mockup_url": "navidad/familia/navidad-27084.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 286,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-27085",
@@ -5359,14 +5646,15 @@
       "santa",
       "muñeco de nieve"
     ],
-    "mockup_url": "na/navidad-27085.jpg",
+    "mockup_url": "navidad/ano-nuevo/navidad-27085.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 287,
-    "is_public": true
+    "is_public": true,
+    "label": "ano-nuevo"
   },
   {
     "slug": "navidad-27086",
@@ -5378,14 +5666,15 @@
       "corona",
       "luces"
     ],
-    "mockup_url": "na/navidad-27086.jpg",
+    "mockup_url": "navidad/familia/navidad-27086.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 288,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-27087",
@@ -5397,14 +5686,15 @@
       "muñeco de nieve",
       "reno"
     ],
-    "mockup_url": "na/navidad-27087.jpg",
+    "mockup_url": "navidad/familia/navidad-27087.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 289,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-27088",
@@ -5416,14 +5706,15 @@
       "gorro santa",
       "bastones"
     ],
-    "mockup_url": "na/navidad-27088.jpg",
+    "mockup_url": "navidad/familia/navidad-27088.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 290,
-    "is_public": true
+    "is_public": true,
+    "label": "familia"
   },
   {
     "slug": "navidad-27089",
@@ -5434,13 +5725,14 @@
       "regalo",
       "arbol"
     ],
-    "mockup_url": "na/navidad-27089.jpg",
+    "mockup_url": "navidad/santa-claus/navidad-27089.jpg",
     "artwork_url": null,
     "product_id": null,
     "design_id": null,
     "price_cents": null,
     "sizes": null,
     "sort_order": 291,
-    "is_public": true
+    "is_public": true,
+    "label": "santa-claus"
   }
 ]

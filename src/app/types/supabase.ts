@@ -469,6 +469,7 @@ export type Database = {
           folder_id: string | null
           id: string
           is_public: boolean
+          label: string | null
           mockup_url: string
           price_cents: number | null
           product_id: string | null
@@ -486,6 +487,7 @@ export type Database = {
           folder_id?: string | null
           id?: string
           is_public?: boolean
+          label?: string | null
           mockup_url: string
           price_cents?: number | null
           product_id?: string | null
@@ -503,6 +505,7 @@ export type Database = {
           folder_id?: string | null
           id?: string
           is_public?: boolean
+          label?: string | null
           mockup_url?: string
           price_cents?: number | null
           product_id?: string | null

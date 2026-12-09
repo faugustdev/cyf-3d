@@ -25,6 +25,9 @@ const MANIFEST_PATH = 'catalog-items.navidad.json';
  * de prendas. Si el manifiesto los trae en `null` —que es lo normal— no se
  * incluyen en la fila: en un upsert, una columna ausente no se toca, y así
  * reejecutar la siembra no borra los precios ya aplicados.
+ *
+ * La etiqueta (`label`) es el nombre de la carpeta del design en R2: la misma
+ * regla, si el manifiesto no la trae no se escribe.
  */
 export function toCatalogRow(entry, folderId, categoryIdBySlug) {
   const row = {
@@ -43,6 +46,7 @@ export function toCatalogRow(entry, folderId, categoryIdBySlug) {
   if (entry.product_id) row.product_id = entry.product_id;
   if (entry.price_cents) row.price_cents = entry.price_cents;
   if (entry.sizes && entry.sizes.length > 0) row.sizes = entry.sizes;
+  if (entry.label) row.label = entry.label;
 
   return row;
 }

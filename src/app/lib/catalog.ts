@@ -32,6 +32,14 @@ export interface CatalogItem {
   sizes: string[] | null;
   sortOrder: number;
   /**
+   * Etiqueta del diseño: el nombre de su carpeta en R2.
+   *
+   * La web la lee de la base de datos, y la base de datos la escribe
+   * `scripts/sync-catalog-labels.mjs` leyendo los nombres de los
+   * directorios del bucket: nadie la escribe a mano.
+   */
+  label: string | null;
+  /**
    * Slug de la categoría del diseño. `undefined` cuando la consulta no
    * embebió la categoría (la consulta simple no la pide).
    */
@@ -96,6 +104,7 @@ export function toCatalogItem(row: CatalogItemRowInput): CatalogItem {
     priceCents: row.price_cents,
     sizes: row.sizes,
     sortOrder: row.sort_order,
+    label: row.label ?? null,
     categorySlug: row.category?.slug ?? undefined,
     categoryName: row.category?.name ?? undefined,
   };

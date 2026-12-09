@@ -1,0 +1,19 @@
+# Worker de lectura del catálogo en R2.
+#
+# Despliegue:
+#   wrangler deploy --config workers/r2-labels/wrangler.toml
+#
+# Necesita un token de Cloudflare con "Workers Scripts: Edit" (el token de la
+# cuenta `aiyou-dev` solo tiene permisos de R2: `GET /zones` devuelve `[]` y
+# `wrangler deploy` falla con "No access to the specified resource").
+#
+# El bucket se ata por binding, no por credenciales: el Worker lee el bucket
+# sin conocer la clave de acceso.
+
+name = "cyf-r2-labels"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "CATALOG"
+bucket_name = "cyf-catalog"

@@ -123,6 +123,21 @@ describe('parseManifest', () => {
   });
 });
 
+/**
+ * Escribe el mapeo de design -> etiqueta que usa la ingesta.
+ *
+ * Sin mapeo la ingesta no sabe en qué carpeta va cada imagen: la etiqueta es
+ * el nombre de la carpeta, así que es el fichero que decide el orden del
+ * bucket.
+ */
+async function writeMapping(dir: string, slugs: string[], label = 'santa-claus'): Promise<string> {
+  const mappingPath = path.join(dir, 'mapeo.json');
+  const etiquetas: Record<string, string> = {};
+  for (const slug of slugs) etiquetas[slug] = label;
+  await writeFile(mappingPath, JSON.stringify({ catalog: 'navidad', etiquetas }));
+  return mappingPath;
+}
+
 describe('ingest-navidad (CLI)', () => {
   it('deduplica por MD5 y escribe el manifiesto', async () => {
     await withTempDir(async (dir) => {
@@ -131,10 +146,12 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_27088 (1).jpg'), 'contenido-a');
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido-b');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       const { stdout } = await execFileAsync(
         process.execPath,
-        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
         { cwd: REPO_ROOT },
       );
 
@@ -152,7 +169,7 @@ describe('ingest-navidad (CLI)', () => {
       for (const entry of manifest) {
         // Clave RELATIVA, no URL absoluta: el dominio del bucket se decide en
         // el despliegue (VITE_CATALOG_ASSET_BASE), no se congela aquí.
-        expect(entry.mockup_url).toMatch(/^na\/navidad-\d+\.jpg$/);
+        expect(entry.mockup_url).toMatch(/^[a-z-]+\/[a-z-]+\/navidad-\d+\.jpg$/);
         expect(entry.is_public).toBe(true);
       }
     });
@@ -162,10 +179,12 @@ describe('ingest-navidad (CLI)', () => {
     await withTempDir(async (dir) => {
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido-b');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       await execFileAsync(
         process.execPath,
-        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
         { cwd: REPO_ROOT },
       );
 
@@ -176,13 +195,14 @@ describe('ingest-navidad (CLI)', () => {
       // Guardián de la regresión: si alguien reintroduce el dominio, falla.
       expect(entry.mockup_url).not.toMatch(/^https?:/);
       expect(entry.mockup_url).not.toContain('cyfcustom.site');
-      expect(entry.mockup_url).toBe('na/navidad-26389.jpg');
+      expect(entry.mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
+      expect(entry.label).toBe('santa-claus');
 
       // El arte plano, cuando existe, se construye igual: clave relativa.
       expect(entry.artwork_url).toBeNull();
       if (entry.artwork_url !== null) {
         expect(entry.artwork_url).not.toMatch(/^https?:/);
-        expect(entry.artwork_url).toMatch(/^art\/navidad-\d+\.png$/);
+        expect(entry.artwork_url).toMatch(/^[a-z-]+\/[a-z-]+\/art\/navidad-\d+\.png$/);
       }
     });
   });
@@ -193,10 +213,12 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-plano');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       await execFileAsync(
         process.execPath,
-        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
         { cwd: REPO_ROOT },
       );
 
@@ -204,7 +226,7 @@ describe('ingest-navidad (CLI)', () => {
       // El PNG es arte plano, no un mockup: no genera una entrada propia.
       expect(manifest).toHaveLength(1);
       expect(manifest[0].slug).toBe('navidad-26389');
-      expect(manifest[0].artwork_url).toBe('art/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/art/navidad-26389.png');
       expect(manifest[0].artwork_url).not.toMatch(/^https?:/);
     });
   });
@@ -215,10 +237,12 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
       await writeFile(path.join(dir, 'photo_2026-01-01_00-00-00_99999.png'), 'arte-suelto');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       const { stderr } = await execFileAsync(
         process.execPath,
-        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
         { cwd: REPO_ROOT },
       );
 
@@ -242,11 +266,13 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-a');
       await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_26389.png'), 'arte-b');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       await expect(
         execFileAsync(
           process.execPath,
-          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
           { cwd: REPO_ROOT },
         ),
       ).rejects.toThrow(/arte plano duplicado/i);
@@ -260,11 +286,13 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_27088.jpg'), 'contenido-a');
       await writeFile(path.join(dir, 'photo_2026-12-12_09-00-00_27088.jpg'), 'contenido-b');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       await expect(
         execFileAsync(
           process.execPath,
-          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+          [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
           { cwd: REPO_ROOT },
         ),
       ).rejects.toThrow(/slug/i);
@@ -280,6 +308,7 @@ describe('ingest-navidad (CLI)', () => {
       await mkdir(srcDir, { recursive: true });
       await writeFile(path.join(srcDir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389']);
       const argvLog = path.join(dir, 'argv.log');
       const mockWrangler = path.join(binDir, 'wrangler');
       await writeFile(
@@ -294,6 +323,8 @@ describe('ingest-navidad (CLI)', () => {
           SCRIPT_PATH,
           '--src', srcDir,
           '--manifest', path.join(dir, 'manifest.json'),
+          '--mapeo', mapeoPath,
+          '--labels', path.join(dir, 'labels.json'),
         ],
         {
           cwd: REPO_ROOT,
@@ -307,21 +338,20 @@ describe('ingest-navidad (CLI)', () => {
       // (.wrangler/state/v3/r2/) y sale con codigo 0 sin subir nada a la nube.
       expect(argv).toContain('--remote');
       // Y el resto del comando se mantiene como estaba. La clave del objeto
-      // en R2 NO cambia: sigue siendo `catalog/na/<slug>.<ext>` dentro del
-      // bucket. Lo que cambia es el campo del manifiesto, que guarda la
-      // clave relativa.
+      // en R2 sigue la convención: `catalog/<catálogo>/<etiqueta>/<slug>.<ext>`
+      // dentro del bucket. El manifiesto guarda la clave RELATIVA a `catalog/`.
       expect(argv.slice(0, 4)).toEqual([
         'r2',
         'object',
         'put',
-        'cyf-catalog/catalog/na/navidad-26389.jpg',
+        'cyf-catalog/catalog/navidad/santa-claus/navidad-26389.jpg',
       ]);
       expect(argv).toContain('--cache-control');
       expect(argv).toContain('public, max-age=31536000, immutable');
 
       // El manifiesto guarda la clave relativa, no la ruta de R2 ni una URL.
       const manifest = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
-      expect(manifest[0].mockup_url).toBe('na/navidad-26389.jpg');
+      expect(manifest[0].mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
     });
   });
 
@@ -335,7 +365,9 @@ describe('ingest-navidad (CLI)', () => {
       await writeFile(path.join(mockupDir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
       await writeFile(path.join(artDir, '26389.png'), 'arte-plano');
 
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       await execFileAsync(
         process.execPath,
         [
@@ -344,20 +376,24 @@ describe('ingest-navidad (CLI)', () => {
           '--art-src', artDir,
           '--dry-run',
           '--manifest', manifestPath,
+          '--mapeo', mapeoPath,
+          '--labels', path.join(dir, 'labels.json'),
         ],
         { cwd: REPO_ROOT },
       );
 
       const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
       expect(manifest).toHaveLength(1);
-      expect(manifest[0].artwork_url).toBe('art/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/art/navidad-26389.png');
     });
   });
 
   it('reejecutar la ingesta no borra el enriquecimiento del manifiesto', async () => {
     await withTempDir(async (dir) => {
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
+      const mapeoPath = await writeMapping(dir, ['navidad-26389', 'navidad-27088']);
       const manifestPath = path.join(dir, 'manifest.json');
+      const labelsPath = path.join(dir, 'labels.json');
       // Manifiesto ya enriquecido, como lo deja el enriquecimiento con IA.
       await writeFile(
         manifestPath,
@@ -367,7 +403,7 @@ describe('ingest-navidad (CLI)', () => {
             title: 'Grinch con vestido',
             category: 'otros',
             tags: ['grinch', 'vestido'],
-            mockup_url: 'na/navidad-26389.jpg',
+            mockup_url: 'navidad/santa-claus/navidad-26389.jpg',
             artwork_url: null,
           },
         ]),
@@ -376,7 +412,7 @@ describe('ingest-navidad (CLI)', () => {
 
       await execFileAsync(
         process.execPath,
-        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath],
+        [SCRIPT_PATH, '--src', dir, '--dry-run', '--manifest', manifestPath, '--mapeo', mapeoPath, '--labels', labelsPath],
         { cwd: REPO_ROOT },
       );
 

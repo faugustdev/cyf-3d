@@ -17,13 +17,14 @@ const CATALOG_BASE = 'https://cdn.cyfcustom.test';
 
 /** Fila de ejemplo tal y como la devuelve Postgres (las 13 columnas). */
 const ROW_BASE = {
-  artwork_url: 'art/1.png',
+  artwork_url: 'santa-claus/art/1.png',
   created_at: '2026-12-07T00:00:00Z',
   design_id: 'd-1',
   folder_id: 'f-1',
   id: 'i-1',
   is_public: true,
-  mockup_url: 'na/1.jpg',
+  label: 'santa-claus',
+  mockup_url: 'santa-claus/1.jpg',
   price_cents: 1500,
   product_id: 'p-1',
   sizes: ['M', 'L'],
@@ -135,14 +136,15 @@ describe('toCatalogItem', () => {
 
     const item = toCatalogItem(ROW_BASE);
 
-    // La BD guarda la clave RELATIVA ('na/1.jpg'); la capa de datos la
+    // La BD guarda la clave RELATIVA ('santa-claus/1.jpg'); la capa de datos la
     // resuelve contra la base de assets configurada.
     expect(item).toEqual({
       id: 'i-1',
       slug: 'navidad-1',
       title: 'Navidad 1',
-      artworkUrl: `${CATALOG_BASE}/catalog/art/1.png`,
-      mockupUrl: `${CATALOG_BASE}/catalog/na/1.jpg`,
+      artworkUrl: `${CATALOG_BASE}/catalog/santa-claus/art/1.png`,
+      mockupUrl: `${CATALOG_BASE}/catalog/santa-claus/1.jpg`,
+      label: 'santa-claus',
       productId: 'p-1',
       designId: 'd-1',
       priceCents: 1500,
@@ -161,6 +163,7 @@ describe('toCatalogItem', () => {
       folder_id: null,
       id: 'i-2',
       is_public: false,
+      label: null,
       mockup_url: 'na/2.jpg',
       price_cents: null,
       product_id: null,
@@ -175,6 +178,9 @@ describe('toCatalogItem', () => {
     expect(item.productId).toBeNull();
     expect(item.priceCents).toBeNull();
     expect(item.sizes).toBeNull();
+    // Una etiqueta que no está (el design aún no está en el bucket) es null,
+    // no una cadena vacía: la web la distingue de una etiqueta de verdad.
+    expect(item.label).toBeNull();
     // mockup_url es NOT NULL: siempre se resuelve a una URL absoluta.
     expect(item.mockupUrl).toBe(`${CATALOG_BASE}/catalog/na/2.jpg`);
   });
@@ -228,8 +234,8 @@ describe('listCatalogItems', () => {
     const items = await listCatalogItems();
 
     expect(items).toHaveLength(1);
-    expect(items[0]?.mockupUrl).toBe(`${CATALOG_BASE}/catalog/na/1.jpg`);
-    expect(items[0]?.artworkUrl).toBe(`${CATALOG_BASE}/catalog/art/1.png`);
+    expect(items[0]?.mockupUrl).toBe(`${CATALOG_BASE}/catalog/santa-claus/1.jpg`);
+    expect(items[0]?.artworkUrl).toBe(`${CATALOG_BASE}/catalog/santa-claus/art/1.png`);
   });
 
   it('devuelve una lista vacía cuando la consulta no trae filas', async () => {
@@ -258,7 +264,7 @@ describe('getCatalogItem', () => {
     expect(callsOf('eq')).toContainEqual({ method: 'eq', args: ['is_public', true] });
     expect(callsOf('maybeSingle')).toHaveLength(1);
     expect(item?.slug).toBe('navidad-1');
-    expect(item?.mockupUrl).toBe(`${CATALOG_BASE}/catalog/na/1.jpg`);
+    expect(item?.mockupUrl).toBe(`${CATALOG_BASE}/catalog/santa-claus/1.jpg`);
   });
 
   it('devuelve null cuando no existe', async () => {

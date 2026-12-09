@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Palette, PenTool, ShoppingCart } from 'lucide-react';
 import { getCatalogItem } from '../lib/catalog';
-import { catalogPriceUsd } from '../lib/catalogCode';
+import { catalogPriceUsd, humanizeLabel } from '../lib/catalogCode';
 import { PriceTag } from '../components/PriceTag';
 import type { CatalogItem } from '../lib/catalog';
 import { useCompanyInfo } from '../hooks/useCompanyInfo';
@@ -143,6 +143,12 @@ export function CatalogDetailPage() {
 
           <div className="flex flex-col">
             <h1 className="text-3xl sm:text-4xl font-bold">{item.title}</h1>
+
+            {item.label && (
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {humanizeLabel(item.label)}
+              </p>
+            )}
 
             {priceUsd !== null ? (
               <PriceTag amountUsd={priceUsd} size="lg" className="mt-3" />

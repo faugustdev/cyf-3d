@@ -20,6 +20,17 @@
  * admite sufijos con palabras (`26389 editables.png` produce otro slug y se
  * queda sin emparejar).
  *
+ * Las claves del bucket siguen la convención del proyecto:
+ *
+ *   catalog/<catálogo>/<etiqueta>/<slug>.jpg      mockup de venta
+ *   catalog/<catálogo>/<etiqueta>/art/<slug>.png   arte plano imprimible
+ *
+ * La etiqueta sale del fichero de mapeo (`--mapeo`, por defecto
+ * `catalog-etiquetas.navidad.json`): un design por carpeta. El nombre de la
+ * carpeta ES la etiqueta que ve el visitante en la web, así que el estudio
+ * puede reordenar las carpetas a mano y luego `scripts/sync-catalog-labels.mjs`
+ * lee el orden real del bucket.
+ *
  * Requiere un wrangler autenticado (`wrangler login`): el script no puede
  * autenticarse por su cuenta.
  *
@@ -53,8 +64,11 @@ const execFileAsync = promisify(execFile);
 const DEFAULT_BUCKET = 'cyf-catalog';
 const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
 // Prefijos de clave DENTRO del bucket R2 (no son rutas de URL).
-const MOCKUP_PREFIX = 'catalog/na';
-const ARTWORK_PREFIX = 'catalog/art';
+const CATALOG_PREFIX = 'catalog';
+const ARTWORK_SUBDIR = 'art';
+const DEFAULT_MAPPING_PATH = 'catalog-etiquetas.navidad.json';
+const DEFAULT_LABELS_PATH = 'catalog-labels.navidad.json';
+const DEFAULT_CATALOG = 'navidad';
 
 // ─── Pure helpers (exported for tests) ─────────────────────────────────────
 
@@ -115,6 +129,9 @@ function parseArgs(argv) {
     bucket: DEFAULT_BUCKET,
     dryRun: false,
     manifestPath: DEFAULT_MANIFEST_PATH,
+    mappingPath: DEFAULT_MAPPING_PATH,
+    labelsPath: DEFAULT_LABELS_PATH,
+    cleanupLegacy: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -122,10 +139,41 @@ function parseArgs(argv) {
     else if (a === '--art-src') args.artSrc = argv[++i] ?? '';
     else if (a === '--bucket') args.bucket = argv[++i] ?? DEFAULT_BUCKET;
     else if (a === '--manifest') args.manifestPath = argv[++i] ?? DEFAULT_MANIFEST_PATH;
+    else if (a === '--mapeo') args.mappingPath = argv[++i] ?? DEFAULT_MAPPING_PATH;
+    else if (a === '--labels') args.labelsPath = argv[++i] ?? DEFAULT_LABELS_PATH;
+    else if (a === '--limpiar-obsoletos') args.cleanupLegacy = true;
     else if (a === '--dry-run') args.dryRun = true;
     else throw new Error(`Argumento desconocido: ${a}`);
   }
   return args;
+}
+
+/**
+ * Lee el mapeo design -> etiqueta.
+ *
+ * El fichero es editable: es la lista de carpetas que el estudio quiere ver en
+ * la web. `{ "catalog": "navidad", "etiquetas": { "navidad-26389": "santa-claus" } }`.
+ *
+ * @param {string} mappingPath
+ * @returns {Promise<{catalog: string, labels: Map<string, string>}>}
+ */
+export async function readMapping(mappingPath) {
+  const raw = JSON.parse(await readFile(mappingPath, 'utf8'));
+  const entries = raw?.etiquetas;
+  if (!entries || typeof entries !== 'object') {
+    throw new Error(`El mapeo ${mappingPath} no tiene la propiedad "etiquetas".`);
+  }
+  const labels = new Map();
+  for (const [slug, label] of Object.entries(entries)) {
+    if (typeof slug === 'string' && slug.length > 0 && typeof label === 'string' && label.length > 0) {
+      labels.set(slug, label);
+    }
+  }
+  if (labels.size === 0) throw new Error(`El mapeo ${mappingPath} está vacío.`);
+  return {
+    catalog: typeof raw.catalog === 'string' && raw.catalog ? raw.catalog : DEFAULT_CATALOG,
+    labels,
+  };
 }
 
 /**
@@ -283,26 +331,36 @@ async function main() {
       );
     }
 
+    // El mapeo decide la carpeta de cada design: esa carpeta es su etiqueta
+    // en la web. Sin mapeo no se puede decidir dónde va cada imagen.
+    const { catalog, labels } = await readMapping(args.mappingPath);
+    console.log(`Mapeo ${args.mappingPath}: ${labels.size} designs, catálogo "${catalog}"`);
+
     const entries = [];
     for (const [index, item] of uniqueMockups.entries()) {
       const slug = slugFromFilename(item.file);
       const ext = path.extname(item.file).toLowerCase();
-      // Clave del objeto en R2: no cambia. El prefijo `catalog/` es el del
-      // bucket; el manifiesto guarda la clave RELATIVA a ese prefijo.
-      const key = `${MOCKUP_PREFIX}/${slug}${ext}`;
-      // El manifiesto guarda la clave relativa, no una URL absoluta: el
-      // dominio del bucket aún no existe y se decide en Vercel con
+      const label = labels.get(slug) ?? 'sin-etiqueta';
+      // Clave del objeto en R2: catalog/<catálogo>/<etiqueta>/<slug>.<ext>.
+      // El manifiesto guarda la clave RELATIVA a `catalog/`: el dominio del
+      // bucket aún no existe y se decide en Vercel con
       // VITE_CATALOG_ASSET_BASE. La app resuelve con catalogAsset(path) ->
       // `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
-      const assetKey = `na/${slug}${ext}`;
+      const key = `${CATALOG_PREFIX}/${catalog}/${label}/${slug}${ext}`;
+      // La clave RELATIVA a `catalog/`: incluye el catálogo, porque la app
+      // resuelve con catalogAsset(path) -> `<base>/catalog/<path>`.
+      const assetKey = `${catalog}/${label}/${slug}${ext}`;
       const artwork = artworkBySlug.get(slug);
       entries.push({
         slug,
         title: slug,
+        label,
         mockup_key: key,
         mockup_url: assetKey,
-        artwork_url: artwork ? `art/${slug}.png` : null,
-        artwork_key: artwork ? `${ARTWORK_PREFIX}/${slug}.png` : null,
+        artwork_url: artwork ? `${catalog}/${label}/${ARTWORK_SUBDIR}/${slug}.png` : null,
+        artwork_key: artwork
+          ? `${CATALOG_PREFIX}/${catalog}/${label}/${ARTWORK_SUBDIR}/${slug}.png`
+          : null,
         product_id: null,
         design_id: null,
         price_cents: null,
@@ -390,6 +448,53 @@ async function main() {
       process.stdout.write('.');
     }
     process.stdout.write('\n');
+
+    // Las claves de la generación anterior (`catalog/na/...` y
+    // `catalog/art/...`) quedan huérfanas: la web ya no las pide, pero
+    // siguen ocupando espacio y sirviéndose con las cabeceras viejas. Se
+    // borran solo cuando se pide: mover es reversible, borrar no.
+    if (args.cleanupLegacy) {
+      const legacyKeys = new Set();
+      for (const entry of entries) {
+        legacyKeys.add(`catalog/na/${entry.slug}.jpg`);
+        legacyKeys.add(`catalog/na/${entry.slug}.png`);
+        legacyKeys.add(`catalog/art/${entry.slug}.png`);
+      }
+      let deleted = 0;
+      for (const legacyKey of legacyKeys) {
+        try {
+          await execFileAsync('wrangler', [
+            'r2', 'object', 'delete', `${args.bucket}/${legacyKey}`, '--remote',
+          ]);
+          deleted += 1;
+        } catch (error) {
+          // Si la clave vieja no existe no es un problema: se avisa y se sigue.
+          console.warn(`[ingest-navidad] No se pudo borrar ${legacyKey}: ${error.message}`);
+        }
+      }
+      console.log(`Claves viejas borradas: ${deleted}`);
+    }
+
+    // El informe del bucket con la misma forma que devuelve el Worker: sirve
+    // de entrada al sincronizador y deja constancia de qué hay en cada
+    // carpeta (qué etiqueta, qué designs y qué arte plano).
+    const tree = entries.map((entry) => ({
+      catalog,
+      label: entry.label,
+      slug: entry.slug,
+      mockupKey: entry.mockup_key,
+      artworkKey: entry.artwork_key,
+    }));
+    await writeFile(
+      args.labelsPath,
+      JSON.stringify(
+        { generated_at: new Date().toISOString(), prefix: `${CATALOG_PREFIX}/`, count: entries.length, tree, legacy: [] },
+        null,
+        2,
+      ) + '\n',
+      'utf8',
+    );
+    console.log(`Wrote ${args.labelsPath} with ${tree.length} designs.`);
 
     await writeFile(args.manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
     console.log(`Wrote ${args.manifestPath} with ${manifest.length} entries.`);

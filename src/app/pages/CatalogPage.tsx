@@ -15,8 +15,8 @@ import { useCompanyInfo } from '../hooks/useCompanyInfo';
  */
 const CATALOG_LIMIT = 500;
 
-/** Filtros sin aplicar: sin categoría y sin filtro de personalizables. */
-const NO_FILTERS: CatalogFiltersValue = { categorySlug: '', hasArtwork: false };
+/** Filtros sin aplicar: sin categoría, sin etiqueta y sin personalizables. */
+const NO_FILTERS: CatalogFiltersValue = { categorySlug: '', label: '', hasArtwork: false };
 
 /**
  * Página pública del catálogo.
@@ -52,6 +52,9 @@ export function CatalogPage() {
     () =>
       items.filter((item) => {
         if (filters.categorySlug && item.categorySlug !== filters.categorySlug) return false;
+        // La etiqueta es el nombre de la carpeta del design en R2: se compara
+        // tal cual, sin normalizar, porque es lo que hay en la base de datos.
+        if (filters.label && item.label !== filters.label) return false;
         if (filters.hasArtwork && !item.artworkUrl && !item.designId) return false;
         return true;
       }),

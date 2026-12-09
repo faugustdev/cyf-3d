@@ -1,0 +1,2052 @@
+{
+  "generated_at": "2026-12-09T22:01:58.738Z",
+  "prefix": "catalog/",
+  "count": 293,
+  "tree": [
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26389",
+      "mockupKey": "catalog/navidad/grinch/navidad-26389.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26390",
+      "mockupKey": "catalog/navidad/navidad/navidad-26390.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26391",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26391.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26392",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26392.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26393",
+      "mockupKey": "catalog/navidad/frases/navidad-26393.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26394",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26394.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26395",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26395.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26396",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26396.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26397",
+      "mockupKey": "catalog/navidad/navidad/navidad-26397.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26398",
+      "mockupKey": "catalog/navidad/navidad/navidad-26398.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26399",
+      "mockupKey": "catalog/navidad/navidad/navidad-26399.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26400",
+      "mockupKey": "catalog/navidad/navidad/navidad-26400.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26401",
+      "mockupKey": "catalog/navidad/familia/navidad-26401.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26402",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26402.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26403",
+      "mockupKey": "catalog/navidad/frases/navidad-26403.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26404",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26404.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26405",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26405.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26406",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26406.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26407",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26407.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26408",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26408.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26409",
+      "mockupKey": "catalog/navidad/familia/navidad-26409.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26410",
+      "mockupKey": "catalog/navidad/navidad/navidad-26410.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26411",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26411.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26412",
+      "mockupKey": "catalog/navidad/familia/navidad-26412.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26413",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26413.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26414",
+      "mockupKey": "catalog/navidad/grinch/navidad-26414.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26415",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26415.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26416",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26416.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26417",
+      "mockupKey": "catalog/navidad/familia/navidad-26417.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26418",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26418.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26419",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26419.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26420",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26420.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26421",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26421.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26422",
+      "mockupKey": "catalog/navidad/grinch/navidad-26422.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26423",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26423.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26424",
+      "mockupKey": "catalog/navidad/navidad/navidad-26424.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26425",
+      "mockupKey": "catalog/navidad/otros/navidad-26425.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26426",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26426.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26427",
+      "mockupKey": "catalog/navidad/otros/navidad-26427.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26428",
+      "mockupKey": "catalog/navidad/otros/navidad-26428.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "star-wars",
+      "slug": "navidad-26429",
+      "mockupKey": "catalog/navidad/star-wars/navidad-26429.jpg",
+      "artworkKey": "catalog/navidad/star-wars/art/navidad-26429.png"
+    },
+    {
+      "catalog": "navidad",
+      "label": "star-wars",
+      "slug": "navidad-26430",
+      "mockupKey": "catalog/navidad/star-wars/navidad-26430.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "star-wars",
+      "slug": "navidad-26431",
+      "mockupKey": "catalog/navidad/star-wars/navidad-26431.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26432",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26432.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26433",
+      "mockupKey": "catalog/navidad/otros/navidad-26433.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-26434",
+      "mockupKey": "catalog/navidad/anime/navidad-26434.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-26435",
+      "mockupKey": "catalog/navidad/anime/navidad-26435.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-26436",
+      "mockupKey": "catalog/navidad/anime/navidad-26436.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26437",
+      "mockupKey": "catalog/navidad/navidad/navidad-26437.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "dulces",
+      "slug": "navidad-26438",
+      "mockupKey": "catalog/navidad/dulces/navidad-26438.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26439",
+      "mockupKey": "catalog/navidad/familia/navidad-26439.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26440",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26440.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26441",
+      "mockupKey": "catalog/navidad/frases/navidad-26441.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26443",
+      "mockupKey": "catalog/navidad/flork/navidad-26443.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26444",
+      "mockupKey": "catalog/navidad/flork/navidad-26444.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26445",
+      "mockupKey": "catalog/navidad/flork/navidad-26445.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26446",
+      "mockupKey": "catalog/navidad/flork/navidad-26446.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26447",
+      "mockupKey": "catalog/navidad/flork/navidad-26447.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26448",
+      "mockupKey": "catalog/navidad/flork/navidad-26448.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26449",
+      "mockupKey": "catalog/navidad/grinch/navidad-26449.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26450",
+      "mockupKey": "catalog/navidad/flork/navidad-26450.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26451",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26451.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26452",
+      "mockupKey": "catalog/navidad/flork/navidad-26452.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26453",
+      "mockupKey": "catalog/navidad/flork/navidad-26453.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26454",
+      "mockupKey": "catalog/navidad/flork/navidad-26454.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26455",
+      "mockupKey": "catalog/navidad/flork/navidad-26455.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26456",
+      "mockupKey": "catalog/navidad/flork/navidad-26456.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26457",
+      "mockupKey": "catalog/navidad/flork/navidad-26457.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26458",
+      "mockupKey": "catalog/navidad/flork/navidad-26458.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26459",
+      "mockupKey": "catalog/navidad/flork/navidad-26459.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26460",
+      "mockupKey": "catalog/navidad/flork/navidad-26460.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26464",
+      "mockupKey": "catalog/navidad/navidad/navidad-26464.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26465",
+      "mockupKey": "catalog/navidad/otros/navidad-26465.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26466",
+      "mockupKey": "catalog/navidad/navidad/navidad-26466.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26467",
+      "mockupKey": "catalog/navidad/navidad/navidad-26467.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26468",
+      "mockupKey": "catalog/navidad/otros/navidad-26468.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26469",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26469.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26646",
+      "mockupKey": "catalog/navidad/familia/navidad-26646.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26647",
+      "mockupKey": "catalog/navidad/familia/navidad-26647.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26648",
+      "mockupKey": "catalog/navidad/familia/navidad-26648.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26649",
+      "mockupKey": "catalog/navidad/familia/navidad-26649.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26650",
+      "mockupKey": "catalog/navidad/familia/navidad-26650.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26651",
+      "mockupKey": "catalog/navidad/familia/navidad-26651.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26652",
+      "mockupKey": "catalog/navidad/familia/navidad-26652.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26653",
+      "mockupKey": "catalog/navidad/familia/navidad-26653.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26654",
+      "mockupKey": "catalog/navidad/familia/navidad-26654.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26656",
+      "mockupKey": "catalog/navidad/regalos/navidad-26656.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26657",
+      "mockupKey": "catalog/navidad/navidad/navidad-26657.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26658",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26658.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26659",
+      "mockupKey": "catalog/navidad/navidad/navidad-26659.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26660",
+      "mockupKey": "catalog/navidad/navidad/navidad-26660.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26661",
+      "mockupKey": "catalog/navidad/regalos/navidad-26661.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26662",
+      "mockupKey": "catalog/navidad/navidad/navidad-26662.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26663",
+      "mockupKey": "catalog/navidad/navidad/navidad-26663.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26664",
+      "mockupKey": "catalog/navidad/navidad/navidad-26664.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26665",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26665.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "textiles",
+      "slug": "navidad-26666",
+      "mockupKey": "catalog/navidad/textiles/navidad-26666.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26667",
+      "mockupKey": "catalog/navidad/navidad/navidad-26667.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26668",
+      "mockupKey": "catalog/navidad/regalos/navidad-26668.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26669",
+      "mockupKey": "catalog/navidad/navidad/navidad-26669.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "textiles",
+      "slug": "navidad-26670",
+      "mockupKey": "catalog/navidad/textiles/navidad-26670.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26671",
+      "mockupKey": "catalog/navidad/regalos/navidad-26671.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26672",
+      "mockupKey": "catalog/navidad/regalos/navidad-26672.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26673",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26673.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26674",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26674.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26675",
+      "mockupKey": "catalog/navidad/frases/navidad-26675.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "textiles",
+      "slug": "navidad-26676",
+      "mockupKey": "catalog/navidad/textiles/navidad-26676.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "dulces",
+      "slug": "navidad-26677",
+      "mockupKey": "catalog/navidad/dulces/navidad-26677.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "textiles",
+      "slug": "navidad-26678",
+      "mockupKey": "catalog/navidad/textiles/navidad-26678.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26679",
+      "mockupKey": "catalog/navidad/navidad/navidad-26679.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26680",
+      "mockupKey": "catalog/navidad/regalos/navidad-26680.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26681",
+      "mockupKey": "catalog/navidad/navidad/navidad-26681.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26682",
+      "mockupKey": "catalog/navidad/navidad/navidad-26682.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26683",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26683.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26684",
+      "mockupKey": "catalog/navidad/navidad/navidad-26684.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26685",
+      "mockupKey": "catalog/navidad/navidad/navidad-26685.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26687",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26687.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26688",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26688.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26689",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26689.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26690",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26690.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26691",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26691.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26692",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26692.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26693",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26693.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26694",
+      "mockupKey": "catalog/navidad/frases/navidad-26694.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26695",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26695.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26696",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26696.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26697",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26697.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26698",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26698.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26699",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26699.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26700",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26700.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26701",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26701.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26702",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26702.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26703",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26703.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26704",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26704.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26705",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26705.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "flork",
+      "slug": "navidad-26706",
+      "mockupKey": "catalog/navidad/flork/navidad-26706.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-26708",
+      "mockupKey": "catalog/navidad/familia/navidad-26708.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26709",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26709.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26710",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26710.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26711",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26711.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26712",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26712.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26713",
+      "mockupKey": "catalog/navidad/navidad/navidad-26713.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26714",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26714.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26715",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26715.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26716",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26716.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26717",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26717.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26720",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26720.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26721",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26721.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26722",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26722.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26723",
+      "mockupKey": "catalog/navidad/otros/navidad-26723.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26724",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26724.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26725",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26725.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26726",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26726.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26727",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26727.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26728",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26728.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26729",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26729.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-26744",
+      "mockupKey": "catalog/navidad/anime/navidad-26744.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26745",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26745.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26746",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26746.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-26747",
+      "mockupKey": "catalog/navidad/anime/navidad-26747.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26748",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26748.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26749",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26749.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26750",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26750.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26751",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26751.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26887",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26887.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26888",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26888.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26889",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26889.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26890",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26890.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26891",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26891.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26892",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26892.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "hallacas",
+      "slug": "navidad-26893",
+      "mockupKey": "catalog/navidad/hallacas/navidad-26893.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26894",
+      "mockupKey": "catalog/navidad/frases/navidad-26894.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26896",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26896.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26897",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26897.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26898",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26898.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26899",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26899.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26900",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26900.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26901",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26901.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26902",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26902.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26903",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26903.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26904",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26904.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "calendarios",
+      "slug": "navidad-26905",
+      "mockupKey": "catalog/navidad/calendarios/navidad-26905.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26930",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26930.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26931",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26931.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26932",
+      "mockupKey": "catalog/navidad/navidad/navidad-26932.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26933",
+      "mockupKey": "catalog/navidad/regalos/navidad-26933.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26934",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26934.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26935",
+      "mockupKey": "catalog/navidad/navidad/navidad-26935.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26936",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26936.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26937",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26937.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26938",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26938.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26939",
+      "mockupKey": "catalog/navidad/navidad/navidad-26939.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26940",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26940.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26941",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26941.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26942",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26942.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26943",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26943.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "dulces",
+      "slug": "navidad-26944",
+      "mockupKey": "catalog/navidad/dulces/navidad-26944.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "mascotas",
+      "slug": "navidad-26945",
+      "mockupKey": "catalog/navidad/mascotas/navidad-26945.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26946",
+      "mockupKey": "catalog/navidad/navidad/navidad-26946.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26947",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26947.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "otros",
+      "slug": "navidad-26948",
+      "mockupKey": "catalog/navidad/otros/navidad-26948.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26949",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26949.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26950",
+      "mockupKey": "catalog/navidad/navidad/navidad-26950.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26951",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26951.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26952",
+      "mockupKey": "catalog/navidad/navidad/navidad-26952.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26953",
+      "mockupKey": "catalog/navidad/navidad/navidad-26953.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26954",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26954.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26955",
+      "mockupKey": "catalog/navidad/navidad/navidad-26955.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26956",
+      "mockupKey": "catalog/navidad/navidad/navidad-26956.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26957",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26957.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26958",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26958.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "regalos",
+      "slug": "navidad-26959",
+      "mockupKey": "catalog/navidad/regalos/navidad-26959.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26960",
+      "mockupKey": "catalog/navidad/navidad/navidad-26960.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26961",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26961.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26963",
+      "mockupKey": "catalog/navidad/grinch/navidad-26963.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26964",
+      "mockupKey": "catalog/navidad/grinch/navidad-26964.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "grinch",
+      "slug": "navidad-26965",
+      "mockupKey": "catalog/navidad/grinch/navidad-26965.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26967",
+      "mockupKey": "catalog/navidad/navidad/navidad-26967.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26968",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26968.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26969",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26969.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26970",
+      "mockupKey": "catalog/navidad/navidad/navidad-26970.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26971",
+      "mockupKey": "catalog/navidad/navidad/navidad-26971.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26972",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26972.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26973",
+      "mockupKey": "catalog/navidad/navidad/navidad-26973.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26974",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26974.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26975",
+      "mockupKey": "catalog/navidad/navidad/navidad-26975.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "textiles",
+      "slug": "navidad-26976",
+      "mockupKey": "catalog/navidad/textiles/navidad-26976.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26977",
+      "mockupKey": "catalog/navidad/navidad/navidad-26977.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26978",
+      "mockupKey": "catalog/navidad/navidad/navidad-26978.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26979",
+      "mockupKey": "catalog/navidad/frases/navidad-26979.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26980",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26980.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26981",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26981.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26982",
+      "mockupKey": "catalog/navidad/navidad/navidad-26982.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26983",
+      "mockupKey": "catalog/navidad/navidad/navidad-26983.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "frases",
+      "slug": "navidad-26984",
+      "mockupKey": "catalog/navidad/frases/navidad-26984.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26985",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26985.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26986",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26986.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26987",
+      "mockupKey": "catalog/navidad/navidad/navidad-26987.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26988",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26988.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26989",
+      "mockupKey": "catalog/navidad/navidad/navidad-26989.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26990",
+      "mockupKey": "catalog/navidad/navidad/navidad-26990.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26991",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26991.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26992",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26992.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26993",
+      "mockupKey": "catalog/navidad/navidad/navidad-26993.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26994",
+      "mockupKey": "catalog/navidad/navidad/navidad-26994.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26995",
+      "mockupKey": "catalog/navidad/navidad/navidad-26995.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26996",
+      "mockupKey": "catalog/navidad/navidad/navidad-26996.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-26997",
+      "mockupKey": "catalog/navidad/navidad/navidad-26997.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-26998",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-26998.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-26999",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-26999.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27001",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27001.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27002",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27002.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27003",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27003.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27004",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27004.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27005",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27005.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27006",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27006.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27007",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27007.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27008",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27008.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27009",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27009.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27010",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27010.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27011",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27011.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27012",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27012.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27013",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27013.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27014",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27014.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "navidad",
+      "slug": "navidad-27015",
+      "mockupKey": "catalog/navidad/navidad/navidad-27015.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27016",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27016.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27018",
+      "mockupKey": "catalog/navidad/anime/navidad-27018.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27019",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27019.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27020",
+      "mockupKey": "catalog/navidad/anime/navidad-27020.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27021",
+      "mockupKey": "catalog/navidad/anime/navidad-27021.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27022",
+      "mockupKey": "catalog/navidad/anime/navidad-27022.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27023",
+      "mockupKey": "catalog/navidad/anime/navidad-27023.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27024",
+      "mockupKey": "catalog/navidad/anime/navidad-27024.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27025",
+      "mockupKey": "catalog/navidad/anime/navidad-27025.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27026",
+      "mockupKey": "catalog/navidad/anime/navidad-27026.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27027",
+      "mockupKey": "catalog/navidad/anime/navidad-27027.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27070",
+      "mockupKey": "catalog/navidad/anime/navidad-27070.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27071",
+      "mockupKey": "catalog/navidad/anime/navidad-27071.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27072",
+      "mockupKey": "catalog/navidad/anime/navidad-27072.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27073",
+      "mockupKey": "catalog/navidad/anime/navidad-27073.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27074",
+      "mockupKey": "catalog/navidad/anime/navidad-27074.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27075",
+      "mockupKey": "catalog/navidad/anime/navidad-27075.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27076",
+      "mockupKey": "catalog/navidad/anime/navidad-27076.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27077",
+      "mockupKey": "catalog/navidad/anime/navidad-27077.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "anime",
+      "slug": "navidad-27078",
+      "mockupKey": "catalog/navidad/anime/navidad-27078.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-27083",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-27083.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-27084",
+      "mockupKey": "catalog/navidad/familia/navidad-27084.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "ano-nuevo",
+      "slug": "navidad-27085",
+      "mockupKey": "catalog/navidad/ano-nuevo/navidad-27085.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-27086",
+      "mockupKey": "catalog/navidad/familia/navidad-27086.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-27087",
+      "mockupKey": "catalog/navidad/familia/navidad-27087.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "familia",
+      "slug": "navidad-27088",
+      "mockupKey": "catalog/navidad/familia/navidad-27088.jpg",
+      "artworkKey": null
+    },
+    {
+      "catalog": "navidad",
+      "label": "santa-claus",
+      "slug": "navidad-27089",
+      "mockupKey": "catalog/navidad/santa-claus/navidad-27089.jpg",
+      "artworkKey": null
+    }
+  ],
+  "legacy": []
+}
