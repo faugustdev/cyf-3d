@@ -16,6 +16,8 @@ import {
 import { supabase } from '../lib/supabase';
 import { getCatalogItem, type CatalogItem } from '../lib/catalog';
 import { catalogCode } from '../lib/catalogCode';
+import { applyR2Design } from '../lib/r2Labels';
+import { useR2Labels } from '../hooks/useR2Labels';
 import { Database } from '../types/supabase';
 import { cartAtom, type CartItem } from '../store/atoms';
 import { Badge } from '../components/ui/badge';
@@ -210,6 +212,7 @@ export function ProductDetailPage() {
   const [searchParams] = useSearchParams();
   const designSlug = searchParams.get('design');
   const [design, setDesign] = useState<CatalogItem | null>(null);
+  const { designs } = useR2Labels();
 
   useEffect(() => {
     if (!designSlug) {
@@ -220,7 +223,9 @@ export function ProductDetailPage() {
     (async () => {
       try {
         const found = await getCatalogItem(designSlug);
-        if (!cancelled) setDesign(found);
+        // El diseño del catálogo puede haberlo subido el estudio al bucket
+        // sin que nadie haya sincronizado la base de datos: manda R2.
+        if (!cancelled) setDesign(found ? applyR2Design(found, designs) : null);
       } catch (error) {
         console.error('[ProductDetail] no se pudo leer el diseño del catálogo:', error);
         if (!cancelled) setDesign(null);
@@ -229,7 +234,7 @@ export function ProductDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [designSlug]);
+  }, [designSlug, designs]);
 
   // Fetch product — PERF-1: use module-level cache
   useEffect(() => {

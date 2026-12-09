@@ -9,8 +9,10 @@ import { MaquetadorPaths } from '../components/maquetador/MaquetadorPaths';
 import { MaquetadorStepper } from '../components/maquetador/MaquetadorStepper';
 import { MaquetadorFooterCta } from '../components/maquetador/MaquetadorFooterCta';
 import { layersAtom } from '../store/atoms';
-import { maquetadorAtom, type MaquetadorDesign } from '../store/maquetadorAtoms';
+import { maquetadorAtom } from '../store/maquetadorAtoms';
 import { getCatalogItem } from '../lib/catalog';
+import { applyR2Design } from '../lib/r2Labels';
+import { useR2Labels } from '../hooks/useR2Labels';
 
 /**
  * Página del maquetador 2D (`/maquetador`).
@@ -32,6 +34,7 @@ export function MaquetadorPage() {
   const setMaquetador = useSetAtom(maquetadorAtom);
   const [searchParams] = useSearchParams();
   const designSlug = searchParams.get('design');
+  const { designs } = useR2Labels();
 
   useEffect(() => {
     setLayers([]);
@@ -43,16 +46,21 @@ export function MaquetadorPage() {
     (async () => {
       try {
         const item = await getCatalogItem(designSlug);
-        if (!cancelled && item) {
-          const design: MaquetadorDesign = {
-            id: item.id,
-            slug: item.slug,
-            title: item.title,
-            mockupUrl: item.mockupUrl,
-            artworkUrl: item.artworkUrl,
-            categoryName: item.categoryName ?? null,
-          };
-          setMaquetador((prev) => ({ ...prev, design }));
+        // El arte plano puede haberlo subido el estudio al bucket sin que
+        // nadie haya sincronizado la base de datos: manda R2.
+        const design = item ? applyR2Design(item, designs) : null;
+        if (!cancelled && design) {
+          setMaquetador((prev) => ({
+            ...prev,
+            design: {
+              id: design.id,
+              slug: design.slug,
+              title: design.title,
+              mockupUrl: design.mockupUrl,
+              artworkUrl: design.artworkUrl,
+              categoryName: design.categoryName ?? null,
+            },
+          }));
         }
       } catch (error) {
         console.error('[Maquetador] no se pudo leer el diseño indicado:', error);
@@ -61,7 +69,7 @@ export function MaquetadorPage() {
     return () => {
       cancelled = true;
     };
-  }, [designSlug, setMaquetador]);
+  }, [designSlug, designs, setMaquetador]);
 
   return (
     <div className="min-h-screen flex flex-col">

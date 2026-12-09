@@ -23,7 +23,11 @@
  * Las claves del bucket siguen la convención del proyecto:
  *
  *   catalog/<catálogo>/<etiqueta>/<slug>.jpg      mockup de venta
- *   catalog/<catálogo>/<etiqueta>/art/<slug>.png   arte plano imprimible
+ *   catalog/<catálogo>/<etiqueta>/<slug>.png      arte plano imprimible
+ *
+ * El mockup y el arte plano van en la MISMA carpeta, uno junto al otro: el
+ * estudio sube los dos ficheros del design a la carpeta de su etiqueta y ya
+ * está, sin crear subcarpetas. La extensión dice cuál es cuál.
  *
  * La etiqueta sale del fichero de mapeo (`--mapeo`, por defecto
  * `catalog-etiquetas.navidad.json`): un design por carpeta. El nombre de la
@@ -58,6 +62,7 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { designSlug } from './lib/catalog-layout.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -65,26 +70,23 @@ const DEFAULT_BUCKET = 'cyf-catalog';
 const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
 // Prefijos de clave DENTRO del bucket R2 (no son rutas de URL).
 const CATALOG_PREFIX = 'catalog';
-const ARTWORK_SUBDIR = 'art';
 const DEFAULT_MAPPING_PATH = 'catalog-etiquetas.navidad.json';
 const DEFAULT_LABELS_PATH = 'catalog-labels.navidad.json';
 const DEFAULT_CATALOG = 'navidad';
 
 // ─── Pure helpers (exported for tests) ─────────────────────────────────────
 
-/** photo_2026-10-05_06-33-34_26389.jpg → navidad-26389 */
+/**
+ * photo_2026-10-05_06-33-34_26389.jpg → navidad-26389
+ *
+ * El slug sale del id final del archivo, no del nombre: el arte plano de ese
+ * design se llama `26389.png` y tiene que caer en el MISMO design.
+ *
+ * @param {string} filename
+ * @returns {string}
+ */
 export function slugFromFilename(filename) {
-  const base = filename.replace(/\.[^.]+$/, '');       // strip extension
-  const withoutDup = base.replace(/\s\(\d+\)$/, '');     // strip " (1)"
-  const idMatch = withoutDup.match(/_(\d+)$/);
-  if (idMatch) return `navidad-${idMatch[1]}`;
-  const sanitized = withoutDup
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return `navidad-${sanitized || 'sin-id'}`;
+  return designSlug(DEFAULT_CATALOG, filename);
 }
 
 /** Keeps the first entry for each checksum. */
@@ -304,16 +306,25 @@ async function main() {
     console.log(`${withChecksums.length - unique.length} duplicates removed → ${unique.length} unique`);
     console.log(`${uniqueMockups.length} mockups, ${uniqueArtwork.length} flat artwork`);
 
+    // El mapeo decide la carpeta de cada design: esa carpeta es su etiqueta
+    // en la web. Sin mapeo no se puede decidir dónde va cada imagen.
+    //
+    // Se lee ANTES de emparejar porque el slug del design se deriva del
+    // catálogo (`<catálogo>-<id>`): hace falta saber el catálogo para saber
+    // qué dos ficheros son el mismo design.
+    const { catalog, labels } = await readMapping(args.mappingPath);
+    console.log(`Mapeo ${args.mappingPath}: ${labels.size} designs, catálogo "${catalog}"`);
+
     // El arte plano se empareja por slug: un PNG con el mismo id final que un
     // mockup es el arte plano de ese design.
-    const mockupSlugs = new Set(uniqueMockups.map((f) => slugFromFilename(f.file)));
+    const mockupSlugs = new Set(uniqueMockups.map((f) => designSlug(catalog, f.file)));
     const artworkBySlug = new Map();
     for (const artwork of uniqueArtwork) {
-      const slug = slugFromFilename(artwork.file);
+      const slug = designSlug(catalog, artwork.file);
       const previous = artworkBySlug.get(slug);
       if (previous) {
         // Dos PNG con el mismo id final y distinto contenido: solo cabe uno
-        // en `art/<slug>.png`, el otro se perdería en silencio.
+        // junto al mockup, el otro se perdería en silencio.
         throw new Error(
           `Arte plano duplicado "${slug}": ${previous.file} y ${artwork.file} ` +
           `tienen contenido distinto pero el mismo id final.`,
@@ -323,7 +334,7 @@ async function main() {
     }
     // Arte plano sin mockup equivalente: no hay entrada de catálogo donde
     // colgarlo, así que se avisa en vez de descartarlo en silencio.
-    const orphanArtwork = uniqueArtwork.filter((f) => !mockupSlugs.has(slugFromFilename(f.file)));
+    const orphanArtwork = uniqueArtwork.filter((f) => !mockupSlugs.has(designSlug(catalog, f.file)));
     if (orphanArtwork.length > 0) {
       console.warn(
         `[ingest-navidad] ${orphanArtwork.length} fichero(s) de arte plano sin mockup equivalente, se omiten: ` +
@@ -331,14 +342,9 @@ async function main() {
       );
     }
 
-    // El mapeo decide la carpeta de cada design: esa carpeta es su etiqueta
-    // en la web. Sin mapeo no se puede decidir dónde va cada imagen.
-    const { catalog, labels } = await readMapping(args.mappingPath);
-    console.log(`Mapeo ${args.mappingPath}: ${labels.size} designs, catálogo "${catalog}"`);
-
     const entries = [];
     for (const [index, item] of uniqueMockups.entries()) {
-      const slug = slugFromFilename(item.file);
+      const slug = designSlug(catalog, item.file);
       const ext = path.extname(item.file).toLowerCase();
       const label = labels.get(slug) ?? 'sin-etiqueta';
       // Clave del objeto en R2: catalog/<catálogo>/<etiqueta>/<slug>.<ext>.
@@ -357,10 +363,10 @@ async function main() {
         label,
         mockup_key: key,
         mockup_url: assetKey,
-        artwork_url: artwork ? `${catalog}/${label}/${ARTWORK_SUBDIR}/${slug}.png` : null,
-        artwork_key: artwork
-          ? `${CATALOG_PREFIX}/${catalog}/${label}/${ARTWORK_SUBDIR}/${slug}.png`
-          : null,
+        // El arte plano va PLANO, junto al mockup: el estudio sube los dos
+        // ficheros del design a la misma carpeta y ya está.
+        artwork_url: artwork ? `${catalog}/${label}/${slug}.png` : null,
+        artwork_key: artwork ? `${CATALOG_PREFIX}/${catalog}/${label}/${slug}.png` : null,
         product_id: null,
         design_id: null,
         price_cents: null,
@@ -450,15 +456,18 @@ async function main() {
     process.stdout.write('\n');
 
     // Las claves de la generación anterior (`catalog/na/...` y
-    // `catalog/art/...`) quedan huérfanas: la web ya no las pide, pero
-    // siguen ocupando espacio y sirviéndose con las cabeceras viejas. Se
-    // borran solo cuando se pide: mover es reversible, borrar no.
+    // `catalog/art/...`) y el arte plano que vivía en la subcarpeta `art/`
+    // quedan huérfanas: la web ya no las pide, pero siguen ocupando espacio y
+    // sirviéndose con las cabeceras viejas. Se borran solo cuando se pide:
+    // mover es reversible, borrar no.
     if (args.cleanupLegacy) {
       const legacyKeys = new Set();
       for (const entry of entries) {
         legacyKeys.add(`catalog/na/${entry.slug}.jpg`);
         legacyKeys.add(`catalog/na/${entry.slug}.png`);
         legacyKeys.add(`catalog/art/${entry.slug}.png`);
+        // El arte plano de la primera reorganización: iba en `art/`.
+        legacyKeys.add(`${entry.mockup_key.replace(/\/[^/]+$/, '')}/art/${entry.slug}.png`);
       }
       let deleted = 0;
       for (const legacyKey of legacyKeys) {

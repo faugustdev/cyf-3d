@@ -4,12 +4,15 @@
  *
  * Las etiquetas de la web son los nombres de las carpetas del bucket:
  *
- *   catalog/<catálogo>/<etiqueta>/<archivo>.jpg      mockup de venta
- *   catalog/<catálogo>/<etiqueta>/art/<archivo>.png   arte plano imprimible
+ *   catalog/<catálogo>/<etiqueta>/<archivo>.jpg   mockup de venta
+ *   catalog/<catálogo>/<etiqueta>/<archivo>.png   arte plano imprimible
+ *
+ * El mockup y el arte plano van en la misma carpeta: el estudio sube los dos
+ * ficheros del design a la carpeta de su etiqueta y ya está.
  *
  * Este script lee el listado del bucket y actualiza `catalog_items` con la
- * etiqueta de cada diseño y con sus rutas nuevas. Nadie escribe las
- * etiquetas a mano: se leen de los nombres de los directorios.
+ * etiqueta de cada diseño y con sus rutas. Nadie escribe las etiquetas a
+ * mano: se leen de los nombres de los directorios.
  *
  * De dónde sale el listado:
  *   --url <url>      respuesta del Worker `cyf-r2-labels` (o de cualquier
@@ -261,7 +264,9 @@ async function main() {
       .update({
         label: entry.label,
         mockup_url: entry.mockupKey ? toRelativeKey(entry.mockupKey) : undefined,
-        artwork_url: entry.artworkKey ? toRelativeKey(entry.artworkKey) : undefined,
+        // Sin arte plano en el bucket, el design no tiene arte plano: la base
+        // de datos refleja el bucket, no al revés.
+        artwork_url: entry.artworkKey ? toRelativeKey(entry.artworkKey) : null,
       })
       .eq('slug', entry.slug)
       .select('slug');

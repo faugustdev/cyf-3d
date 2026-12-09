@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:01:58.738Z",
+  "generated_at": "2026-12-09T23:03:08.842Z",
   "prefix": "catalog/",
   "count": 293,
   "tree": [
@@ -288,7 +288,7 @@
       "label": "star-wars",
       "slug": "navidad-26429",
       "mockupKey": "catalog/navidad/star-wars/navidad-26429.jpg",
-      "artworkKey": "catalog/navidad/star-wars/art/navidad-26429.png"
+      "artworkKey": "catalog/navidad/star-wars/navidad-26429.png"
     },
     {
       "catalog": "navidad",

@@ -202,7 +202,7 @@ describe('ingest-navidad (CLI)', () => {
       expect(entry.artwork_url).toBeNull();
       if (entry.artwork_url !== null) {
         expect(entry.artwork_url).not.toMatch(/^https?:/);
-        expect(entry.artwork_url).toMatch(/^[a-z-]+\/[a-z-]+\/art\/navidad-\d+\.png$/);
+        expect(entry.artwork_url).toMatch(/^[a-z-]+\/[a-z-]+\/navidad-\d+\.png$/);
       }
     });
   });
@@ -226,7 +226,7 @@ describe('ingest-navidad (CLI)', () => {
       // El PNG es arte plano, no un mockup: no genera una entrada propia.
       expect(manifest).toHaveLength(1);
       expect(manifest[0].slug).toBe('navidad-26389');
-      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/art/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
       expect(manifest[0].artwork_url).not.toMatch(/^https?:/);
     });
   });
@@ -260,8 +260,8 @@ describe('ingest-navidad (CLI)', () => {
 
   it('falla con error explicito cuando dos arte planos comparten slug', async () => {
     await withTempDir(async (dir) => {
-      // Dos PNG con el mismo id final y distinto contenido: solo cabe uno en
-      // art/<slug>.png, el otro se perderia en silencio.
+      // Dos PNG con el mismo id final y distinto contenido: solo cabe uno
+      // junto al mockup, el otro se perderia en silencio.
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'mockup');
       await writeFile(path.join(dir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-a');
       await writeFile(path.join(dir, 'photo_2026-11-11_11-37-45_26389.png'), 'arte-b');
@@ -384,7 +384,7 @@ describe('ingest-navidad (CLI)', () => {
 
       const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
       expect(manifest).toHaveLength(1);
-      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/art/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
     });
   });
 
@@ -482,20 +482,20 @@ describe('mergeEnrichment', () => {
         {
           slug: 'navidad-26389',
           title: 'navidad-26389',
-          mockup_url: 'na/navidad-26389.jpg',
-          artwork_url: 'art/navidad-26389.png',
+          mockup_url: 'navidad/santa-claus/navidad-26389.jpg',
+          artwork_url: 'navidad/santa-claus/navidad-26389.png',
         },
       ],
       [
         {
           slug: 'navidad-26389',
           title: 'Grinch con vestido',
-          mockup_url: 'na/ANTIGUO.jpg',
+          mockup_url: 'navidad/santa-claus/ANTIGUO.jpg',
           artwork_url: null,
         },
       ],
     );
-    expect(merged[0].mockup_url).toBe('na/navidad-26389.jpg');
-    expect(merged[0].artwork_url).toBe('art/navidad-26389.png');
+    expect(merged[0].mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
+    expect(merged[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
   });
 });

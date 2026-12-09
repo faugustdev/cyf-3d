@@ -8,14 +8,17 @@
  *
  *   GET /?prefix=catalog/   → { count, tree, legacy }
  *
- * `tree` es el árbol por etiqueta: [{ catalog, label, slug, mockupKey,
- * artworkKey }]. `legacy` son las claves que NO siguen la convención y hay
- * que mover (las de generaciones anteriores).
+ * `tree` es el árbol por design: [{ catalog, label, slug, mockupKey,
+ * artworkKey }]. La etiqueta es el nombre de la carpeta donde vive el design
+ * (`catalog/navidad/santa-claus/…`), así que el estudio reordena las carpetas
+ * del panel y la web lo ve al instante. `legacy` son las claves que NO siguen
+ * la convención y hay que mover (las de generaciones anteriores).
  *
  * El Worker es de solo lectura: no escribe nada en el bucket ni en la base de
  * datos. Quien aplica el árbol a `catalog_items` es `scripts/sync-catalog-labels.mjs`,
  * que sí tiene la clave de servicio de Supabase (esa clave no sale de la
- * máquina del estudio).
+ * máquina del estudio). La web también puede leer este JSON directamente
+ * (`VITE_R2_LABELS_URL`), sin pasar por la base de datos.
  *
  * Despliegue (necesita un token de Cloudflare con permiso de Workers Scripts:
  * el token de la cuenta solo tiene R2 y no puede desplegar):

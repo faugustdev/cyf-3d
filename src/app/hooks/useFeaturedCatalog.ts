@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { isCatalogConfigured } from '../lib/catalogAssets';
+import { applyR2Design } from '../lib/r2Labels';
+import { useR2Labels } from './useR2Labels';
 import {
   listCatalogCategories,
   listCatalogItemsWithTotal,
@@ -41,12 +43,21 @@ const DEFAULT_LIMIT = 12;
  * mostrar cards mudas.
  */
 export function useFeaturedCatalog(limit: number = DEFAULT_LIMIT): FeaturedCatalogState {
-  const [items, setItems] = useState<CatalogItem[]>([]);
+  const [rawItems, setRawItems] = useState<CatalogItem[]>([]);
   const [categories, setCategories] = useState<CatalogCategory[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [configured, setConfigured] = useState(isCatalogConfigured());
+  const { designs } = useR2Labels();
+
+  // La etiqueta de cada design sale del bucket: el nombre de su carpeta ES la
+  // etiqueta. Cuando el Worker está desplegado, manda R2; si no, la base de
+  // datos (que el sincronizador mantiene al día con el mismo listado).
+  const items = useMemo(
+    () => rawItems.map((item) => applyR2Design(item, designs)),
+    [rawItems, designs],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -56,7 +67,7 @@ export function useFeaturedCatalog(limit: number = DEFAULT_LIMIT): FeaturedCatal
     (async () => {
       if (!isCatalogConfigured()) {
         if (!cancelled) {
-          setItems([]);
+          setRawItems([]);
           setCategories([]);
           setTotal(0);
           setConfigured(false);
@@ -72,14 +83,14 @@ export function useFeaturedCatalog(limit: number = DEFAULT_LIMIT): FeaturedCatal
         ]);
 
         if (cancelled) return;
-        setItems(page.items);
+        setRawItems(page.items);
         setCategories(catalogCategories);
         setTotal(page.total);
         setConfigured(true);
       } catch (e) {
         console.error('[useFeaturedCatalog] no se pudo cargar el catálogo', e);
         if (!cancelled) {
-          setItems([]);
+          setRawItems([]);
           setCategories([]);
           setTotal(0);
           setError(true);
