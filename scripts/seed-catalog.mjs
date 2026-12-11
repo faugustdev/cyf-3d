@@ -107,9 +107,10 @@ async function main() {
   }
 
   // Upsert por slug: al reejecutarlo actualiza en vez de duplicar.
-  // mockup_url / artwork_url guardan la CLAVE RELATIVA (`na/<slug>.<ext>`),
+  // mockup_url / artwork_url guardan la CLAVE del bucket tal cual la trae el
+  // manifiesto (`catalog/navidad/<etiqueta>/<fichero>`, `art/navidad/<etiqueta>/<fichero>`),
   // no una URL absoluta: el dominio se decide en el despliegue con
-  // VITE_CATALOG_ASSET_BASE y la capa de datos (Task 5) lo resuelve.
+  // VITE_CATALOG_ASSET_BASE y la capa de datos lo resuelve.
   const rows = raw.map((entry) => toCatalogRow(entry, folder.id, categoryIdBySlug));
 
   const { error } = await supabase

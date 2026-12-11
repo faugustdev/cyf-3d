@@ -13,10 +13,11 @@
  *      (`payment_methods`) responde una lista vacía, que es como se comporta
  *      la landing cuando el bloque de pagos no está disponible.
  *
- *   2. Los assets del catálogo en las MISMAS claves que usaría R2:
- *      `/catalog/na/<slug>.jpg` y `/catalog/art/<slug>.png`. Con
+ *   2. Los assets del catálogo en las MISMAS claves que usaría R2, con sus
+ *      dos raíces: `/catalog/<catálogo>/<etiqueta>/<fichero>` (las fotos de
+ *      venta) y `/art/<catálogo>/<etiqueta>/<fichero>` (el arte plano). Con
  *      `VITE_CATALOG_ASSET_BASE` apuntando aquí, la app resuelve las URLs
- *      exactamente igual que en producción (`catalogAsset()`), así que lo que
+ *      exactamente igual que en producción (`bucketAsset()`), así que lo que
  *      se ve en local es lo que se verá con el bucket real.
  *
  * Es una herramienta de desarrollo: no escribe en la base de datos ni sube
@@ -24,7 +25,7 @@
  *
  * Uso:
  *   node scripts/dev-preview-server.mjs \
- *     --assets "<carpeta con catalog/na/*.jpg>" \
+ *     --assets "<carpeta con catalog/<catálogo>/<etiqueta>/*.jpg>" \
  *     [--port 4400] [--items 2] [--manifest catalog-items.navidad.json]
  *
  * Se combina con el dev server de Vite:
@@ -36,6 +37,12 @@ import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  ART_ROOT,
+  CATALOG_ROOT,
+  groupListingByEtiqueta,
+  legacyKeys,
+} from './lib/catalog-layout.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 
@@ -147,6 +154,33 @@ function contentRange(total) {
   return `0-${total - 1}/${total}`;
 }
 
+/**
+ * Las claves de todos los ficheros bajo una raíz de `<assets>`, relativas a
+ * esa carpeta: son las mismas claves que tendrían en el bucket.
+ *
+ * @param {string} rootDir Carpeta de la raíz (por ejemplo `<assets>/catalog`).
+ * @returns {Promise<string[]>} Vacío si la raíz todavía no existe.
+ */
+async function listKeys(rootDir) {
+  try {
+    const info = await stat(rootDir);
+    if (!info.isDirectory()) throw new Error(`${rootDir} no es un directorio`);
+  } catch (error) {
+    // Que falte la raíz no es un error: puede que todavía no haya arte plano.
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  const entries = await readdir(rootDir, { recursive: true, withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) =>
+      path
+        .relative(path.dirname(rootDir), path.join(entry.parentPath ?? entry.path, entry.name))
+        .split(path.sep)
+        .join('/'),
+    );
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.assets) {
@@ -156,23 +190,37 @@ async function main() {
   if (!args.supabaseUrl) args.supabaseUrl = await readEnvValue('VITE_SUPABASE_URL');
   if (!args.supabaseKey) args.supabaseKey = await readEnvValue('VITE_SUPABASE_PUBLISHABLE_KEY');
 
-  // Catálogo local: los primeros N designs del manifiesto.
+  // Catálogo local: los primeros N designs del manifiesto que tengan foto de
+  // venta en `<assets>`. Las carpetas se leen con el mismo parser que el
+  // bucket, así que aquí vale cualquier distribución de etiquetas.
   const manifest = JSON.parse(await readFile(args.manifest, 'utf8'));
-  const available = new Set(
-    await readdir(path.join(args.assets, 'catalog', 'na')).catch(() => []),
-  );
+  // `listKeys` ya devuelve la clave relativa a `<assets>`, raíz incluida:
+  // es la misma clave que tendría el fichero en el bucket.
+  const bucketKeys = [
+    ...(await listKeys(path.join(args.assets, CATALOG_ROOT))),
+    ...(await listKeys(path.join(args.assets, ART_ROOT))),
+  ];
+  const objetos = bucketKeys.map((key) => ({ key }));
+  const fueraDeConvencion = legacyKeys(objetos);
+  if (fueraDeConvencion.length > 0) {
+    console.warn(`Ficheros fuera de la convención (se ignoran): ${fueraDeConvencion.join(', ')}`);
+  }
+  const designs = new Map(groupListingByEtiqueta(objetos).map((entry) => [entry.slug, entry]));
   const items = manifest
-    .filter((entry) => available.has(`${entry.slug}.jpg`))
+    .filter((entry) => designs.get(entry.slug)?.mockupKey)
     .slice(0, args.items)
     .map((entry, index) => {
       const category = CATEGORY_BY_SLUG.get(entry.category) ?? null;
+      const design = designs.get(entry.slug);
       return {
         id: uuidFromSlug(entry.slug),
         folder_id: uuidFromSlug('folder-navidad'),
         slug: entry.slug,
         title: entry.title,
-        artwork_url: null,
-        mockup_url: `na/${entry.slug}.jpg`,
+        // Las claves del bucket, tal cual: `catalog/…` y `art/…`.
+        artwork_url: design.artworkKey,
+        mockup_url: design.mockupKey,
+        label: design.label,
         product_id: null,
         design_id: null,
         price_cents: entry.price_cents ?? null,
@@ -188,7 +236,7 @@ async function main() {
     });
 
   if (items.length === 0) {
-    console.error(`No hay designs con imagen en ${path.join(args.assets, 'catalog', 'na')}`);
+    console.error(`No hay designs con foto de venta en ${path.join(args.assets, CATALOG_ROOT)}`);
     process.exit(1);
   }
 
@@ -221,11 +269,14 @@ async function main() {
     }
 
     // ── Assets del catálogo (mismas claves que R2) ─────────────────────────
-    if (url.pathname.startsWith('/catalog/')) {
-      const relative = decodeURIComponent(url.pathname.replace(/^\/catalog\//, ''));
-      const target = path.join(args.assets, 'catalog', relative);
-      // Sin escapar del directorio de assets.
-      if (!target.startsWith(path.join(args.assets, 'catalog'))) {
+    // Dos raíces, como en el bucket: catalog/ (fotos de venta) y art/ (arte).
+    const root = [CATALOG_ROOT, ART_ROOT].find((raiz) => url.pathname.startsWith(`/${raiz}/`));
+    if (root) {
+      const rootDir = path.join(args.assets, root);
+      const relative = decodeURIComponent(url.pathname.slice(root.length + 2));
+      const target = path.join(rootDir, relative);
+      // Sin escapar del directorio de la raíz.
+      if (!target.startsWith(rootDir + path.sep)) {
         res.writeHead(403).end('Forbidden');
         return;
       }

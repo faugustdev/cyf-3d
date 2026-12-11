@@ -22,9 +22,11 @@
  */
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { slugFromFilename } from './ingest-navidad.mjs';
+import { designSlug } from './lib/catalog-layout.mjs';
 
 const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
+/** El catálogo al que pertenece la carpeta de arte plano que se revisa. */
+const CATALOG = 'navidad';
 
 function parseArgs(argv) {
   const args = { artSrc: '', manifestPath: DEFAULT_MANIFEST_PATH };
@@ -60,7 +62,7 @@ async function main() {
   const paired = [];
   const orphans = [];
   for (const file of files) {
-    const slug = slugFromFilename(file);
+    const slug = designSlug(CATALOG, file);
     if (catalogSlugs.has(slug)) paired.push({ file, slug });
     else orphans.push({ file, slug });
   }

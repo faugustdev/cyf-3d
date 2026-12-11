@@ -8,7 +8,7 @@ function entrada(extra: Record<string, unknown> = {}) {
     title: 'Mandalorian',
     category: 'navidad',
     tags: ['mandalorian'],
-    mockup_url: 'na/navidad-26429.jpg',
+    mockup_url: 'catalog/navidad/star-wars/navidad-26429.jpg',
     artwork_url: null,
     product_id: null,
     design_id: null,
@@ -27,7 +27,7 @@ describe('toCatalogRow', () => {
     const fila = toCatalogRow(entrada(), 'folder-1', CATEGORIAS);
     expect(fila.slug).toBe('navidad-26429');
     expect(fila.title).toBe('Mandalorian');
-    expect(fila.mockup_url).toBe('na/navidad-26429.jpg');
+    expect(fila.mockup_url).toBe('catalog/navidad/star-wars/navidad-26429.jpg');
     expect(fila.category_id).toBe('cat-1');
     expect(fila.tags).toEqual(['mandalorian']);
     expect(fila.folder_id).toBe('folder-1');
@@ -61,11 +61,27 @@ describe('toCatalogRow', () => {
 
   it('escribe el arte plano cuando el manifiesto lo trae', () => {
     const fila = toCatalogRow(
-      entrada({ artwork_url: 'art/navidad-26429.png' }),
+      entrada({ artwork_url: 'art/navidad/star-wars/navidad-26429.png' }),
       'folder-1',
       CATEGORIAS,
     );
-    expect(fila.artwork_url).toBe('art/navidad-26429.png');
+    expect(fila.artwork_url).toBe('art/navidad/star-wars/navidad-26429.png');
+  });
+
+  it('copia la clave completa del manifiesto sin tocar la raíz', () => {
+    const fila = toCatalogRow(
+      entrada({
+        mockup_url: 'catalog/navidad/star-wars/navidad-26429.jpg',
+        artwork_url: 'art/navidad/star-wars/navidad-26429.png',
+        label: 'star-wars',
+      }),
+      'folder-1',
+      CATEGORIAS,
+    );
+
+    expect(fila.mockup_url).toBe('catalog/navidad/star-wars/navidad-26429.jpg');
+    expect(fila.artwork_url).toBe('art/navidad/star-wars/navidad-26429.png');
+    expect(fila.label).toBe('star-wars');
   });
 
   it('deja la categoría en NULL si el slug no está en la taxonomía', () => {

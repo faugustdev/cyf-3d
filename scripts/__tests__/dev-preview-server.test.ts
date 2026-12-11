@@ -12,13 +12,19 @@ const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const PORT = 44000 + (process.pid % 1000);
 const BASE = `http://localhost:${PORT}`;
 
+/**
+ * Los assets locales van en las mismas carpetas que el bucket: catalog/ para
+ * las fotos de venta y art/ para el arte plano, con la etiqueta como carpeta.
+ */
 const MANIFEST = [
   {
     slug: 'navidad-26389',
     title: 'Grinch con vestido',
     category: 'otros',
     tags: ['grinch'],
-    mockup_url: 'na/navidad-26389.jpg',
+    label: 'grinch',
+    mockup_url: 'catalog/navidad/grinch/navidad-26389.jpg',
+    artwork_url: 'art/navidad/grinch/navidad-26389.png',
   },
 ];
 
@@ -41,8 +47,13 @@ async function waitForServer(timeoutMs = 10_000): Promise<void> {
 
 beforeAll(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'cyf-preview-test-'));
-  await mkdir(path.join(dir, 'catalog', 'na'), { recursive: true });
-  await writeFile(path.join(dir, 'catalog', 'na', 'navidad-26389.jpg'), 'bytes-de-imagen');
+  await mkdir(path.join(dir, 'catalog', 'navidad', 'grinch'), { recursive: true });
+  await mkdir(path.join(dir, 'art', 'navidad', 'grinch'), { recursive: true });
+  await writeFile(
+    path.join(dir, 'catalog', 'navidad', 'grinch', 'navidad-26389.jpg'),
+    'bytes-de-imagen',
+  );
+  await writeFile(path.join(dir, 'art', 'navidad', 'grinch', 'navidad-26389.png'), 'bytes-del-arte');
   const manifestPath = path.join(dir, 'manifest.json');
   await writeFile(manifestPath, JSON.stringify(MANIFEST), 'utf8');
 
@@ -79,6 +90,16 @@ describe('dev-preview-server', () => {
     expect(rows[0]._category).toBeUndefined();
   });
 
+  it('los items llevan las claves del bucket y la etiqueta de su carpeta', async () => {
+    const rows = await (
+      await fetch(`${BASE}/rest/v1/catalog_items?select=*&is_public=eq.true`)
+    ).json();
+
+    expect(rows[0].mockup_url).toBe('catalog/navidad/grinch/navidad-26389.jpg');
+    expect(rows[0].artwork_url).toBe('art/navidad/grinch/navidad-26389.png');
+    expect(rows[0].label).toBe('grinch');
+  });
+
   it('devuelve el total en Content-Range, que es de donde lee supabase-js', async () => {
     const res = await fetch(`${BASE}/rest/v1/catalog_items?select=*&is_public=eq.true`);
     expect(res.headers.get('content-range')).toBe('0-0/1');
@@ -111,11 +132,29 @@ describe('dev-preview-server', () => {
     expect(get.headers.get('access-control-allow-origin')).toBe('*');
   });
 
-  it('sirve los assets con la misma clave que usaria R2', async () => {
-    const res = await fetch(`${BASE}/catalog/na/navidad-26389.jpg`);
+  it('sirve las fotos de venta con la misma clave que usaria R2', async () => {
+    const res = await fetch(`${BASE}/catalog/navidad/grinch/navidad-26389.jpg`);
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('image/jpeg');
     expect(await res.text()).toBe('bytes-de-imagen');
+  });
+
+  it('sirve tambien la raiz del arte plano', async () => {
+    const res = await fetch(`${BASE}/art/navidad/grinch/navidad-26389.png`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('image/png');
+    expect(await res.text()).toBe('bytes-del-arte');
+
+    // Y lo que no existe, 404.
+    const falta = await fetch(`${BASE}/art/navidad/grinch/navidad-99999.png`);
+    expect(falta.status).toBe(404);
+  });
+
+  it('no deja escapar de la raiz de los assets', async () => {
+    // El manifiesto está fuera de catalog/: pedirlo "subiendo" desde la raíz
+    // de las fotos tiene que dar 403, no su contenido.
+    const res = await fetch(`${BASE}/catalog/%2e%2e%2fmanifest.json`);
+    expect(res.status).toBe(403);
   });
 
   it('devuelve lista vacia en las tablas que aun no existen', async () => {
