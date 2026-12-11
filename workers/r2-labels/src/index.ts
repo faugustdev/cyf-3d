@@ -6,13 +6,16 @@
  * R2, sin credenciales en el navegador y sin que nadie escriba las etiquetas a
  * mano.
  *
- *   GET /?prefix=catalog/   → { count, tree, legacy }
+ *   GET /   → { count, tree, warnings, legacy }
  *
- * `tree` es el árbol por design: [{ catalog, label, slug, mockupKey,
- * artworkKey }]. La etiqueta es el nombre de la carpeta donde vive el design
- * (`catalog/navidad/santa-claus/…`), así que el estudio reordena las carpetas
- * del panel y la web lo ve al instante. `legacy` son las claves que NO siguen
- * la convención y hay que mover (las de generaciones anteriores).
+ * Lista las dos raíces del bucket: `catalog/<catálogo>/<etiqueta>/` (las
+ * fotos de venta) y `art/<catálogo>/<etiqueta>/` (el arte plano). `tree` es el
+ * árbol por design: [{ catalog, label, slug, mockupKey, artworkKey }]. La
+ * etiqueta es el nombre de la carpeta donde vive la foto del design, así que
+ * el estudio reordena las carpetas del panel y la web lo ve al instante.
+ * `warnings` son avisos de lo que no cuadra (un arte sin foto, dos fotos del
+ * mismo design...) y `legacy` las claves que NO siguen la convención y hay
+ * que mover (las de generaciones anteriores).
  *
  * El Worker es de solo lectura: no escribe nada en el bucket ni en la base de
  * datos. Quien aplica el árbol a `catalog_items` es `scripts/sync-catalog-labels.mjs`,
@@ -24,7 +27,11 @@
  * el token de la cuenta solo tiene R2 y no puede desplegar):
  *   wrangler deploy --config workers/r2-labels/wrangler.toml
  */
-import { groupListingByEtiqueta, legacyKeys } from '../../../scripts/lib/catalog-layout.mjs';
+import {
+  groupListingByEtiqueta,
+  legacyKeys,
+  listingWarnings,
+} from '../../../scripts/lib/catalog-layout.mjs';
 
 interface Env {
   /** Bucket del catálogo: `cyf-catalog`. */
@@ -34,8 +41,8 @@ interface Env {
 /** Objetos por página del listado de R2. */
 const LIST_PAGE = 1000;
 
-/** Prefijo por defecto: la raíz del catálogo dentro del bucket. */
-const DEFAULT_PREFIX = 'catalog/';
+/** Las dos raíces del bucket: las fotos de venta y el arte plano. */
+const ROOTS = ['catalog/', 'art/'];
 
 /**
  * Lista todas las claves de un prefijo, página a página.
@@ -57,16 +64,28 @@ async function listAll(bucket: R2Bucket, prefix: string): Promise<R2Object[]> {
   return objects;
 }
 
+/**
+ * Lista el bucket entero: las dos raíces del catálogo.
+ *
+ * @param bucket Bucket de R2.
+ * @returns Todos los objetos del catálogo.
+ */
+async function listAllRoots(bucket: R2Bucket): Promise<R2Object[]> {
+  const objects: R2Object[] = [];
+  for (const prefix of ROOTS) {
+    objects.push(...(await listAll(bucket, prefix)));
+  }
+  return objects;
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-    const prefix = url.searchParams.get('prefix') ?? DEFAULT_PREFIX;
-    const objects = await listAll(env.CATALOG, prefix);
+  async fetch(_request: Request, env: Env): Promise<Response> {
+    const objects = await listAllRoots(env.CATALOG);
 
     const body = {
-      prefix,
       count: objects.length,
       tree: groupListingByEtiqueta(objects),
+      warnings: listingWarnings(objects),
       legacy: legacyKeys(objects),
     };
 
