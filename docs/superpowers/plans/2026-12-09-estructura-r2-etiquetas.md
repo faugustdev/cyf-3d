@@ -10,10 +10,12 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-estructura-r2-etiquetas-design.md` (aprobado por el usuario el 2026-12-09)
 
+**Estado (2026-12-11):** las tareas 1 a 6 están ejecutadas, commiteadas y pasadas por la revisión final (sus cuatro arreglos también están commiteados). De la tarea 7 quedan los pasos 1, 3 y 4, que dependen de que el usuario mueva el fichero del arte plano en el panel de R2. Las decisiones que se tomaron al ejecutar están en los comentarios de los commits y en el registro de la ejecución.
+
 ## Global Constraints
 
 - **Idioma:** todo el código, los comentarios, los mensajes de error y el copy en español. Los identificadores en inglés.
-- **Nadie escribe en el bucket.** Ninguna tarea de este plan sube, borra ni mueve objetos de R2. `scripts/ingest-navidad.mjs` conserva su código de subida pero **no se ejecuta con subidas**, y su flag `--limpiar-obsoletos` no se usa.
+- **Nadie escribe en el bucket.** Ninguna tarea de este plan sube, borra ni mueve objetos de R2. `scripts/ingest-navidad.mjs` conserva su código de subida, pero desde el arreglo de la revisión final **solo sube si se le pasa `--subir`**: sin ese flag reescribe el manifiesto y nada más, y `--subir --dry-run` tampoco sube. `--limpiar-obsoletos`, que borra, solo actúa junto a `--subir` y no se usa.
 - **Rutas en la base de datos = clave completa relativa a la raíz del bucket**: `catalog/navidad/<etiqueta>/<fichero>` y `art/navidad/<etiqueta>/<fichero>`. Nunca relativas a `catalog/`.
 - **El tipo de fichero lo decide la raíz, no la extensión.** Un PNG en `catalog/` es una foto de venta.
 - **El emparejamiento foto↔arte es por id de design**, id = número al final del nombre; si no hay número, el slug es `<catálogo>-<nombre normalizado>`.
@@ -28,7 +30,7 @@
 - **Un PNG en `catalog/` es una foto de venta, no arte plano.** Una persona que suba una foto exportada en PNG espera verla en la card, no en el maquetador.
 - **El arte subido con un nombre distinto al de su foto se empareja igual y avisa.** El estudio nombra los ficheros como quiere; el sistema no puede dejar el arte huérfano por un nombre.
 - **Un fichero en `art/` sin su foto en `catalog/` no rompe la web.** Es un estado normal mientras el estudio sube por partes: aviso, no error.
-- **Dos fotos del mismo design en `catalog/`** (la JPG y la PNG que quedaron subidas): gana la JPG, el sistema avisa, y hasta que el usuario mueva el PNG el arte plano de ese design sigue encontrándose.
+- **Dos fotos del mismo design en `catalog/`** (la JPG y la PNG que quedaron subidas): gana la JPG y el sistema avisa. Hasta que el usuario mueva el PNG, el arte plano de ese design sigue encontrándose **mientras el Worker no esté desplegado** (la web cae a la base de datos); con el Worker activo ese PNG es una segunda foto y el arte desaparece de la web hasta que se mueva. Por eso el orden de la transición (§5.1 del spec) manda moverlo antes de desplegar el Worker.
 - **Si el Worker no responde o devuelve un listado vacío, la web cae a `catalog_items.label` y las imágenes se ven igual** (ninguna URL rota).
 
 ---
@@ -67,7 +69,7 @@
   - `buildCatalogKey({ root, catalog, label, filename }): string`
   - Se conservan: `designIdFromFilename`, `designSlug`, `baseName`, `extensionOf`, `slugifyLabel`, `legacyKeys`.
 
-- [ ] **Step 1: Escribe los tests que fallan**
+- [x] **Step 1: Escribe los tests que fallan**
 
 En `scripts/__tests__/catalog-layout.test.ts`, sustituye el bloque `describe('parseCatalogKey')` por:
 
@@ -166,12 +168,12 @@ describe('listingWarnings', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecuta los tests y comprueba que fallan**
+- [x] **Step 2: Ejecuta los tests y comprueba que fallan**
 
 Run: `npm test -- scripts/__tests__/catalog-layout.test.ts`
 Expected: FAIL — `parseCatalogKey` devuelve `root: undefined` y `listingWarnings` no existe (`listingWarnings is not a function`).
 
-- [ ] **Step 3: Implementa las dos raíces en `scripts/lib/catalog-layout.mjs`**
+- [x] **Step 3: Implementa las dos raíces en `scripts/lib/catalog-layout.mjs`**
 
 Sustituye `ARTWORK_SUBDIR` por:
 
@@ -306,12 +308,12 @@ export function listingWarnings(objects) {
 }
 ```
 
-- [ ] **Step 4: Ejecuta los tests y comprueba que pasan**
+- [x] **Step 4: Ejecuta los tests y comprueba que pasan**
 
 Run: `npm test -- scripts/__tests__/catalog-layout.test.ts`
 Expected: PASS (los 21 tests anteriores más los nuevos).
 
-- [ ] **Step 5: Commitea**
+- [x] **Step 5: Commitea**
 
 ```bash
 git add scripts/lib/catalog-layout.mjs scripts/__tests__/catalog-layout.test.ts
@@ -335,7 +337,7 @@ que el nombre con que lo suba el estudio no importe."
 - Consumes: `designSlug(catalog, filename)` y `buildCatalogKey({ root, catalog, label, filename })` de Task 1.
 - Produces: el manifiesto `catalog-items.navidad.json` con `mockup_url` y `artwork_url` = **claves completas** (`catalog/navidad/<etiqueta>/<fichero>` y `art/navidad/<etiqueta>/<fichero>`).
 
-- [ ] **Step 1: Escribe el test que falla**
+- [x] **Step 1: Escribe el test que falla**
 
 En `scripts/__tests__/ingest-navidad.test.ts`, el test «sube con --remote...» comprueba hoy `argv.slice(0, 4)`. Sustitúyelo por:
 
@@ -352,12 +354,12 @@ expect(manifest[0].artwork_url).toBe('art/navidad/santa-claus/navidad-26389.png'
 expect(manifest[0].mockup_url).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
 ```
 
-- [ ] **Step 2: Ejecuta el test y comprueba que falla**
+- [x] **Step 2: Ejecuta el test y comprueba que falla**
 
 Run: `npm test -- scripts/__tests__/ingest-navidad.test.ts`
 Expected: FAIL — las rutas son `navidad/santa-claus/...` y `navidad/santa-claus/art/...`.
 
-- [ ] **Step 3: Cambia la construcción de claves en `scripts/ingest-navidad.mjs`**
+- [x] **Step 3: Cambia la construcción de claves en `scripts/ingest-navidad.mjs`**
 
 En el bucle que arma `entries`, sustituye el cálculo de `key`, `assetKey` y las rutas de arte por:
 
@@ -400,12 +402,12 @@ import { ART_ROOT, CATALOG_ROOT, buildCatalogKey, designSlug } from './lib/catal
 
 Actualiza también el docblock de la cabecera del script para que describa las dos raíces.
 
-- [ ] **Step 4: Ejecuta los tests y comprueba que pasan**
+- [x] **Step 4: Ejecuta los tests y comprueba que pasan**
 
 Run: `npm test -- scripts/__tests__/ingest-navidad.test.ts`
 Expected: PASS (28 tests).
 
-- [ ] **Step 5: Commitea**
+- [x] **Step 5: Commitea**
 
 ```bash
 git add scripts/ingest-navidad.mjs scripts/__tests__/ingest-navidad.test.ts
@@ -431,7 +433,7 @@ El arte plano se llama como su foto."
   - `normalizeListing(payload: unknown): { key: string }[]` — acepta el JSON del Worker, un array de claves, un array de objetos con `key` y un array de entradas del manifiesto. **Cambio:** una entrada del manifiesto aporta la clave `mockup_url` y `artwork_url` **tal cual**, sin anteponer `catalog/`.
   - `listWithS3({ bucket, accessKeyId, secretAccessKey, accountId }): Promise<{ key: string }[]>` — **cambia de firma**: ya no recibe `prefix`; lista las dos raíces (`catalog/` y `art/`) y concatena.
 
-- [ ] **Step 1: Escribe el test que falla**
+- [x] **Step 1: Escribe el test que falla**
 
 Crea `scripts/__tests__/sync-catalog-labels.test.ts`:
 
@@ -482,12 +484,12 @@ describe('normalizeListing', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecuta el test y comprueba que falla**
+- [x] **Step 2: Ejecuta el test y comprueba que falla**
 
 Run: `npm test -- scripts/__tests__/sync-catalog-labels.test.ts`
 Expected: FAIL — la entrada del manifiesto devuelve `catalog/catalog/navidad/...` porque hoy se le antepone `catalog/`.
 
-- [ ] **Step 3: Corrige `scripts/sync-catalog-labels.mjs`**
+- [x] **Step 3: Corrige `scripts/sync-catalog-labels.mjs`**
 
 **Borra `toRelativeKey`**: la clave del bucket ya es la ruta relativa a su raíz
 (las dos raíces vienen dentro de la clave), así que no hay que quitarle nada.
@@ -559,12 +561,12 @@ Y añade al final del `main()` la impresión de los avisos:
 
 Importa `listingWarnings` junto a los otros del parser.
 
-- [ ] **Step 4: Ejecuta los tests y comprueba que pasan**
+- [x] **Step 4: Ejecuta los tests y comprueba que pasan**
 
 Run: `npm test -- scripts/__tests__/sync-catalog-labels.test.ts`
 Expected: PASS (3 tests).
 
-- [ ] **Step 5: Commitea**
+- [x] **Step 5: Commitea**
 
 ```bash
 git add scripts/sync-catalog-labels.mjs scripts/__tests__/sync-catalog-labels.test.ts
@@ -586,7 +588,7 @@ El sincronizador lista las dos raices y avisa de los desajustes."
 - Consumes: `groupListingByEtiqueta`, `listingWarnings`, `legacyKeys` de Task 1.
 - Produces: `GET /` → `{ count: number, tree: DesignEntry[], warnings: Warning[] }`. **Se elimina el parámetro `prefix`.**
 
-- [ ] **Step 1: Cambia el Worker**
+- [x] **Step 1: Cambia el Worker**
 
 En `workers/r2-labels/src/index.ts`:
 
@@ -647,7 +649,7 @@ async function listAllRoots(bucket: R2Bucket): Promise<R2Object[]> {
 
 Actualiza el docblock de la cabecera del Worker para describir las dos raíces y el campo `warnings`.
 
-- [ ] **Step 2: Comprueba que el Worker empaqueta**
+- [x] **Step 2: Comprueba que el Worker empaqueta**
 
 Run:
 ```bash
@@ -656,12 +658,12 @@ npx wrangler deploy --config workers/r2-labels/wrangler.toml --dry-run --outdir 
 ```
 Expected: `Total Upload: ... KiB` y código 0. **No despliegues**: el token de la cuenta no tiene permisos de Workers y el despliegue depende de una credencial que crea el usuario.
 
-- [ ] **Step 3: Verifica que el typecheck pasa**
+- [x] **Step 3: Verifica que el typecheck pasa**
 
 Run: `npm run typecheck`
 Expected: sin errores (el Worker compila con `tsc --noEmit` a través del `include` del proyecto; si el `tsconfig` no lo cubre, ejecútalo con `npx tsc --noEmit workers/r2-labels/src/index.ts` y anota el resultado).
 
-- [ ] **Step 4: Commitea**
+- [x] **Step 4: Commitea**
 
 ```bash
 git add workers/r2-labels/src/index.ts
@@ -689,7 +691,7 @@ prefix: con dos raices un prefijo unico ya no describe el bucket."
   - `catalogAsset` **desaparece**: se sustituye por `bucketAsset` en todas las llamadas.
   - `applyR2Design(item: CatalogItem, designs: R2DesignMap | null): CatalogItem` — ahora devuelve **URLs absolutas**.
 
-- [ ] **Step 1: Escribe los tests que fallan**
+- [x] **Step 1: Escribe los tests que fallan**
 
 En `src/app/lib/catalogAssets.test.ts`, sustituye el bloque `describe('catalogAsset')` por:
 
@@ -763,12 +765,12 @@ expect(applied.artworkUrl).toBe(
 );
 ```
 
-- [ ] **Step 2: Ejecuta los tests y comprueba que fallan**
+- [x] **Step 2: Ejecuta los tests y comprueba que fallan**
 
 Run: `npm test -- src/app/lib/catalogAssets.test.ts src/app/lib/r2Labels.test.ts`
 Expected: FAIL — `bucketAsset` no existe y `applyR2Design` devuelve rutas relativas.
 
-- [ ] **Step 3: Implementa `bucketAsset` en `src/app/lib/catalogAssets.ts`**
+- [x] **Step 3: Implementa `bucketAsset` en `src/app/lib/catalogAssets.ts`**
 
 ```ts
 /**
@@ -798,7 +800,7 @@ export function bucketAsset(key: string): string {
 Borra `catalogAsset` (ya no tiene sentido: el prefijo `catalog/` lo decide la
 clave) y actualiza el docblock del fichero.
 
-- [ ] **Step 4: Usa `bucketAsset` en `src/app/lib/catalog.ts` y `src/app/lib/r2Labels.ts`**
+- [x] **Step 4: Usa `bucketAsset` en `src/app/lib/catalog.ts` y `src/app/lib/r2Labels.ts`**
 
 En `catalog.ts`:
 
@@ -838,14 +840,14 @@ del bucket, sin transformar.
 `describe('toRelativeKey')` en `src/app/lib/r2Labels.test.ts`): la clave ya no
 lleva prefijo que quitar.
 
-- [ ] **Step 5: Ejecuta los tests y comprueba que pasan**
+- [x] **Step 5: Ejecuta los tests y comprueba que pasan**
 
 Run: `npm test`
 Expected: PASS (los 13 ficheros de test, más los de `r2Labels`).
 
 Si `src/app/lib/catalog.test.ts` falla, sus fixtures usan rutas viejas: actualízalas a claves completas (`catalog/navidad/...`).
 
-- [ ] **Step 6: Commitea**
+- [x] **Step 6: Commitea**
 
 ```bash
 git add src/app/lib/catalogAssets.ts src/app/lib/catalog.ts src/app/lib/r2Labels.ts \
@@ -872,7 +874,7 @@ viejas para que no haya una ventana de 404 al desplegar."
 - Consumes: `designSlug` de Task 1.
 - Produces: el seed copia las claves del manifiesto tal cual; el preview local sirve `/art/…` además de `/catalog/…`.
 
-- [ ] **Step 1: Escribe el test que falla**
+- [x] **Step 1: Escribe el test que falla**
 
 En `scripts/__tests__/seed-catalog.test.ts`, el helper de entrada es `entrada()`
 y la función es `toCatalogRow(entry, folderId, categoryIdBySlug)`. Actualiza el
@@ -900,12 +902,12 @@ it('copia la clave completa del manifiesto sin tocar la raiz', () => {
 cámbialo por `catalog/navidad/santa-claus/navidad-26429.jpg` y ajusta la
 expectación del primer test.)
 
-- [ ] **Step 2: Ejecuta el test y comprueba que falla**
+- [x] **Step 2: Ejecuta el test y comprueba que falla**
 
 Run: `npm test -- scripts/__tests__/seed-catalog.test.ts`
 Expected: FAIL — el seed antepone `catalog/` a las rutas o no copia `artwork_url`/`label`.
 
-- [ ] **Step 3: Corrige `scripts/seed-catalog.mjs`**
+- [x] **Step 3: Corrige `scripts/seed-catalog.mjs`**
 
 La fila se construye con las claves del manifiesto tal cual:
 
@@ -916,7 +918,7 @@ La fila se construye con las claves del manifiesto tal cual:
 
 (Quita el comentario de la línea 110 que dice que las rutas son relativas a `catalog/` y pon el nuevo.)
 
-- [ ] **Step 4: Sirve `/art/` en `scripts/dev-preview-server.mjs`**
+- [x] **Step 4: Sirve `/art/` en `scripts/dev-preview-server.mjs`**
 
 Sustituye el bloque que empieza por `if (url.pathname.startsWith('/catalog/'))` por uno que acepte las dos raíces:
 
@@ -944,7 +946,7 @@ Sustituye el bloque que empieza por `if (url.pathname.startsWith('/catalog/'))` 
 
 Actualiza el docblock de la cabecera del script (`/catalog/na/<slug>.jpg` → `catalog/<catálogo>/<etiqueta>/<slug>.jpg` y `art/<catálogo>/<etiqueta>/<slug>.png`).
 
-- [ ] **Step 5: Usa el slug compartido en `scripts/check-flat-art.mjs`**
+- [x] **Step 5: Usa el slug compartido en `scripts/check-flat-art.mjs`**
 
 ```js
 import { designSlug } from './lib/catalog-layout.mjs';
@@ -952,12 +954,12 @@ import { designSlug } from './lib/catalog-layout.mjs';
 
 y sustituye `slugFromFilename(file)` por `designSlug('navidad', file)`.
 
-- [ ] **Step 6: Ejecuta los tests y comprueba que pasan**
+- [x] **Step 6: Ejecuta los tests y comprueba que pasan**
 
 Run: `npm test`
 Expected: PASS.
 
-- [ ] **Step 7: Commitea**
+- [x] **Step 7: Commitea**
 
 ```bash
 git add scripts/seed-catalog.mjs scripts/dev-preview-server.mjs scripts/check-flat-art.mjs \
@@ -982,11 +984,13 @@ sirve tambien /art/, que es donde vive el arte plano."
 
 - [ ] **Step 1: El usuario mueve el fichero del arte plano**
 
-**Antes de desplegar nada.** Mover `catalog/navidad/star-wars/navidad-26429.png` a
+**Con la web de este código ya desplegada y antes de desplegar el Worker.** Mover
+`catalog/navidad/star-wars/navidad-26429.png` a
 `art/navidad/star-wars/navidad-26429.png` en el panel de R2. Es una única
-acción manual del usuario; el plan no escribe en el bucket.
+acción manual del usuario; el plan no escribe en el bucket. El orden completo
+está en §5.1 del spec.
 
-- [ ] **Step 2: Regenera el manifiesto sin subir nada**
+- [x] **Step 2: Regenera el manifiesto sin subir nada**
 
 Run:
 ```bash
@@ -1007,23 +1011,44 @@ Expected: `Wrote catalog-items.navidad.json with 292 entries.` y en el manifiest
 
 - [ ] **Step 3: Resincroniza la base de datos**
 
-Run:
+**Antes: la web con este código tiene que estar desplegada** en todo entorno que
+sirva el catálogo. Con el resolutor antiguo, las claves completas darían
+`…/catalog/catalog/…` y las 292 fotos se romperían.
+
+El listado sale del **bucket real**, no del manifiesto: el manifiesto describe la
+carpeta de origen y el mapeo, así que ya dice que el arte está en `art/…` aunque
+el fichero no se haya movido. Se lista el bucket solo lectura (la respuesta del
+Worker con `--url`, o las claves guardadas en un JSON por la API de Cloudflare),
+primero en seco y luego de verdad:
+
 ```bash
 set -a && . ./.envrc.secrets && set +a
-node scripts/sync-catalog-labels.mjs --listing catalog-items.navidad.json
+node scripts/sync-catalog-labels.mjs --listing .preview/tmp/listado-bucket.json --dry-run
+node scripts/sync-catalog-labels.mjs --listing .preview/tmp/listado-bucket.json
 ```
-Expected: `Designs actualizados: 292` y ningún aviso.
+Expected: `Designs en el bucket: 292`, ningún aviso, ninguna clave fuera de la
+convención, y `Designs actualizados: 292`. El informe del dry run
+(`catalog-labels.navidad.json`) tiene que traer el arte en
+`art/navidad/star-wars/navidad-26429.png`.
+
+> El sincronizador conserva los avisos y el recuento que ya calculó el Worker:
+> hoy el bucket tiene dos fotos del 26429 y el Worker avisaría de `doble-foto`.
+> Si el aviso sigue saliendo después de mover el PNG, es que el movimiento no
+> llegó.
 
 > Si el usuario ha vuelto a subir las fotos con el nombre del estudio
-> (`photo_…_<id>.jpg` en vez de `navidad-<id>.jpg`), este paso rehace las rutas
-> de la base de datos a partir del listado: las URLs cambian, el slug no, y los
-> ficheros viejos se quedan en el bucket como huérfanos (no se borra nada). En
-> ese caso hay que subir también `VITE_CATALOG_ASSET_VERSION`, para que las
+> (`photo_…_<id>.jpg` en vez de `navidad-<id>.jpg`) **sin quitar las viejas**,
+> el bucket pasa a tener dos fotos por design: avisa (`doble-foto`) y gana la
+> primera en orden alfabético, que es `navidad-<id>.jpg`, así que las URLs no
+> cambian. Las URLs cambian de verdad solo cuando en `catalog/` queda únicamente
+> la foto con el nombre del estudio: el sincronizador rehace las rutas, el slug
+> no cambia, y hay que subir también `VITE_CATALOG_ASSET_VERSION`, para que las
 > URLs nuevas no hereden una entrada de caché vieja.
 
-- [ ] **Step 4: Comprueba la base de datos**
+- [ ] **Step 4: Comprueba la base de datos y que cada clave existe**
 
-Run:
+Comprueba primero el prefijo (igual que antes):
+
 ```bash
 set -a && . ./.envrc.secrets && set +a
 node -e "
@@ -1040,12 +1065,32 @@ const s=createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE
 Expected: 292 filas, 292 con etiqueta, 292 fotos con prefijo `catalog/`, un arte
 `art/navidad/star-wars/navidad-26429.png`.
 
-- [ ] **Step 5: Gates**
+Y luego que **cada clave que acaba de escribir la base de datos existe en el
+bucket** (una petición `HEAD` por clave, solo lectura):
+
+```bash
+set -a && . ./.envrc.secrets && set +a
+node --input-type=module -e "
+import { createClient } from '@supabase/supabase-js';
+const s = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const { data } = await s.from('catalog_items').select('mockup_url,artwork_url');
+const claves = data.flatMap((r) => [r.mockup_url, r.artwork_url]).filter(Boolean);
+let malas = 0;
+for (const clave of claves) {
+  const r = await fetch('https://doodle.cyfcustom.site/' + clave, { method: 'HEAD' });
+  if (r.status !== 200) { malas += 1; console.log(r.status, clave); }
+}
+console.log('claves:', claves.length, '| que no responden 200:', malas);
+"
+```
+Expected: `claves: 293 | que no responden 200: 0`.
+
+- [x] **Step 5: Gates**
 
 Run: `npm run typecheck && npm test && npm run build`
 Expected: typecheck sin errores, todos los tests en verde, build sin errores.
 
-- [ ] **Step 6: Verifica en el navegador**
+- [x] **Step 6: Verifica en el navegador**
 
 Levanta Vite en un puerto limpio (`nohup ./node_modules/.bin/vite --port 4419 --strictPort > .preview/tmp/vite-4419.log 2>&1 & disown`) y comprueba en el navegador:
 
@@ -1060,23 +1105,34 @@ Levanta Vite en un puerto limpio (`nohup ./node_modules/.bin/vite --port 4419 --
 
 Expected: todo lo anterior, **0 errores de consola y 0 peticiones 4xx/5xx**.
 
-- [ ] **Step 7: Commitea los datos regenerados**
+> **Verificado el 2026-12-11, antes del movimiento del PNG** (con la base de
+> datos todavía en claves relativas, que el resolutor tolerante resuelve): los
+> cinco puntos, con 292 de 292 imágenes cargadas, 0 errores de consola y 0
+> peticiones fallidas. La única diferencia con lo esperado está en el punto 4: el
+> arte se dibujó desde `catalog/navidad/star-wars/navidad-26429.png`, que es
+> donde el fichero sigue estando. **Hay que repetirlo después del movimiento**
+> (pasos 1 y 3), y entonces sí tiene que salir de `art/…`.
+
+- [x] **Step 7: Commitea los datos regenerados**
 
 ```bash
 git add catalog-items.navidad.json catalog-labels.navidad.json
 git commit -m "chore(catalogo): manifiesto e informe con las claves de las dos raices"
 ```
 
-- [ ] **Step 8: Documenta el despliegue del Worker (depende del usuario)**
+- [x] **Step 8: Documenta el despliegue del Worker (depende del usuario)**
 
 El Worker `cyf-r2-labels` **no se puede desplegar** con el token de la cuenta
 (`GET /zones` devuelve `[]`; `wrangler deploy` falla con «No access to the
 specified resource»). Para activar la lectura en vivo hacen falta dos cosas del
 usuario:
 
-1. Una credencial: un token de Cloudflare con `Workers Scripts: Edit` (para
-   desplegar el Worker) o un token de R2 con `Object Read` (para que el
-   sincronizador liste el bucket por la API S3).
+1. Una credencial para desplegar el Worker: un token de Cloudflare con
+   `Workers Scripts: Edit`. (El otro camino que preveía el plan —un token de R2
+   con `Object Read` para que el sincronizador liste el bucket por la API S3—
+   **hoy no funciona**: `--from-r2` rompe en `signS3` antes de hacer ninguna
+   petición. Hasta que se arregle, el listado sale del Worker o de la API de
+   Cloudflare, que ya funciona en modo solo lectura.)
 2. Poner `VITE_R2_LABELS_URL=<url del Worker>` en las variables de Vercel,
    junto a `VITE_CATALOG_ASSET_BASE` y `VITE_CATALOG_ASSET_VERSION`.
 

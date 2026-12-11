@@ -1,7 +1,8 @@
 # Estructura del bucket y lectura automática de etiquetas — Diseño
 
 - **Fecha:** 2026-12-09
-- **Estado:** pendiente de aprobación
+- **Estado:** aprobado por el usuario el 2026-12-09; ajustado el 2026-12-11 tras
+  la ejecución del plan y su revisión final
 - **Spec relacionado:** `docs/superpowers/specs/2026-12-07-catalogo-navidad-design.md`,
   `docs/superpowers/specs/2026-12-07-landing-cyf-custom-design.md`
 - **Rama:** `feature/landing-cyf-custom`
@@ -161,6 +162,12 @@ Del listado plano de claves del bucket se construye:
 
 Un design con foto pero sin arte aparece igual, con `artworkKey: null`.
 
+Lo que **no** es un design, aunque esté en la carpeta de una etiqueta: los
+ficheros ocultos de macOS (`.DS_Store`, el doble `._foto.jpg` de una subida) y
+lo que no es una imagen (un PSD, un fichero sin extensión). El parser los deja
+fuera del árbol y `legacy` los enseña, para que se vea qué sobra. La raíz sigue
+siendo la que decide el tipo: un PNG en `catalog/` es una foto de venta.
+
 ### 3.3 Avisos
 
 El Worker devuelve un array `warnings` con lo que no cuadra:
@@ -168,13 +175,19 @@ El Worker devuelve un array `warnings` con lo que no cuadra:
 | Aviso | Qué significa |
 |---|---|
 | `arte-sin-foto` | Un fichero en `art/` cuyo id no tiene foto en `catalog/`. |
-| `doble-foto` | Dos ficheros en `catalog/` con el mismo id: el sistema elige uno y avisa. |
+| `doble-foto` | Dos ficheros en `catalog/` con el mismo id: el sistema elige uno y avisa de los dos. |
 | `nombre-distinto` | El arte y su foto comparten id pero no nombre exacto. |
+| `etiqueta-distinta` | El arte está en otra carpeta de etiqueta que su foto: se empareja igual y manda la etiqueta de la foto. |
 
 > **Decisión propia:** los avisos van en un campo `warnings` del Worker, no en
 > `legacy` (que significa «claves que no siguen la convención» y que el
 > sincronizador reinyecta en el listado). La web no los parsea: son para
 > diagnóstico (`scripts/sync-catalog-labels.mjs` los imprime).
+>
+> El sincronizador usa **tal cual** los avisos y el recuento que ya calculó el
+> Worker: `doble-foto` nombra fotos que el árbol ya descartó, así que no se
+> pueden recomponer desde él. Con claves sueltas o con el manifiesto los calcula
+> él.
 
 ### 3.4 El listado automático
 
@@ -183,13 +196,18 @@ expone el listado). El Worker `cyf-r2-labels` lo lista con su binding de R2 y
 devuelve el árbol en JSON:
 
 ```
-GET /  → { count, tree, warnings }
+GET /  → { count, tree, warnings, legacy }
 ```
 
 > **Decisión propia:** el Worker lista **las dos raíces** (`catalog/` y
 > `art/`) siempre, y se elimina el parámetro `prefix`: con dos raíces, un
 > prefijo único no describe el bucket. El sincronizador (`--from-r2`) lista
 > también las dos.
+>
+> **Defecto conocido:** `--from-r2` hoy rompe antes de hacer ninguna petición
+> (la firma S3 del sincronizador está mal escrita). Hasta que se arregle, el
+> listado sale del Worker (`--url`) o de la API de Cloudflare, que se puede leer
+> en modo solo lectura.
 
 ---
 
@@ -266,13 +284,13 @@ El plan lo arregla haciendo que **todas** las rutas pasen por `bucketAsset()`:
 
 | Pieza | Cambio |
 |---|---|
-| `scripts/lib/catalog-layout.mjs` | El parser entiende las dos raíces (`catalog/` y `art/`), empareja por id y deriva el slug del nombre del fichero. |
-| `scripts/ingest-navidad.mjs` | Escribe la foto en `catalog/<cat>/<etiqueta>/` y el arte en `art/<cat>/<etiqueta>/`. Su trabajo útil es generar el manifiesto; la subida **no se usa** (ver §4.4). |
-| `scripts/sync-catalog-labels.mjs` | Escribe en la base de datos la clave completa de cada fichero e imprime los avisos. |
+| `scripts/lib/catalog-layout.mjs` | El parser entiende las dos raíces (`catalog/` y `art/`), empareja por id, deriva el slug del nombre del fichero y deja fuera los ocultos y lo que no es imagen. |
+| `scripts/ingest-navidad.mjs` | Escribe la foto en `catalog/<cat>/<etiqueta>/` y el arte en `art/<cat>/<etiqueta>/`. Su trabajo útil es generar el manifiesto; la subida solo ocurre si se pide con `--subir` (ver §4.4). |
+| `scripts/sync-catalog-labels.mjs` | Escribe en la base de datos la clave completa de cada fichero e imprime los avisos (los del Worker tal cual). |
 | `scripts/seed-catalog.mjs` | Copia la ruta del manifiesto tal cual a la base de datos: con el manifiesto en claves completas, la fila sale bien. |
 | `scripts/dev-preview-server.mjs` | Sirve también `/art/…` en local, no solo `/catalog/…`. |
 | `scripts/check-flat-art.mjs` | Usa el slug compartido en vez del suyo. |
-| `workers/r2-labels/src/index.ts` | Lista las dos raíces, devuelve `{ count, tree, warnings }`. |
+| `workers/r2-labels/src/index.ts` | Lista las dos raíces, devuelve `{ count, tree, warnings, legacy }`. |
 | `src/app/lib/r2Labels.ts` | Aplica el árbol del Worker: etiqueta + rutas resueltas con `bucketAsset()`. |
 | `src/app/hooks/useR2Labels.ts` | Idem (ya existe). |
 | `src/app/lib/catalogAssets.ts` | `bucketAsset(key)`: un resolutor único, tolerante con las claves viejas. |
@@ -282,10 +300,11 @@ El plan lo arregla haciendo que **todas** las rutas pasen por `bucketAsset()`:
 
 > **Decisión propia:** `scripts/ingest-navidad.mjs` conserva el código de
 > subida (fue lo que dejó las 292 imágenes en su sitio y puede volver a hacer
-> falta si el estudio entrega una carpeta entera de golpe), pero **este plan no
-> lo ejecuta con subidas**, y su flag `--limpiar-obsoletos` (que borra claves)
-> no se usa. Lo que sí hace falta de él es generar el manifiesto y el informe
-> de etiquetas: para eso está el modo `--dry-run`.
+> falta si el estudio entrega una carpeta entera de golpe), pero **por defecto no
+> sube**: solo reescribe el manifiesto. Subir exige pasar `--subir`, y
+> `--subir --dry-run` tampoco sube. Su flag `--limpiar-obsoletos` (que borra
+> claves) solo actúa junto a `--subir` y no se usa. Lo que sí hace falta de él
+> es generar el manifiesto: para eso basta ejecutarlo sin más.
 
 ---
 
@@ -304,12 +323,25 @@ el id del design) y no se toca nada más.
 
 ### 5.1 El orden de las cosas (importante)
 
-1. **El usuario mueve el fichero** del arte plano a `art/navidad/star-wars/`.
-2. **Después** se despliega el código nuevo.
+1. **Desplegar la web con este código** (el resolutor tolerante) en todo entorno
+   que sirva el catálogo. Es seguro con la base de datos vieja (claves
+   relativas) y con la nueva (claves completas).
+2. **El usuario mueve el fichero** del arte plano a `art/navidad/star-wars/`.
+3. **Resincronizar la base de datos** con el listado **real del bucket** (no con
+   el manifiesto, que describe la carpeta de origen y ya dice que el arte está
+   en `art/…` aunque el fichero no se haya movido), y comprobar con peticiones
+   `HEAD` que las 293 claves existen.
+4. **Desplegar el Worker al final**, y poner `VITE_R2_LABELS_URL`.
 
-Al revés, el arte plano de ese design se leería como una segunda foto de
-venta (perdida) y el maquetador dejaría de encontrarlo hasta que el fichero
-se moviera. Con este orden no hay ventana intermedia.
+Cada paso fuera de orden tiene una consecuencia concreta:
+
+- Resincronizar antes del paso 1 rompe las 292 fotos en cualquier despliegue que
+  todavía use el resolutor antiguo (las URLs quedarían `…/catalog/catalog/…`).
+- Desplegar el Worker antes del paso 2 hace que el arte plano de ese design se
+  lea como una segunda foto de venta, y el maquetador deja de encontrarlo hasta
+  que el fichero se mueva.
+- Resincronizar con el manifiesto en vez del bucket deja en la base de datos un
+  arte en `art/…` que todavía no existe.
 
 ### 5.2 Si el usuario vuelve a subir las fotos con el nombre del estudio
 
@@ -319,8 +351,14 @@ original, **las URLs de las 292 imágenes cambian** (a `/catalog/navidad/<etique
 
 Eso no rompe nada: el sincronizador rehace las rutas de la base de datos a
 partir del listado, y el slug sigue siendo `navidad-<id>` porque sale del
-número del final del nombre. Los ficheros viejos se quedan en el bucket como
-huérfanos (no se borran: «no toques más el bucket»).
+número del final del nombre. Los ficheros viejos no se borran («no toques más
+el bucket»).
+
+> **Matiz de la ejecución:** si las viejas **siguen en el bucket**, el design
+> pasa a tener dos fotos: el sistema avisa (`doble-foto`) y gana la primera en
+> orden alfabético, que es `navidad-<id>.jpg`, así que las URLs **no** cambian.
+> Para que manden los nombres nuevos hay que quitar las fotos viejas a mano en
+> el panel; solo entonces cambian las URLs.
 
 Conviene subir la versión de los assets (`VITE_CATALOG_ASSET_VERSION`) para
 que las URLs nuevas no hereden una entrada de caché vieja.
@@ -371,4 +409,5 @@ que las URLs nuevas no hereden una entrada de caché vieja.
 | El usuario sube el arte con un id que no corresponde a ninguna foto. | Queda huérfano y el Worker lo avisa (`arte-sin-foto`); el sincronizador lo imprime. |
 | El estudio cambia el esquema de nombres (deja de terminar en número). | El slug cae al nombre normalizado; el emparejamiento sigue funcionando porque depende del id, que cae al nombre, y el usuario sube el arte con el mismo nombre que la foto. |
 | El usuario vuelve a subir las 292 fotos con otro nombre y quedan huérfanas. | No rompe nada (§5.2); los ficheros viejos no se borran. |
+| Se cuela en el bucket un fichero oculto de macOS o algo que no es una imagen. | No entra en el árbol ni desplaza a una foto de venta: queda en `legacy`, que el sincronizador imprime. |
 | La caché del edge de R2 sirve cabeceras viejas tras cambiar la política CORS. | Ya resuelto con `VITE_CATALOG_ASSET_VERSION` (las URL nuevas son entradas de caché nuevas). |
