@@ -22,6 +22,11 @@
  *                    R2_ACCESS_KEY_ID y R2_SECRET_ACCESS_KEY en el entorno)
  *   --listing <f>   un JSON guardado en disco (para probar sin red)
  *
+ * Los avisos y el recuento que ya calculó el Worker se usan tal cual: hay
+ * avisos (`doble-foto`) que no se pueden recomponer desde el árbol, porque
+ * nombran ficheros que el árbol ya descartó. Con claves sueltas o con el
+ * manifiesto se calculan aquí.
+ *
  * Uso:
  *   node scripts/sync-catalog-labels.mjs --url https://cyf-r2-labels.<sub>.workers.dev
  *   node scripts/sync-catalog-labels.mjs --from-r2 --dry-run
@@ -88,6 +93,50 @@ export function normalizeListing(payload) {
     return keys;
   }
   throw new Error('El listado no tiene un formato reconocible.');
+}
+
+/** Un aviso del Worker: siempre trae un código y la clave a la que se refiere. */
+function esAviso(valor) {
+  return (
+    valor !== null &&
+    typeof valor === 'object' &&
+    typeof valor.code === 'string' &&
+    typeof valor.key === 'string'
+  );
+}
+
+/**
+ * Resume un listado en lo que consume el resto del script.
+ *
+ * `count` y `warnings` son los que ya calculó el Worker sobre el bucket entero,
+ * cuando el origen los trae. No se pueden recomponer desde el árbol: el aviso
+ * `doble-foto` nombra fotos que el árbol ya descartó, y el recuento cuenta las
+ * dos. Si el origen no los trae (claves sueltas o el manifiesto), se calculan
+ * aquí a partir de las claves.
+ *
+ * @param {unknown} payload
+ * @returns {{
+ *   objects: {key: string}[],
+ *   tree: ReturnType<typeof groupListingByEtiqueta>,
+ *   legacy: string[],
+ *   warnings: {code: string, key: string, slug?: string}[],
+ *   count: number,
+ * }}
+ */
+export function summarizeListing(payload) {
+  const objects = normalizeListing(payload);
+  const body = payload !== null && typeof payload === 'object' && !Array.isArray(payload) ? payload : {};
+  const warnings = Array.isArray(body.warnings)
+    ? body.warnings.filter(esAviso)
+    : listingWarnings(objects);
+
+  return {
+    objects,
+    tree: groupListingByEtiqueta(objects),
+    legacy: legacyKeys(objects),
+    warnings,
+    count: Number.isInteger(body.count) && body.count >= 0 ? body.count : objects.length,
+  };
 }
 
 /**
@@ -214,12 +263,9 @@ async function main() {
     payload = await listWithS3({ bucket, accessKeyId, secretAccessKey, accountId });
   }
 
-  const objects = normalizeListing(payload);
-  const tree = groupListingByEtiqueta(objects);
-  const legacy = legacyKeys(objects);
-  const warnings = listingWarnings(objects);
+  const { tree, legacy, warnings, count } = summarizeListing(payload);
 
-  console.log(`Claves leídas: ${objects.length}`);
+  console.log(`Claves leídas: ${count}`);
   console.log(`Designs en el bucket: ${tree.length}`);
   console.log(`Etiquetas: ${[...new Set(tree.map((e) => e.label))].sort().join(', ') || '(ninguna)'}`);
   if (legacy.length > 0) {
@@ -237,7 +283,7 @@ async function main() {
   const report = {
     generated_at: new Date().toISOString(),
     roots: ROOTS,
-    count: objects.length,
+    count,
     tree: tree.map((entry) => ({
       catalog: entry.catalog,
       label: entry.label,
