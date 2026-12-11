@@ -74,6 +74,24 @@ describe('parseCatalogKey', () => {
     expect(parseCatalogKey('')).toBeNull();
   });
 
+  it('deja fuera los ficheros ocultos de macOS', () => {
+    // El estudio sube desde macOS: un `.DS_Store` o el doble `._foto.jpg` que
+    // se colara en la subida no son un design ni una foto de venta.
+    expect(parseCatalogKey('catalog/navidad/santa-claus/.DS_Store')).toBeNull();
+    expect(parseCatalogKey('catalog/navidad/star-wars/._navidad-26429.jpg')).toBeNull();
+    expect(parseCatalogKey('art/navidad/santa-claus/._navidad-26389.png')).toBeNull();
+  });
+
+  it('deja fuera lo que desde luego no es una imagen', () => {
+    // La raíz sigue decidiendo el tipo; la extensión solo descarta lo que un
+    // navegador no puede mostrar (un PSD, un fichero sin extensión).
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.psd')).toBeNull();
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389')).toBeNull();
+    // Y no estorba con las mayúsculas ni con un PNG en la raíz de las fotos.
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.JPG')).not.toBeNull();
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.png')).not.toBeNull();
+  });
+
   it('tolera la barra inicial', () => {
     expect(parseCatalogKey('/catalog/navidad/santa-claus/navidad-26389.jpg')?.key).toBe(
       'catalog/navidad/santa-claus/navidad-26389.jpg',
@@ -213,6 +231,26 @@ describe('groupListingByEtiqueta', () => {
       ]),
     ).toEqual([]);
   });
+
+  it('un fichero oculto no desplaza a la foto de venta', () => {
+    // `._navidad-26429.jpg` es el doble de macOS de la foto: va antes en orden
+    // alfabético, así que ganaría el desempate si el parser lo dejara pasar y
+    // la card mostraría una imagen rota.
+    const objects = [
+      { key: 'catalog/navidad/star-wars/._navidad-26429.jpg' },
+      { key: 'catalog/navidad/star-wars/navidad-26429.jpg' },
+    ];
+
+    expect(groupListingByEtiqueta(objects)).toEqual([
+      expect.objectContaining({
+        mockupKey: 'catalog/navidad/star-wars/navidad-26429.jpg',
+        artworkKey: null,
+      }),
+    ]);
+    // Y no ensucia los avisos: no hay dos fotos, hay una foto y un fichero
+    // que sobra y ya está en `legacy`.
+    expect(listingWarnings(objects)).toEqual([]);
+  });
 });
 
 describe('listingWarnings', () => {
@@ -284,6 +322,21 @@ describe('legacyKeys', () => {
     ]);
 
     expect(legacy).toEqual(['catalog/na/navidad-26389.jpg']);
+  });
+
+  it('lista también los ocultos y los que no son imagen', () => {
+    // Que el parser los deje fuera no quiere decir que se pierdan: el informe
+    // los enseña para que se sepa qué sobra en el bucket.
+    expect(
+      legacyKeys([
+        { key: 'catalog/navidad/santa-claus/.DS_Store' },
+        { key: 'catalog/navidad/santa-claus/navidad-26389.psd' },
+        { key: 'catalog/navidad/santa-claus/navidad-26389.jpg' },
+      ]),
+    ).toEqual([
+      'catalog/navidad/santa-claus/.DS_Store',
+      'catalog/navidad/santa-claus/navidad-26389.psd',
+    ]);
   });
 });
 

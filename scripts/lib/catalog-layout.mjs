@@ -23,9 +23,10 @@
  *
  * El estudio sube todo a mano (nadie escribe en el bucket por código) y el
  * sistema solo lee. Las claves que no siguen la convención —las de las
- * generaciones anteriores (`catalog/na/…`, `catalog/art/…`) o el arte en una
- * subcarpeta `art/` dentro de la etiqueta— las ignora el parser a propósito:
- * `legacyKeys()` las devuelve para que se sepa qué queda por mover.
+ * generaciones anteriores (`catalog/na/…`, `catalog/art/…`), el arte en una
+ * subcarpeta `art/` dentro de la etiqueta, los ficheros ocultos de macOS y lo
+ * que no es una imagen— las ignora el parser a propósito: `legacyKeys()` las
+ * devuelve para que se sepa qué queda por mover (o por borrar a mano).
  *
  * Este fichero es el único sitio que conoce la convención: lo usan la ingesta,
  * el sincronizador y el Worker `cyf-r2-labels`.
@@ -44,6 +45,15 @@ export const ART_ROOT = 'art';
  * cuando en `catalog/` hay dos ficheros del mismo design.
  */
 const PHOTO_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp', '.avif']);
+
+/**
+ * Extensiones que un navegador puede mostrar.
+ *
+ * No deciden el tipo de fichero (eso lo hace la raíz): solo descartan lo que
+ * desde luego no es una imagen —un PSD subido por error, un fichero sin
+ * extensión—, que pasa a `legacy` para que se vea que sobra.
+ */
+const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
 
 /**
  * Normaliza un nombre de etiqueta para usarlo como carpeta y como etiqueta
@@ -134,6 +144,13 @@ export function parseCatalogKey(key) {
 
   const [root, catalog, label, filename] = parts;
   if (root !== CATALOG_ROOT && root !== ART_ROOT) return null;
+
+  // Los ocultos de macOS (`.DS_Store`, el doble `._foto.jpg` de una subida) y
+  // lo que no es una imagen se quedan fuera: no son designs. `legacyKeys()` los
+  // devuelve para que se vea qué sobra en el bucket.
+  if (filename.startsWith('.') || !IMAGE_EXTENSIONS.has(extensionOf(filename))) {
+    return null;
+  }
 
   // La raíz dice el tipo de fichero: la extensión no importa.
   return {
