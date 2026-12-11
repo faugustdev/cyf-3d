@@ -14,7 +14,8 @@
  * devuelve false y el catálogo muestra un estado vacío explicativo en lugar
  * de imágenes rotas.
  *
- * El manifiesto guarda CLAVES RELATIVAS (`na/<slug>.jpg`), no URLs: el
+ * El manifiesto y la base de datos guardan CLAVES del bucket relativas a su
+ * raíz (`catalog/…` las fotos de venta, `art/…` el arte plano), no URLs: el
  * dominio del bucket se decide en el despliegue, no se congela en los datos.
  */
 
@@ -49,9 +50,29 @@ export function isCatalogConfigured(): boolean {
   return CATALOG_ASSET_BASE.length > 0;
 }
 
-/** Devuelve la URL absoluta de un asset del catálogo bajo /catalog/. */
-export function catalogAsset(path: string): string {
-  const url = `${CATALOG_ASSET_BASE}/catalog/${path}`;
+/**
+ * Raíces del bucket que reconoce el resolutor: las fotos de venta y el arte
+ * plano.
+ *
+ * Una clave que no empieza por ninguna de las dos es de antes, cuando las
+ * rutas eran relativas a `catalog/`: se le antepone esa raíz. Así, hasta que
+ * la base de datos se resincronice, ninguna imagen se queda sin servir.
+ */
+const BUCKET_ROOTS = ['catalog/', 'art/'];
+
+/**
+ * Devuelve la URL absoluta de una clave del bucket.
+ *
+ * Es el único sitio que compone una URL de asset: la capa de datos y el
+ * listado de R2 pasan por aquí, así que la web siempre recibe URLs absolutas.
+ *
+ * @param key Clave del bucket, relativa a su raíz.
+ * @returns La URL absoluta, con la versión de assets si está configurada.
+ */
+export function bucketAsset(key: string): string {
+  const clean = key.replace(/^\/+/, '');
+  const path = BUCKET_ROOTS.some((root) => clean.startsWith(root)) ? clean : `catalog/${clean}`;
+  const url = `${CATALOG_ASSET_BASE}/${path}`;
   if (!CATALOG_ASSET_VERSION) return url;
   return `${url}?v=${encodeURIComponent(CATALOG_ASSET_VERSION)}`;
 }

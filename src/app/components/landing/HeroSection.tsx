@@ -43,8 +43,8 @@ export function HeroSection() {
   const catalogUnavailable = !configured || error || (!loading && items.length === 0);
 
   // `items[0]` es el primer design por `sort_order`. Su `mockupUrl` ya es la
-  // URL ABSOLUTA del mockup (la capa de datos la resuelve con `catalogAsset`),
-  // así que aquí no se vuelve a pasar por `catalogAsset`.
+  // URL ABSOLUTA del mockup (la capa de datos la resuelve con `bucketAsset`),
+  // así que aquí no se vuelve a pasar por `bucketAsset`.
   const featured = catalogUnavailable ? undefined : items[0];
 
   // El esqueleto del visual solo se pinta mientras se consulta el catálogo:

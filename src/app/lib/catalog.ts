@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { catalogAsset } from './catalogAssets';
+import { bucketAsset } from './catalogAssets';
 import type { Database } from '../types/supabase';
 
 /**
@@ -97,8 +97,10 @@ export function toCatalogItem(row: CatalogItemRowInput): CatalogItem {
     id: row.id,
     slug: row.slug,
     title: row.title,
-    artworkUrl: row.artwork_url ? catalogAsset(row.artwork_url) : null,
-    mockupUrl: catalogAsset(row.mockup_url),
+    // Las rutas de la base de datos son claves del bucket: se resuelven aquí
+    // y el resto de la web solo ve URLs absolutas.
+    artworkUrl: row.artwork_url ? bucketAsset(row.artwork_url) : null,
+    mockupUrl: bucketAsset(row.mockup_url),
     productId: row.product_id,
     designId: row.design_id,
     priceCents: row.price_cents,
