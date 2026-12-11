@@ -169,7 +169,7 @@ describe('ingest-navidad (CLI)', () => {
       for (const entry of manifest) {
         // Clave RELATIVA, no URL absoluta: el dominio del bucket se decide en
         // el despliegue (VITE_CATALOG_ASSET_BASE), no se congela aquí.
-        expect(entry.mockup_url).toMatch(/^[a-z-]+\/[a-z-]+\/navidad-\d+\.jpg$/);
+        expect(entry.mockup_url).toMatch(/^catalog\/[a-z-]+\/[a-z-]+\/navidad-\d+\.jpg$/);
         expect(entry.is_public).toBe(true);
       }
     });
@@ -195,14 +195,14 @@ describe('ingest-navidad (CLI)', () => {
       // Guardián de la regresión: si alguien reintroduce el dominio, falla.
       expect(entry.mockup_url).not.toMatch(/^https?:/);
       expect(entry.mockup_url).not.toContain('cyfcustom.site');
-      expect(entry.mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
+      expect(entry.mockup_url).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
       expect(entry.label).toBe('santa-claus');
 
       // El arte plano, cuando existe, se construye igual: clave relativa.
       expect(entry.artwork_url).toBeNull();
       if (entry.artwork_url !== null) {
         expect(entry.artwork_url).not.toMatch(/^https?:/);
-        expect(entry.artwork_url).toMatch(/^[a-z-]+\/[a-z-]+\/navidad-\d+\.png$/);
+        expect(entry.artwork_url).toMatch(/^art\/[a-z-]+\/[a-z-]+\/navidad-\d+\.png$/);
       }
     });
   });
@@ -226,7 +226,7 @@ describe('ingest-navidad (CLI)', () => {
       // El PNG es arte plano, no un mockup: no genera una entrada propia.
       expect(manifest).toHaveLength(1);
       expect(manifest[0].slug).toBe('navidad-26389');
-      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('art/navidad/santa-claus/navidad-26389.png');
       expect(manifest[0].artwork_url).not.toMatch(/^https?:/);
     });
   });
@@ -307,6 +307,7 @@ describe('ingest-navidad (CLI)', () => {
       await mkdir(binDir, { recursive: true });
       await mkdir(srcDir, { recursive: true });
       await writeFile(path.join(srcDir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido');
+      await writeFile(path.join(srcDir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-plano');
 
       const mapeoPath = await writeMapping(dir, ['navidad-26389']);
       const argvLog = path.join(dir, 'argv.log');
@@ -337,21 +338,21 @@ describe('ingest-navidad (CLI)', () => {
       // Regresión: sin `--remote`, wrangler 4 escribe en el store local
       // (.wrangler/state/v3/r2/) y sale con codigo 0 sin subir nada a la nube.
       expect(argv).toContain('--remote');
-      // Y el resto del comando se mantiene como estaba. La clave del objeto
-      // en R2 sigue la convención: `catalog/<catálogo>/<etiqueta>/<slug>.<ext>`
-      // dentro del bucket. El manifiesto guarda la clave RELATIVA a `catalog/`.
+      // Cada fichero va a su raíz: catalog/ es de las fotos de venta y art/
+      // del arte plano.
       expect(argv.slice(0, 4)).toEqual([
         'r2',
         'object',
         'put',
         'cyf-catalog/catalog/navidad/santa-claus/navidad-26389.jpg',
       ]);
+      expect(argv).toContain('cyf-catalog/art/navidad/santa-claus/navidad-26389.png');
       expect(argv).toContain('--cache-control');
       expect(argv).toContain('public, max-age=31536000, immutable');
 
-      // El manifiesto guarda la clave relativa, no la ruta de R2 ni una URL.
+      // El manifiesto guarda la clave del bucket (relativa a su raíz), no una URL.
       const manifest = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
-      expect(manifest[0].mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
+      expect(manifest[0].mockup_url).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
     });
   });
 
@@ -384,7 +385,7 @@ describe('ingest-navidad (CLI)', () => {
 
       const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
       expect(manifest).toHaveLength(1);
-      expect(manifest[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
+      expect(manifest[0].artwork_url).toBe('art/navidad/santa-claus/navidad-26389.png');
     });
   });
 
@@ -403,7 +404,7 @@ describe('ingest-navidad (CLI)', () => {
             title: 'Grinch con vestido',
             category: 'otros',
             tags: ['grinch', 'vestido'],
-            mockup_url: 'navidad/santa-claus/navidad-26389.jpg',
+            mockup_url: 'catalog/navidad/santa-claus/navidad-26389.jpg',
             artwork_url: null,
           },
         ]),
@@ -482,20 +483,20 @@ describe('mergeEnrichment', () => {
         {
           slug: 'navidad-26389',
           title: 'navidad-26389',
-          mockup_url: 'navidad/santa-claus/navidad-26389.jpg',
-          artwork_url: 'navidad/santa-claus/navidad-26389.png',
+          mockup_url: 'catalog/navidad/santa-claus/navidad-26389.jpg',
+          artwork_url: 'art/navidad/santa-claus/navidad-26389.png',
         },
       ],
       [
         {
           slug: 'navidad-26389',
           title: 'Grinch con vestido',
-          mockup_url: 'navidad/santa-claus/ANTIGUO.jpg',
+          mockup_url: 'catalog/navidad/santa-claus/ANTIGUO.jpg',
           artwork_url: null,
         },
       ],
     );
-    expect(merged[0].mockup_url).toBe('navidad/santa-claus/navidad-26389.jpg');
-    expect(merged[0].artwork_url).toBe('navidad/santa-claus/navidad-26389.png');
+    expect(merged[0].mockup_url).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
+    expect(merged[0].artwork_url).toBe('art/navidad/santa-claus/navidad-26389.png');
   });
 });

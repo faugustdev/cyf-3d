@@ -20,14 +20,18 @@
  * admite sufijos con palabras (`26389 editables.png` produce otro slug y se
  * queda sin emparejar).
  *
- * Las claves del bucket siguen la convención del proyecto:
+ * ¡OJO!: el estudio sube las imágenes a mano. Este script NO se ejecuta con
+ * subidas —ni con `--limpiar-obsoletos`, que borra— sin que el usuario lo pida
+ * expresamente. Su uso normal es `--dry-run`, que solo reescribe el manifiesto.
  *
- *   catalog/<catálogo>/<etiqueta>/<slug>.jpg      mockup de venta
- *   catalog/<catálogo>/<etiqueta>/<slug>.png      arte plano imprimible
+ * Las claves del bucket siguen la convención del proyecto (ver
+ * `scripts/lib/catalog-layout.mjs`):
  *
- * El mockup y el arte plano van en la MISMA carpeta, uno junto al otro: el
- * estudio sube los dos ficheros del design a la carpeta de su etiqueta y ya
- * está, sin crear subcarpetas. La extensión dice cuál es cuál.
+ *   catalog/<catálogo>/<etiqueta>/<slug>.jpg      foto de venta
+ *   art/<catálogo>/<etiqueta>/<slug>.png          arte plano imprimible
+ *
+ * Dos raíces con la misma carpeta de etiqueta: la raíz dice el tipo de
+ * fichero (una foto de venta puede ser PNG) y la carpeta es la etiqueta.
  *
  * La etiqueta sale del fichero de mapeo (`--mapeo`, por defecto
  * `catalog-etiquetas.navidad.json`): un design por carpeta. El nombre de la
@@ -44,10 +48,11 @@
  * tiempo del proceso. El temporal vive fuera del repo y se borra al
  * terminar, así que no hay forma de commitear imágenes por accidente.
  *
- * El manifiesto guarda CLAVES RELATIVAS (`na/<slug>.<ext>`), no URLs
- * absolutas: el dominio del bucket todavía no existe y se decide en el
- * despliegue con VITE_CATALOG_ASSET_BASE. La app las resuelve con
- * catalogAsset(path) -> `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
+ * El manifiesto guarda CLAVES del bucket relativas a su raíz
+ * (`catalog/navidad/<etiqueta>/<slug>.jpg`, `art/navidad/<etiqueta>/<slug>.png`),
+ * no URLs absolutas: el dominio se decide en el despliegue con
+ * VITE_CATALOG_ASSET_BASE. La app las resuelve con bucketAsset(key) ->
+ * `${VITE_CATALOG_ASSET_BASE}/${key}`.
  *
  * La ingesta NO es la fuente de verdad del título ni de la taxonomía: eso lo
  * escribió el enriquecimiento con IA. Reejecutar la ingesta conserva el
@@ -62,14 +67,12 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { designSlug } from './lib/catalog-layout.mjs';
+import { ART_ROOT, CATALOG_ROOT, buildCatalogKey, designSlug } from './lib/catalog-layout.mjs';
 
 const execFileAsync = promisify(execFile);
 
 const DEFAULT_BUCKET = 'cyf-catalog';
 const DEFAULT_MANIFEST_PATH = 'catalog-items.navidad.json';
-// Prefijos de clave DENTRO del bucket R2 (no son rutas de URL).
-const CATALOG_PREFIX = 'catalog';
 const DEFAULT_MAPPING_PATH = 'catalog-etiquetas.navidad.json';
 const DEFAULT_LABELS_PATH = 'catalog-labels.navidad.json';
 const DEFAULT_CATALOG = 'navidad';
@@ -347,26 +350,29 @@ async function main() {
       const slug = designSlug(catalog, item.file);
       const ext = path.extname(item.file).toLowerCase();
       const label = labels.get(slug) ?? 'sin-etiqueta';
-      // Clave del objeto en R2: catalog/<catálogo>/<etiqueta>/<slug>.<ext>.
-      // El manifiesto guarda la clave RELATIVA a `catalog/`: el dominio del
-      // bucket aún no existe y se decide en Vercel con
-      // VITE_CATALOG_ASSET_BASE. La app resuelve con catalogAsset(path) ->
-      // `${VITE_CATALOG_ASSET_BASE}/catalog/${path}`.
-      const key = `${CATALOG_PREFIX}/${catalog}/${label}/${slug}${ext}`;
-      // La clave RELATIVA a `catalog/`: incluye el catálogo, porque la app
-      // resuelve con catalogAsset(path) -> `<base>/catalog/<path>`.
-      const assetKey = `${catalog}/${label}/${slug}${ext}`;
+      // Cada fichero va a su raíz: la foto de venta a catalog/ y el arte
+      // plano a art/, los dos en la carpeta de su etiqueta. El manifiesto
+      // guarda la clave del bucket tal cual (relativa a la raíz): el dominio
+      // se decide en el despliegue con VITE_CATALOG_ASSET_BASE.
+      const mockupKey = buildCatalogKey({
+        root: CATALOG_ROOT,
+        catalog,
+        label,
+        filename: `${slug}${ext}`,
+      });
       const artwork = artworkBySlug.get(slug);
+      // El arte plano se llama como su foto (misma base, otra extensión).
+      const artworkKey = artwork
+        ? buildCatalogKey({ root: ART_ROOT, catalog, label, filename: `${slug}.png` })
+        : null;
       entries.push({
         slug,
         title: slug,
         label,
-        mockup_key: key,
-        mockup_url: assetKey,
-        // El arte plano va PLANO, junto al mockup: el estudio sube los dos
-        // ficheros del design a la misma carpeta y ya está.
-        artwork_url: artwork ? `${catalog}/${label}/${slug}.png` : null,
-        artwork_key: artwork ? `${CATALOG_PREFIX}/${catalog}/${label}/${slug}.png` : null,
+        mockup_key: mockupKey,
+        mockup_url: mockupKey,
+        artwork_url: artworkKey,
+        artwork_key: artworkKey,
         product_id: null,
         design_id: null,
         price_cents: null,
@@ -497,7 +503,7 @@ async function main() {
     await writeFile(
       args.labelsPath,
       JSON.stringify(
-        { generated_at: new Date().toISOString(), prefix: `${CATALOG_PREFIX}/`, count: entries.length, tree, legacy: [] },
+        { generated_at: new Date().toISOString(), roots: [`${CATALOG_ROOT}/`, `${ART_ROOT}/`], count: entries.length, tree, legacy: [] },
         null,
         2,
       ) + '\n',
