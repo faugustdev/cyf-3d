@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  ARTWORK_SUBDIR,
+  ART_ROOT,
+  CATALOG_ROOT,
   baseName,
   buildCatalogKey,
   designIdFromFilename,
@@ -8,6 +9,7 @@ import {
   extensionOf,
   groupListingByEtiqueta,
   legacyKeys,
+  listingWarnings,
   parseCatalogKey,
   slugifyLabel,
 } from '../lib/catalog-layout.mjs';
@@ -15,72 +17,67 @@ import {
 /**
  * La convención de claves del catálogo en R2:
  *
- *   catalog/<catálogo>/<etiqueta>/<archivo>.jpg   mockup de venta
- *   catalog/<catálogo>/<etiqueta>/<archivo>.png   arte plano imprimible
+ *   catalog/<catálogo>/<etiqueta>/<fichero>   foto de venta (mockup)
+ *   art/<catálogo>/<etiqueta>/<fichero>       arte plano imprimible
  *
- * El mockup y el arte plano van en la MISMA carpeta: el estudio sube los dos
- * ficheros del design a la carpeta de su etiqueta y ya está.
- *
+ * La carpeta es la etiqueta, la raíz dice el tipo de fichero (no la extensión:
+ * una foto de venta puede ser PNG) y el emparejamiento es por el id del design.
  * De ella depende que la web lea las etiquetas del bucket sin que nadie las
  * escriba a mano, así que el parser es lo primero que hay que tener probado.
  */
 describe('parseCatalogKey', () => {
-  it('descompone un mockup', () => {
-    const parsed = parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.jpg');
-
-    expect(parsed).toEqual({
+  it('descompone una foto de venta', () => {
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.jpg')).toEqual({
+      root: CATALOG_ROOT,
       catalog: 'navidad',
       label: 'santa-claus',
       kind: 'mockup',
       slug: 'navidad-26389',
       filename: 'navidad-26389.jpg',
       key: 'catalog/navidad/santa-claus/navidad-26389.jpg',
-      inSubfolder: false,
     });
   });
 
-  it('descompone un arte plano que va junto al mockup', () => {
-    const parsed = parseCatalogKey('catalog/navidad/santa-claus/navidad-26429.png');
+  it('descompone un arte plano', () => {
+    const parsed = parseCatalogKey('art/navidad/santa-claus/navidad-26389.png');
 
-    expect(parsed?.kind).toBe('artwork');
-    expect(parsed?.label).toBe('santa-claus');
-    expect(parsed?.slug).toBe('navidad-26429');
-    expect(parsed?.inSubfolder).toBe(false);
-  });
-
-  it('entiende el arte plano de la subcarpeta art de la primera vez', () => {
-    const parsed = parseCatalogKey(`catalog/navidad/santa-claus/${ARTWORK_SUBDIR}/navidad-26389.png`);
-
+    expect(parsed?.root).toBe(ART_ROOT);
     expect(parsed?.kind).toBe('artwork');
     expect(parsed?.label).toBe('santa-claus');
     expect(parsed?.slug).toBe('navidad-26389');
-    expect(parsed?.inSubfolder).toBe(true);
   });
 
-  it('empareja mockup y arte plano aunque no se llamen igual', () => {
-    // Así llegan del estudio: la foto se llama photo_..._26389.jpg y el arte
-    // plano 26389.png. Son el mismo design.
-    const mockup = parseCatalogKey('catalog/navidad/santa-claus/photo_2026-10-05_06-33-34_26389.jpg');
-    const artwork = parseCatalogKey('catalog/navidad/santa-claus/26389.png');
-
-    expect(mockup?.slug).toBe('navidad-26389');
-    expect(artwork?.slug).toBe('navidad-26389');
+  it('la raíz decide el tipo de fichero, no la extensión', () => {
+    // Una foto de venta puede ser un PNG: en catalog/ es una foto de venta.
+    expect(parseCatalogKey('catalog/navidad/santa-claus/navidad-26389.png')?.kind).toBe('mockup');
+    // Y un JPG en art/ es arte plano.
+    expect(parseCatalogKey('art/navidad/santa-claus/navidad-26389.jpg')?.kind).toBe('artwork');
   });
 
-  it('ignora las claves de la generación anterior', () => {
-    // Las que hay que mover: no siguen la convención.
+  it('da el mismo slug a la foto y al arte aunque no se llamen igual', () => {
+    // Así los entrega el estudio: la foto photo_…_26389.jpg y el arte 26389.png.
+    expect(
+      parseCatalogKey('catalog/navidad/santa-claus/photo_2026-10-05_06-33-34_26389.jpg')?.slug,
+    ).toBe('navidad-26389');
+    expect(parseCatalogKey('art/navidad/santa-claus/26389.png')?.slug).toBe('navidad-26389');
+  });
+
+  it('ignora las claves que no siguen la convención', () => {
+    // Las generaciones anteriores.
     expect(parseCatalogKey('catalog/na/navidad-26389.jpg')).toBeNull();
     expect(parseCatalogKey('catalog/art/navidad-26389.png')).toBeNull();
-  });
-
-  it('ignora lo que no es del catálogo', () => {
-    expect(parseCatalogKey('public/campaign/hero.jpg')).toBeNull();
+    // El arte en una subcarpeta art/ dentro de la etiqueta ya no es la forma
+    // canónica.
+    expect(parseCatalogKey('catalog/navidad/santa-claus/art/navidad-26389.png')).toBeNull();
     expect(parseCatalogKey('catalog/navidad/santa-claus')).toBeNull();
+    expect(parseCatalogKey('public/campaign/hero.jpg')).toBeNull();
     expect(parseCatalogKey('')).toBeNull();
   });
 
-  it('ignora las extensiones que no son de un asset del catálogo', () => {
-    expect(parseCatalogKey('catalog/navidad/santa-claus/informe.pdf')).toBeNull();
+  it('tolera la barra inicial', () => {
+    expect(parseCatalogKey('/catalog/navidad/santa-claus/navidad-26389.jpg')?.key).toBe(
+      'catalog/navidad/santa-claus/navidad-26389.jpg',
+    );
   });
 });
 
@@ -109,78 +106,103 @@ describe('designSlug', () => {
 });
 
 describe('buildCatalogKey', () => {
-  it('construye las dos claves de un design en la misma carpeta', () => {
+  it('construye las dos claves de un design, cada una en su raíz', () => {
     const mockup = buildCatalogKey({
+      root: CATALOG_ROOT,
       catalog: 'navidad',
       label: 'santa-claus',
-      kind: 'mockup',
       filename: 'navidad-26389.jpg',
     });
     const artwork = buildCatalogKey({
+      root: ART_ROOT,
       catalog: 'navidad',
       label: 'santa-claus',
-      kind: 'artwork',
-      filename: 'navidad-26429.png',
+      filename: 'navidad-26389.png',
     });
 
     expect(mockup).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
-    expect(artwork).toBe('catalog/navidad/santa-claus/navidad-26429.png');
+    expect(artwork).toBe('art/navidad/santa-claus/navidad-26389.png');
+  });
+
+  it('rechaza una raíz que no es del catálogo', () => {
+    expect(() =>
+      buildCatalogKey({ root: 'photos', catalog: 'navidad', label: 'santa-claus', filename: 'x.jpg' }),
+    ).toThrow(/Raíz desconocida/);
   });
 
   it('la clave construida vuelve al mismo sitio al analizarla', () => {
     const key = buildCatalogKey({
+      root: ART_ROOT,
       catalog: 'navidad',
       label: 'santa-claus',
-      kind: 'artwork',
       filename: 'navidad-26389.png',
     });
 
-    expect(parseCatalogKey(key)?.slug).toBe('navidad-26389');
+    expect(parseCatalogKey(key)).toMatchObject({ kind: 'artwork', slug: 'navidad-26389' });
   });
 });
 
 describe('groupListingByEtiqueta', () => {
-  it('agrupa por etiqueta y empareja mockup con arte plano', () => {
+  it('empareja la foto con su arte aunque estén en raíces distintas', () => {
     const grouped = groupListingByEtiqueta([
       { key: 'catalog/navidad/santa-claus/navidad-26389.jpg' },
-      { key: 'catalog/navidad/santa-claus/navidad-26389.png' },
+      { key: 'art/navidad/santa-claus/navidad-26389.png' },
       { key: 'catalog/navidad/reno/navidad-26400.jpg' },
     ]);
 
-    expect(grouped).toHaveLength(2);
-    expect(grouped[0]).toEqual({
-      catalog: 'navidad',
-      label: 'santa-claus',
-      slug: 'navidad-26389',
-      mockupKey: 'catalog/navidad/santa-claus/navidad-26389.jpg',
-      artworkKey: 'catalog/navidad/santa-claus/navidad-26389.png',
-    });
-    // Un design sin arte plano sigue en el listado, con artworkKey null.
-    expect(grouped[1].artworkKey).toBeNull();
+    expect(grouped).toEqual([
+      {
+        catalog: 'navidad',
+        label: 'santa-claus',
+        slug: 'navidad-26389',
+        mockupKey: 'catalog/navidad/santa-claus/navidad-26389.jpg',
+        artworkKey: 'art/navidad/santa-claus/navidad-26389.png',
+      },
+      {
+        catalog: 'navidad',
+        label: 'reno',
+        slug: 'navidad-26400',
+        mockupKey: 'catalog/navidad/reno/navidad-26400.jpg',
+        artworkKey: null,
+      },
+    ]);
   });
 
-  it('empareja aunque el arte plano tenga otro nombre', () => {
+  it('cuando hay dos fotos del mismo design, gana la que es foto de venta', () => {
+    // Es el caso del arte plano que quedó subido en la raíz de las fotos: el
+    // PNG no desplaza a la JPG.
+    const grouped = groupListingByEtiqueta([
+      { key: 'catalog/navidad/star-wars/navidad-26429.png' },
+      { key: 'catalog/navidad/star-wars/navidad-26429.jpg' },
+    ]);
+
+    expect(grouped).toHaveLength(1);
+    expect(grouped[0].mockupKey).toBe('catalog/navidad/star-wars/navidad-26429.jpg');
+    expect(grouped[0].artworkKey).toBeNull();
+  });
+
+  it('empareja aunque el arte tenga otro nombre que su foto', () => {
     const grouped = groupListingByEtiqueta([
       { key: 'catalog/navidad/santa-claus/photo_2026-10-05_06-33-34_26389.jpg' },
-      { key: 'catalog/navidad/santa-claus/26389.png' },
+      { key: 'art/navidad/santa-claus/26389.png' },
     ]);
 
     expect(grouped).toHaveLength(1);
     expect(grouped[0].mockupKey).toBe(
       'catalog/navidad/santa-claus/photo_2026-10-05_06-33-34_26389.jpg',
     );
-    expect(grouped[0].artworkKey).toBe('catalog/navidad/santa-claus/26389.png');
+    expect(grouped[0].artworkKey).toBe('art/navidad/santa-claus/26389.png');
   });
 
-  it('si el arte está en los dos sitios, gana el que va plano', () => {
+  it('la etiqueta es la carpeta de la foto, aunque el arte esté en otra', () => {
     const grouped = groupListingByEtiqueta([
       { key: 'catalog/navidad/santa-claus/navidad-26389.jpg' },
-      { key: `catalog/navidad/santa-claus/${ARTWORK_SUBDIR}/navidad-26389.png` },
-      { key: 'catalog/navidad/santa-claus/navidad-26389.png' },
+      { key: 'art/navidad/grinch/navidad-26389.png' },
     ]);
 
     expect(grouped).toHaveLength(1);
-    expect(grouped[0].artworkKey).toBe('catalog/navidad/santa-claus/navidad-26389.png');
+    expect(grouped[0].label).toBe('santa-claus');
+    expect(grouped[0].artworkKey).toBe('art/navidad/grinch/navidad-26389.png');
   });
 
   it('descarta las claves que no siguen la convención', () => {
@@ -193,11 +215,72 @@ describe('groupListingByEtiqueta', () => {
   });
 });
 
+describe('listingWarnings', () => {
+  it('avisa de un arte sin foto', () => {
+    expect(listingWarnings([{ key: 'art/navidad/santa-claus/navidad-26389.png' }])).toEqual([
+      {
+        code: 'arte-sin-foto',
+        key: 'art/navidad/santa-claus/navidad-26389.png',
+        slug: 'navidad-26389',
+      },
+    ]);
+  });
+
+  it('avisa de dos fotos del mismo design', () => {
+    const avisos = listingWarnings([
+      { key: 'catalog/navidad/star-wars/navidad-26429.jpg' },
+      { key: 'catalog/navidad/star-wars/navidad-26429.png' },
+    ]);
+
+    expect(avisos.map((a) => a.code)).toEqual(['doble-foto', 'doble-foto']);
+  });
+
+  it('avisa cuando el arte no tiene el mismo nombre que su foto', () => {
+    const avisos = listingWarnings([
+      { key: 'catalog/navidad/santa-claus/photo_2026-10-05_06-33-34_26389.jpg' },
+      { key: 'art/navidad/santa-claus/26389.png' },
+    ]);
+
+    expect(avisos).toEqual([
+      {
+        code: 'nombre-distinto',
+        key: 'art/navidad/santa-claus/26389.png',
+        slug: 'navidad-26389',
+      },
+    ]);
+  });
+
+  it('avisa cuando el arte está en otra carpeta de etiqueta que su foto', () => {
+    const avisos = listingWarnings([
+      { key: 'catalog/navidad/santa-claus/navidad-26389.jpg' },
+      { key: 'art/navidad/grinch/navidad-26389.png' },
+    ]);
+
+    expect(avisos).toEqual([
+      {
+        code: 'etiqueta-distinta',
+        key: 'art/navidad/grinch/navidad-26389.png',
+        slug: 'navidad-26389',
+      },
+    ]);
+  });
+
+  it('no avisa cuando todo cuadra', () => {
+    expect(
+      listingWarnings([
+        { key: 'catalog/navidad/santa-claus/navidad-26389.jpg' },
+        { key: 'art/navidad/santa-claus/navidad-26389.png' },
+      ]),
+    ).toEqual([]);
+  });
+});
+
 describe('legacyKeys', () => {
   it('lista lo que falta por mover', () => {
     const legacy = legacyKeys([
       { key: 'catalog/na/navidad-26389.jpg' },
       { key: 'catalog/navidad/santa-claus/navidad-26400.jpg' },
+      { key: 'art/navidad/santa-claus/navidad-26400.png' },
     ]);
 
     expect(legacy).toEqual(['catalog/na/navidad-26389.jpg']);

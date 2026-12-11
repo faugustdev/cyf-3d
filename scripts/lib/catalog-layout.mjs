@@ -1,48 +1,49 @@
 /**
  * Estructura de claves del catálogo en Cloudflare R2.
  *
- * La convención es la que el estudio usa al subir las imágenes a mano:
+ * El bucket tiene dos raíces, con la MISMA carpeta de etiqueta en las dos:
  *
- *   catalog/<catálogo>/<etiqueta>/<archivo>     mockup de venta (.jpg)
- *   catalog/<catálogo>/<etiqueta>/<archivo>     arte plano imprimible (.png)
+ *   catalog/<catálogo>/<etiqueta>/<fichero>   foto de venta (el mockup)
+ *   art/<catálogo>/<etiqueta>/<fichero>       arte plano imprimible
  *
  * Ejemplo real: `catalog/navidad/santa-claus/navidad-26389.jpg` (la foto de
- * venta) y `catalog/navidad/santa-claus/navidad-26429.png` (el arte plano).
+ * venta) y `art/navidad/santa-claus/navidad-26389.png` (el arte plano).
  *
- * Lo importante: **el mockup y el arte plano van en la MISMA carpeta**, uno
- * junto al otro. El estudio sube los dos ficheros del design a la carpeta de su
- * etiqueta y ya está: no hay que crear subcarpetas ni saber cuántas hay. El
- * nombre del directorio ES la etiqueta que ve el visitante, y la extensión
- * del archivo dice si es foto de venta (.jpg) o arte plano (.png).
+ * Lo importante:
  *
- * El mockup y el arte comparten el design, no el nombre: los empareja el id
- * final del archivo (`photo_2026-10-05_06-33-34_26389.jpg` y `26389.png` son
- * el mismo design). Por eso el slug se deriva del id y no del nombre base.
+ * - **La carpeta es la etiqueta.** El nombre del directorio ES la etiqueta que
+ *   ve el visitante en la web, y es el mismo en las dos raíces: por eso la
+ *   carpeta del arte se llama igual que la de las fotos.
+ * - **La raíz dice el tipo de fichero, no la extensión.** Lo que está en
+ *   `catalog/` es una foto de venta; lo que está en `art/` es arte plano. Una
+ *   foto de venta puede ser un PNG sin que nada se rompa.
+ * - **El emparejamiento es por design, no por nombre exacto.** El estudio no
+ *   tiene un slug estable y nombra los ficheros como puede: `photo_…_26389.jpg`
+ *   y `26389.png` son el mismo design porque acaban en el mismo id.
  *
- * La subcarpeta `art/` (que usó la primera generación) se sigue entendiendo,
- * pero ya no es la forma canónica: si un design tiene el arte en las dos
- * sitios, gana el que está plano.
+ * El estudio sube todo a mano (nadie escribe en el bucket por código) y el
+ * sistema solo lee. Las claves que no siguen la convención —las de las
+ * generaciones anteriores (`catalog/na/…`, `catalog/art/…`) o el arte en una
+ * subcarpeta `art/` dentro de la etiqueta— las ignora el parser a propósito:
+ * `legacyKeys()` las devuelve para que se sepa qué queda por mover.
  *
- * Las claves viejas (`catalog/na/...` y `catalog/art/...`) NO siguen la
- * convención y el parser las ignora a propósito: son las que hay que mover.
+ * Este fichero es el único sitio que conoce la convención: lo usan la ingesta,
+ * el sincronizador y el Worker `cyf-r2-labels`.
  */
 
-/** Prefijo de la clave dentro del bucket. */
-export const CATALOG_PREFIX = 'catalog';
+/** Raíz del bucket con las fotos de venta (los mockups). */
+export const CATALOG_ROOT = 'catalog';
+
+/** Raíz del bucket con el arte plano imprimible. */
+export const ART_ROOT = 'art';
 
 /**
- * Subcarpeta del arte plano dentro de la carpeta de la etiqueta.
+ * Extensiones de foto de venta.
  *
- * Ya no se usa: el arte va plano, junto al mockup. Se conserva para
- * entender (y tolerar) lo que ya está subido.
+ * La raíz es la que dice el tipo de fichero; esto solo sirve para elegir
+ * cuando en `catalog/` hay dos ficheros del mismo design.
  */
-export const ARTWORK_SUBDIR = 'art';
-
-/** Extensiones del mockup de venta. */
-const MOCKUP_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp', '.avif']);
-
-/** Extensiones del arte plano (PNG con transparencia). */
-const ARTWORK_EXTENSIONS = new Set(['.png']);
+const PHOTO_EXTENSIONS = new Set(['.jpg', '.jpeg', '.webp', '.avif']);
 
 /**
  * Normaliza un nombre de etiqueta para usarlo como carpeta y como etiqueta
@@ -63,7 +64,7 @@ export function slugifyLabel(label) {
 }
 
 /**
- * Quita la extensión y deja el nombre base del archivo.
+ * Quita la extensión y deja el nombre base del fichero.
  *
  * @param {string} filename
  * @returns {string}
@@ -84,7 +85,7 @@ export function extensionOf(filename) {
 }
 
 /**
- * Id del design a partir del nombre del archivo.
+ * Id del design a partir del nombre del fichero.
  *
  * El estudio nombra los mockups `photo_2026-10-05_06-33-34_26389.jpg` y el
  * arte plano `26389.png`: los dos acaban en el mismo número, que es el id
@@ -103,10 +104,11 @@ export function designIdFromFilename(filename) {
  * Slug del design: `<catálogo>-<id>`.
  *
  * Es el identificador que usa `catalog_items.slug`, así que sale del mismo
- * catálogo que el directorio donde vive el design.
+ * catálogo que el directorio donde vive el design. Si el nombre no acaba en
+ * número, se usa el nombre normalizado.
  *
  * @param {string} catalog Nombre del catálogo (`navidad`).
- * @param {string} filename Nombre del archivo (mockup o arte plano).
+ * @param {string} filename Nombre del fichero (foto de venta o arte plano).
  * @returns {string}
  */
 export function designSlug(catalog, filename) {
@@ -119,62 +121,64 @@ export function designSlug(catalog, filename) {
 /**
  * Analiza una clave de R2 y devuelve su descomposición.
  *
+ * Solo la forma canónica: `<raíz>/<catálogo>/<etiqueta>/<fichero>`.
+ *
  * @param {string} key Clave relativa dentro del bucket (sin el dominio).
- * @returns {{catalog: string, label: string, kind: 'mockup'|'artwork', slug: string, filename: string, key: string, inSubfolder: boolean} | null}
+ * @returns {{root: string, catalog: string, label: string, kind: 'mockup'|'artwork', slug: string, filename: string, key: string} | null}
  *   `null` si la clave no sigue la convención (o es de otra generación).
  */
 export function parseCatalogKey(key) {
   const raw = String(key ?? '').replace(/^\/+/, '');
   const parts = raw.split('/').filter(Boolean);
-  if (parts.length < 3) return null;
-  if (parts[0] !== CATALOG_PREFIX) return null;
+  if (parts.length !== 4) return null;
 
-  // parts = ['catalog', <catálogo>, <etiqueta>, ...resto]
-  const [, catalog, label, ...rest] = parts;
+  const [root, catalog, label, filename] = parts;
+  if (root !== CATALOG_ROOT && root !== ART_ROOT) return null;
 
-  // Forma canónica: el archivo va plano en la carpeta de la etiqueta.
-  // Forma heredada: el arte plano iba en una subcarpeta `art/`.
-  let filename;
-  let inSubfolder = false;
-  if (rest.length === 1) {
-    filename = rest[0];
-  } else if (rest.length === 2 && rest[0] === ARTWORK_SUBDIR) {
-    filename = rest[1];
-    inSubfolder = true;
-  } else {
-    return null;
-  }
-  if (!filename) return null;
-
-  // La extensión dice qué es: la foto de venta es .jpg, el arte plano .png.
-  const ext = extensionOf(filename);
-  let kind;
-  if (ARTWORK_EXTENSIONS.has(ext)) kind = 'artwork';
-  else if (MOCKUP_EXTENSIONS.has(ext)) kind = 'mockup';
-  else return null;
-
+  // La raíz dice el tipo de fichero: la extensión no importa.
   return {
+    root,
     catalog,
     label,
-    kind,
+    kind: root === ART_ROOT ? 'artwork' : 'mockup',
     slug: designSlug(catalog, filename),
     filename,
     key: raw,
-    inSubfolder,
   };
 }
 
 /**
  * Construye la clave de un asset a partir de sus partes.
  *
- * El arte plano va plano, junto al mockup: una sola carpeta por etiqueta.
- *
- * @param {{catalog: string, label: string, kind: 'mockup'|'artwork', filename: string}} parts
+ * @param {{root: string, catalog: string, label: string, filename: string}} parts
  * @returns {string}
  */
-export function buildCatalogKey({ catalog, label, kind, filename }) {
-  void kind;
-  return `${CATALOG_PREFIX}/${catalog}/${label}/${filename}`;
+export function buildCatalogKey({ root, catalog, label, filename }) {
+  if (root !== CATALOG_ROOT && root !== ART_ROOT) {
+    throw new Error(`Raíz desconocida "${root}": debe ser "${CATALOG_ROOT}" o "${ART_ROOT}".`);
+  }
+  return `${root}/${catalog}/${label}/${filename}`;
+}
+
+/**
+ * Elige la foto de venta cuando en `catalog/` hay dos ficheros del mismo
+ * design.
+ *
+ * Gana la foto (jpg/jpeg/webp/avif): es el caso del arte plano que quedó
+ * subido en la raíz de las fotos, que no debe desplazar a la JPG. Si las dos
+ * son fotos (o ninguna), gana la primera en orden alfabético, para que el
+ * resultado no dependa del orden del listado.
+ *
+ * @param {string | null} actual
+ * @param {string} candidato
+ * @returns {string}
+ */
+function elegirFotoDeVenta(actual, candidato) {
+  if (!actual) return candidato;
+  const actualEsFoto = PHOTO_EXTENSIONS.has(extensionOf(actual));
+  const candidatoEsFoto = PHOTO_EXTENSIONS.has(extensionOf(candidato));
+  if (actualEsFoto !== candidatoEsFoto) return actualEsFoto ? actual : candidato;
+  return actual < candidato ? actual : candidato;
 }
 
 /**
@@ -185,7 +189,9 @@ export function buildCatalogKey({ catalog, label, kind, filename }) {
  *
  *   [{ catalog, label, slug, mockupKey, artworkKey }]
  *
- * Un design sin arte plano sigue apareciendo: `artworkKey` es `null`.
+ * La foto y el arte se emparejan por design (`<catálogo>/<slug>`), cruzando
+ * las dos raíces. **La etiqueta manda la foto**: es la que se ve en la card.
+ * Un design sin arte plano sigue apareciendo, con `artworkKey: null`.
  *
  * @param {{key: string}[]} objects Objetos del bucket (como los devuelve list()).
  * @returns {{catalog: string, label: string, slug: string, mockupKey: string, artworkKey: string | null}[]}
@@ -197,7 +203,7 @@ export function groupListingByEtiqueta(objects) {
   for (const object of objects ?? []) {
     const parsed = parseCatalogKey(object?.key);
     if (!parsed) continue;
-    const id = `${parsed.catalog}/${parsed.label}/${parsed.slug}`;
+    const id = `${parsed.catalog}/${parsed.slug}`;
     const entry = bySlug.get(id) ?? {
       catalog: parsed.catalog,
       label: parsed.label,
@@ -206,10 +212,10 @@ export function groupListingByEtiqueta(objects) {
       artworkKey: null,
     };
     if (parsed.kind === 'artwork') {
-      // Si el arte está en los dos sitios, gana el plano (el canónico).
-      if (!entry.artworkKey || !parsed.inSubfolder) entry.artworkKey = parsed.key;
+      entry.artworkKey = parsed.key;
     } else {
-      entry.mockupKey = parsed.key;
+      entry.mockupKey = elegirFotoDeVenta(entry.mockupKey, parsed.key);
+      entry.label = parseCatalogKey(entry.mockupKey).label;
     }
     bySlug.set(id, entry);
   }
@@ -218,7 +224,60 @@ export function groupListingByEtiqueta(objects) {
 }
 
 /**
- * Cuenta las claves que NO siguen la convención nueva.
+ * Lo que no cuadra en el bucket.
+ *
+ * Son avisos, no errores: la web funciona igual. Los imprime el
+ * sincronizador para que el estudio vea qué corregir al subir.
+ *
+ *   - `arte-sin-foto`:      un arte plano cuyo design no tiene foto de venta.
+ *   - `doble-foto`:         dos ficheros del mismo design en la raíz de las fotos.
+ *   - `nombre-distinto`:    el arte y su foto se llaman distinto (emparejan por id).
+ *   - `etiqueta-distinta`:  el arte está en otra carpeta de etiqueta que su foto.
+ *
+ * @param {{key: string}[]} objects
+ * @returns {{code: 'arte-sin-foto'|'doble-foto'|'nombre-distinto'|'etiqueta-distinta', key: string, slug: string}[]}
+ */
+export function listingWarnings(objects) {
+  const avisos = [];
+  const parsedObjects = (objects ?? []).map((object) => parseCatalogKey(object?.key)).filter(Boolean);
+
+  // Una sola foto de venta por design: se cuentan antes de agrupar.
+  const fotosPorDesign = new Map();
+  for (const parsed of parsedObjects) {
+    if (parsed.kind !== 'mockup') continue;
+    const id = `${parsed.catalog}/${parsed.slug}`;
+    fotosPorDesign.set(id, [...(fotosPorDesign.get(id) ?? []), parsed]);
+  }
+  for (const fotos of fotosPorDesign.values()) {
+    if (fotos.length < 2) continue;
+    for (const foto of fotos) {
+      avisos.push({ code: 'doble-foto', key: foto.key, slug: foto.slug });
+    }
+  }
+
+  for (const entry of groupListingByEtiqueta(objects ?? [])) {
+    if (entry.artworkKey && !entry.mockupKey) {
+      avisos.push({ code: 'arte-sin-foto', key: entry.artworkKey, slug: entry.slug });
+      continue;
+    }
+    if (!entry.artworkKey) continue;
+    const foto = parseCatalogKey(entry.mockupKey);
+    const arte = parseCatalogKey(entry.artworkKey);
+    if (foto.label !== arte.label) {
+      avisos.push({ code: 'etiqueta-distinta', key: entry.artworkKey, slug: entry.slug });
+    }
+    // Se compara el nombre del fichero, sin la raíz: la foto y el arte viven
+    // en raíces distintas, así que las claves completas siempre son distintas.
+    if (baseName(foto.filename) !== baseName(arte.filename)) {
+      avisos.push({ code: 'nombre-distinto', key: entry.artworkKey, slug: entry.slug });
+    }
+  }
+
+  return avisos;
+}
+
+/**
+ * Cuenta las claves que NO siguen la convención.
  *
  * Sirve para saber qué queda por mover: son las de las generaciones
  * anteriores (`catalog/na/...`, `catalog/art/...`).
