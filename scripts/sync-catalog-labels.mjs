@@ -4,14 +4,15 @@
  *
  * Las etiquetas de la web son los nombres de las carpetas del bucket:
  *
- *   catalog/<catálogo>/<etiqueta>/<archivo>.jpg   mockup de venta
- *   catalog/<catálogo>/<etiqueta>/<archivo>.png   arte plano imprimible
+ *   catalog/<catálogo>/<etiqueta>/<fichero>   foto de venta
+ *   art/<catálogo>/<etiqueta>/<fichero>       arte plano imprimible
  *
- * El mockup y el arte plano van en la misma carpeta: el estudio sube los dos
- * ficheros del design a la carpeta de su etiqueta y ya está.
+ * Dos raíces con la misma carpeta de etiqueta: la raíz dice el tipo de
+ * fichero y la carpeta es la etiqueta.
  *
  * Este script lee el listado del bucket y actualiza `catalog_items` con la
- * etiqueta de cada diseño y con sus rutas. Nadie escribe las etiquetas a
+ * etiqueta de cada diseño y con sus claves, tal cual están en el bucket
+ * (relativas a la raíz: `catalog/…`, `art/…`). Nadie escribe las etiquetas a
  * mano: se leen de los nombres de los directorios.
  *
  * De dónde sale el listado:
@@ -25,50 +26,50 @@
  *   node scripts/sync-catalog-labels.mjs --url https://cyf-r2-labels.<sub>.workers.dev
  *   node scripts/sync-catalog-labels.mjs --from-r2 --dry-run
  *
+ * Solo lee el bucket: nunca sube, borra ni mueve nada. Lo único que escribe
+ * es `catalog_items` y el informe (`catalog-labels.navidad.json`).
+ *
  * Requiere SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY en el entorno.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHmac, createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
-import { groupListingByEtiqueta, legacyKeys } from './lib/catalog-layout.mjs';
+import {
+  ART_ROOT,
+  CATALOG_ROOT,
+  groupListingByEtiqueta,
+  legacyKeys,
+  listingWarnings,
+} from './lib/catalog-layout.mjs';
 
-const CATALOG_PREFIX = 'catalog';
+/** Las dos raíces del bucket: fotos de venta y arte plano. */
+const ROOTS = [`${CATALOG_ROOT}/`, `${ART_ROOT}/`];
+
 const DEFAULT_REPORT_PATH = 'catalog-labels.navidad.json';
-
-/**
- * Quita el prefijo `catalog/` de una clave: la base de datos guarda la ruta
- * RELATIVA a ese prefijo (el dominio lo pone `catalogAsset()`).
- *
- * @param {string} key
- * @returns {string}
- */
-export function toRelativeKey(key) {
-  const prefix = `${CATALOG_PREFIX}/`;
-  return key.startsWith(prefix) ? key.slice(prefix.length) : key;
-}
 
 /**
  * Normaliza la respuesta del Worker (o de un guardado en disco) al listado
  * plano de claves.
  *
  * Acepta tres formas: el JSON del Worker ({ tree, legacy }), un array de
- * objetos con `key`, o un array de cadenas.
+ * claves u objetos con `key`, y el manifiesto (entradas con
+ * `mockup_url`/`artwork_url`). En todas, una clave es la del bucket tal cual:
+ * no se le antepone nada.
  *
  * @param {unknown} payload
  * @returns {{key: string}[]}
  */
 export function normalizeListing(payload) {
   if (Array.isArray(payload)) {
-    // Tres formas en un array: claves sueltas, objetos con `key` (el listado
-    // del bucket) y entradas del manifiesto (con `mockup_url`/`artwork_url`).
-    // Una entrada del manifiesto aporta dos claves: la del mockup y la del
-    // arte plano, que van en carpetas distintas.
     return payload.flatMap((item) => {
       if (typeof item === 'string') return [{ key: item }];
       if (item?.mockup_url) {
+        // Una entrada del manifiesto aporta dos claves: la de la foto de
+        // venta y la del arte plano, cada una en su raíz.
         return [
-          { key: `${CATALOG_PREFIX}/${item.mockup_url}` },
-          ...(item.artwork_url ? [{ key: `${CATALOG_PREFIX}/${item.artwork_url}` }] : []),
+          { key: item.mockup_url },
+          ...(item.artwork_url ? [{ key: item.artwork_url }] : []),
         ];
       }
       return [{ key: String(item?.key ?? '') }];
@@ -138,35 +139,37 @@ export function signS3(method, url, headers, payload, creds) {
 }
 
 /**
- * Lista las claves de un bucket con la API S3 de R2.
+ * Lista las claves de las dos raíces del catálogo con la API S3 de R2.
  *
- * @param {{bucket: string, prefix: string, accessKeyId: string, secretAccessKey: string, accountId: string}} options
+ * @param {{bucket: string, accessKeyId: string, secretAccessKey: string, accountId: string}} options
  * @returns {Promise<{key: string}[]>}
  */
-export async function listWithS3({ bucket, prefix, accessKeyId, secretAccessKey, accountId }) {
+export async function listWithS3({ bucket, accessKeyId, secretAccessKey, accountId }) {
   const endpoint = `https://${accountId}.r2.cloudflarestorage.com`;
   const objects = [];
-  let continuationToken;
 
-  do {
-    const params = new URLSearchParams({ 'list-type': '2', prefix, 'max-keys': '1000' });
-    if (continuationToken) params.set('continuation-token', continuationToken);
-    const url = `${endpoint}/${bucket}?${params.toString()}`;
-    const headers = signS3(
-      'GET',
-      url,
-      { host: new URL(url).host, 'x-amz-content-sha256': createHash('sha256').update('').digest('hex') },
-      '',
-      { accessKeyId, secretAccessKey, region: 'auto' },
-    );
-    const response = await fetch(url, { headers });
-    if (!response.ok) {
-      throw new Error(`La API S3 de R2 respondió ${response.status}: ${await response.text()}`);
-    }
-    const xml = await response.text();
-    for (const match of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) objects.push({ key: match[1] });
-    continuationToken = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml)?.[1];
-  } while (continuationToken);
+  for (const prefix of ROOTS) {
+    let continuationToken;
+    do {
+      const params = new URLSearchParams({ 'list-type': '2', prefix, 'max-keys': '1000' });
+      if (continuationToken) params.set('continuation-token', continuationToken);
+      const url = `${endpoint}/${bucket}?${params.toString()}`;
+      const headers = signS3(
+        'GET',
+        url,
+        { host: new URL(url).host, 'x-amz-content-sha256': createHash('sha256').update('').digest('hex') },
+        '',
+        { accessKeyId, secretAccessKey, region: 'auto' },
+      );
+      const response = await fetch(url, { headers });
+      if (!response.ok) {
+        throw new Error(`La API S3 de R2 respondió ${response.status}: ${await response.text()}`);
+      }
+      const xml = await response.text();
+      for (const match of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) objects.push({ key: match[1] });
+      continuationToken = /<NextContinuationToken>([^<]+)<\/NextContinuationToken>/.exec(xml)?.[1];
+    } while (continuationToken);
+  }
 
   return objects;
 }
@@ -208,18 +211,24 @@ async function main() {
         'Faltan R2_ACCESS_KEY_ID y R2_SECRET_ACCESS_KEY (secrets de R2, en el gestor).',
       );
     }
-    payload = await listWithS3({ bucket, prefix: `${CATALOG_PREFIX}/`, accessKeyId, secretAccessKey, accountId });
+    payload = await listWithS3({ bucket, accessKeyId, secretAccessKey, accountId });
   }
 
   const objects = normalizeListing(payload);
   const tree = groupListingByEtiqueta(objects);
   const legacy = legacyKeys(objects);
+  const warnings = listingWarnings(objects);
 
   console.log(`Claves leídas: ${objects.length}`);
-  console.log(`Designs con carpeta nueva: ${tree.length}`);
+  console.log(`Designs en el bucket: ${tree.length}`);
   console.log(`Etiquetas: ${[...new Set(tree.map((e) => e.label))].sort().join(', ') || '(ninguna)'}`);
   if (legacy.length > 0) {
     console.log(`Claves fuera de la convención (hay que mover): ${legacy.length}`);
+  }
+  // Avisos, no errores: la web funciona igual. Le dicen al estudio qué
+  // corregir al subir.
+  for (const warning of warnings) {
+    console.warn(`[sync-catalog-labels] ${warning.code}: ${warning.key}`);
   }
 
   // El informe tiene la MISMA forma que la respuesta del Worker: así el
@@ -227,7 +236,7 @@ async function main() {
   // con lo que devuelve el bucket sin formatos.
   const report = {
     generated_at: new Date().toISOString(),
-    prefix: `${CATALOG_PREFIX}/`,
+    roots: ROOTS,
     count: objects.length,
     tree: tree.map((entry) => ({
       catalog: entry.catalog,
@@ -236,6 +245,7 @@ async function main() {
       mockupKey: entry.mockupKey,
       artworkKey: entry.artworkKey,
     })),
+    warnings,
     legacy,
   };
   await writeFile(args.reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
@@ -253,8 +263,9 @@ async function main() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // El slug del design es el nombre base del archivo, así que el emparejamiento
-  // es directo: no hay que adivinar a qué design pertenece cada imagen.
+  // El slug del design sale del nombre del fichero, así que el emparejamiento
+  // con la base de datos es directo: no hay que adivinar de qué design es
+  // cada imagen.
   let updated = 0;
   const missing = [];
   const unknown = [];
@@ -263,10 +274,11 @@ async function main() {
       .from('catalog_items')
       .update({
         label: entry.label,
-        mockup_url: entry.mockupKey ? toRelativeKey(entry.mockupKey) : undefined,
+        // Las claves del bucket, tal cual: `catalog/…` y `art/…`.
+        mockup_url: entry.mockupKey ?? undefined,
         // Sin arte plano en el bucket, el design no tiene arte plano: la base
         // de datos refleja el bucket, no al revés.
-        artwork_url: entry.artworkKey ? toRelativeKey(entry.artworkKey) : null,
+        artwork_url: entry.artworkKey ?? null,
       })
       .eq('slug', entry.slug)
       .select('slug');
@@ -283,7 +295,7 @@ async function main() {
 
   console.log(`Designs actualizados: ${updated}`);
   if (missing.length > 0) {
-    console.log(`Sin mockup en el bucket (solo arte plano): ${missing.join(', ')}`);
+    console.log(`Sin foto de venta en el bucket (solo arte plano): ${missing.join(', ')}`);
   }
   if (unknown.length > 0) {
     console.log(`En el bucket pero no en la base de datos: ${unknown.join(', ')}`);
@@ -301,7 +313,7 @@ async function main() {
   }
 }
 
-const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   main().catch((err) => {
     console.error(err);
