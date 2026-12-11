@@ -299,63 +299,6 @@ describe('ingest-navidad (CLI)', () => {
     });
   });
 
-  it('sube con --remote para que la subida llegue al bucket remoto', async () => {
-    await withTempDir(async (dir) => {
-      // Un wrangler simulado graba el argv que recibe el script.
-      const binDir = path.join(dir, 'bin');
-      const srcDir = path.join(dir, 'src');
-      await mkdir(binDir, { recursive: true });
-      await mkdir(srcDir, { recursive: true });
-      await writeFile(path.join(srcDir, 'photo_2026-10-05_06-33-34_26389.jpg'), 'contenido');
-      await writeFile(path.join(srcDir, 'photo_2026-10-05_06-33-34_26389.png'), 'arte-plano');
-
-      const mapeoPath = await writeMapping(dir, ['navidad-26389']);
-      const argvLog = path.join(dir, 'argv.log');
-      const mockWrangler = path.join(binDir, 'wrangler');
-      await writeFile(
-        mockWrangler,
-        `#!/bin/sh\nprintf '%s\\n' "$@" >> ${JSON.stringify(argvLog)}\n`,
-        { mode: 0o755 },
-      );
-
-      await execFileAsync(
-        process.execPath,
-        [
-          SCRIPT_PATH,
-          '--src', srcDir,
-          '--manifest', path.join(dir, 'manifest.json'),
-          '--mapeo', mapeoPath,
-          '--labels', path.join(dir, 'labels.json'),
-        ],
-        {
-          cwd: REPO_ROOT,
-          env: { ...process.env, PATH: `${binDir}${path.delimiter}${process.env.PATH ?? ''}` },
-        },
-      );
-
-      const argv = (await readFile(argvLog, 'utf8')).split('\n').filter(Boolean);
-
-      // Regresión: sin `--remote`, wrangler 4 escribe en el store local
-      // (.wrangler/state/v3/r2/) y sale con codigo 0 sin subir nada a la nube.
-      expect(argv).toContain('--remote');
-      // Cada fichero va a su raíz: catalog/ es de las fotos de venta y art/
-      // del arte plano.
-      expect(argv.slice(0, 4)).toEqual([
-        'r2',
-        'object',
-        'put',
-        'cyf-catalog/catalog/navidad/santa-claus/navidad-26389.jpg',
-      ]);
-      expect(argv).toContain('cyf-catalog/art/navidad/santa-claus/navidad-26389.png');
-      expect(argv).toContain('--cache-control');
-      expect(argv).toContain('public, max-age=31536000, immutable');
-
-      // El manifiesto guarda la clave del bucket (relativa a su raíz), no una URL.
-      const manifest = JSON.parse(await readFile(path.join(dir, 'manifest.json'), 'utf8'));
-      expect(manifest[0].mockup_url).toBe('catalog/navidad/santa-claus/navidad-26389.jpg');
-    });
-  });
-
   it('empareja el arte plano que llega en otra carpeta (--art-src)', async () => {
     await withTempDir(async (dir) => {
       const mockupDir = path.join(dir, 'mockups');

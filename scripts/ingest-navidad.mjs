@@ -9,7 +9,10 @@
  *   node scripts/ingest-navidad.mjs \
  *     --src "$HOME/Google Drive/My Drive/JGraficos-Groups/navidad" \
  *     [--art-src "<carpeta con los PNG planos>"] \
- *     [--bucket cyf-catalog] [--dry-run] [--manifest catalog-items.navidad.json]
+ *     [--bucket cyf-catalog] [--manifest catalog-items.navidad.json]
+ *
+ * Por defecto la ingesta NO sube nada: solo reescribe el manifiesto. Subir al
+ * bucket exige `--subir`, y borrar las claves viejas `--subir --limpiar-obsoletos`.
  *
  * `--art-src` es opcional: por defecto el arte plano se busca en la misma
  * carpeta que los mockups. Sirve para que el estudio entregue los PNG sueltos
@@ -20,9 +23,10 @@
  * admite sufijos con palabras (`26389 editables.png` produce otro slug y se
  * queda sin emparejar).
  *
- * ¡OJO!: el estudio sube las imágenes a mano. Este script NO se ejecuta con
- * subidas —ni con `--limpiar-obsoletos`, que borra— sin que el usuario lo pida
- * expresamente. Su uso normal es `--dry-run`, que solo reescribe el manifiesto.
+ * ¡OJO!: el estudio sube las imágenes a mano y nadie escribe en el bucket por
+ * código. Este script NO se ejecuta con `--subir` —ni con
+ * `--limpiar-obsoletos`, que borra— sin que el usuario lo pida expresamente.
+ * Su uso normal es sin más flags: solo reescribe el manifiesto.
  *
  * Las claves del bucket siguen la convención del proyecto (ver
  * `scripts/lib/catalog-layout.mjs`):
@@ -132,6 +136,8 @@ function parseArgs(argv) {
     src: '',
     artSrc: '',
     bucket: DEFAULT_BUCKET,
+    // Subir hay que pedirlo: sin `--subir` la ingesta solo reescribe el manifiesto.
+    upload: false,
     dryRun: false,
     manifestPath: DEFAULT_MANIFEST_PATH,
     mappingPath: DEFAULT_MAPPING_PATH,
@@ -147,9 +153,14 @@ function parseArgs(argv) {
     else if (a === '--mapeo') args.mappingPath = argv[++i] ?? DEFAULT_MAPPING_PATH;
     else if (a === '--labels') args.labelsPath = argv[++i] ?? DEFAULT_LABELS_PATH;
     else if (a === '--limpiar-obsoletos') args.cleanupLegacy = true;
+    else if (a === '--subir') args.upload = true;
+    // Ya es el valor por defecto: se sigue aceptando para no romper el uso
+    // que ya estaba escrito con `--dry-run`.
     else if (a === '--dry-run') args.dryRun = true;
     else throw new Error(`Argumento desconocido: ${a}`);
   }
+  // El modo seguro gana: `--subir --dry-run` no sube.
+  args.dryRun = !args.upload || args.dryRun;
   return args;
 }
 
