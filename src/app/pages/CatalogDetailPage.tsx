@@ -67,40 +67,47 @@ function DetalleVacio({
   );
 }
 
+/** Fila de `catalog_items` con el slug del design al que pertenece. */
+interface RowForSlug {
+  slug: string;
+  item: CatalogItem | null;
+}
+
 export function CatalogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { info } = useCompanyInfo();
   const { authUser } = useAuth();
-  const [rawItem, setRawItem] = useState<CatalogItem | null>(null);
-  const [rowLoading, setRowLoading] = useState(false);
+  // La fila va ligada a su slug: al navegar de un design a otro, la del
+  // anterior no puede enriquecer el nuevo (ni con su precio ni con su título).
+  const [row, setRow] = useState<RowForSlug | null>(null);
   const { tree, configured, error: listingError, loading: listingLoading } = useR2Labels();
 
   // El design sale del bucket (su etiqueta es el nombre de la carpeta y sus
   // rutas son las claves reales); la fila de la base de datos solo lo enriquece.
   const entry = useMemo(() => findBucketDesign(tree, slug ?? ''), [tree, slug]);
-  const item = useMemo(() => (entry ? bucketDesignToItem(entry, rawItem) : null), [entry, rawItem]);
+  const rowItem = row && row.slug === slug ? row.item : null;
+  const item = useMemo(() => (entry ? bucketDesignToItem(entry, rowItem) : null), [entry, rowItem]);
 
   // Sin Worker configurado o con el Worker caído no se puede saber si el
   // diseño existe: no se consulta la base de datos y se explica el motivo.
   const unavailable = !configured || listingError;
-  const loading = !unavailable && (listingLoading || rowLoading);
+  // La fila de este slug está pendiente hasta que se resuelve: hasta entonces
+  // la ficha no se pinta, en vez de pintarse sin precio ni «Ver y comprar».
+  const rowPending = !row || row.slug !== slug;
+  const loading = !unavailable && (listingLoading || (entry !== null && rowPending));
 
   useEffect(() => {
     if (!slug || !entry) return;
     let cancelled = false;
-    setRowLoading(true);
-    // Al cambiar de diseño se vacía el anterior: si la carga del nuevo
-    // falla, la página no puede quedarse mostrando el diseño anterior con
-    // el slug nuevo en la URL.
-    setRawItem(null);
     (async () => {
       try {
         const found = await getCatalogItem(slug);
-        if (!cancelled) setRawItem(found);
+        if (!cancelled) setRow({ slug, item: found });
       } catch (err) {
+        // La fila solo enriquece: si falla, el design se ve con lo que dice el
+        // bucket (título derivado y «Consultar precio»).
         console.error('[CatalogDetail] error cargando el diseño:', err);
-      } finally {
-        if (!cancelled) setRowLoading(false);
+        if (!cancelled) setRow({ slug, item: null });
       }
     })();
     return () => {

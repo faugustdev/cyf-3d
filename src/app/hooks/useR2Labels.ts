@@ -59,19 +59,32 @@ export interface R2ListingState {
   tree: BucketDesign[] | null;
   /** Se está leyendo el listado. */
   loading: boolean;
-  /** `VITE_R2_LABELS_URL` está definida. */
+  /** El listado se puede leer: hay `VITE_R2_LABELS_URL` y quien lo pide lo tiene habilitado. */
   configured: boolean;
   /** La lectura falló (o la respuesta no era un listado). */
   error: boolean;
 }
 
+/** Opciones de la lectura del listado. */
+export interface R2ListingOptions {
+  /**
+   * Si es `false`, no se pide el listado y el hook se comporta como si no
+   * hubiera Worker. Lo usa quien no puede pintar nada con el árbol (por
+   * ejemplo, sin base de assets del catálogo): pedirlo sería una petición
+   * que no puede servir para nada.
+   */
+  enabled?: boolean;
+}
+
 /**
  * Hook que lee el listado del bucket una vez y lo comparte.
  *
+ * @param options Opciones de la lectura.
  * @returns El estado del listado.
  */
-export function useR2Labels(): R2ListingState {
-  const configured = isR2LabelsConfigured();
+export function useR2Labels(options: R2ListingOptions = {}): R2ListingState {
+  const enabled = options.enabled ?? true;
+  const configured = enabled && isR2LabelsConfigured();
   const [tree, setTree] = useState<BucketDesign[] | null>(null);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(configured);

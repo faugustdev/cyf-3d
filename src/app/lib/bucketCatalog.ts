@@ -85,6 +85,30 @@ export function bucketDesignToItem(
 }
 
 /**
+ * Enriquece un design del bucket con la fila que devuelve `readRow`.
+ *
+ * La fila solo enriquece: si la lectura falla (base de datos caída), el design
+ * se devuelve con lo que dice el bucket —título derivado y sin precio— en vez
+ * de desaparecer de la página que lo estaba mostrando.
+ *
+ * @param entry Design del bucket, con foto garantizada por el tipo.
+ * @param readRow Lectura de la fila de ese design.
+ * @returns El ítem, enriquecido si la fila se pudo leer.
+ */
+export async function enrichBucketDesign(
+  entry: BucketDesignConFoto,
+  readRow: () => Promise<CatalogItem | null>,
+): Promise<CatalogItem> {
+  let row: CatalogItem | null = null;
+  try {
+    row = await readRow();
+  } catch (error) {
+    console.error(`[catálogo] no se pudo leer la fila de ${entry.slug}`, error);
+  }
+  return bucketDesignToItem(entry, row);
+}
+
+/**
  * Busca en el árbol el design con foto de ese slug.
  *
  * @param tree Árbol del bucket, o null si no se pudo leer.

@@ -16,7 +16,7 @@ import {
 import { supabase } from '../lib/supabase';
 import { getCatalogItem, type CatalogItem } from '../lib/catalog';
 import { catalogCode } from '../lib/catalogCode';
-import { bucketDesignToItem, findBucketDesign } from '../lib/bucketCatalog';
+import { enrichBucketDesign, findBucketDesign } from '../lib/bucketCatalog';
 import { useR2Labels } from '../hooks/useR2Labels';
 import { Database } from '../types/supabase';
 import { cartAtom, type CartItem } from '../store/atoms';
@@ -229,8 +229,10 @@ export function ProductDetailPage() {
           if (!cancelled) setDesign(null);
           return;
         }
-        const found = await getCatalogItem(designSlug);
-        if (!cancelled) setDesign(bucketDesignToItem(entry, found));
+        // La fila solo enriquece: si falla, el design se ve con lo que dice el
+        // bucket (título derivado y sin precio).
+        const enriched = await enrichBucketDesign(entry, () => getCatalogItem(designSlug));
+        if (!cancelled) setDesign(enriched);
       } catch (error) {
         console.error('[ProductDetail] no se pudo leer el diseño del catálogo:', error);
         if (!cancelled) setDesign(null);

@@ -11,7 +11,7 @@ import { MaquetadorFooterCta } from '../components/maquetador/MaquetadorFooterCt
 import { layersAtom } from '../store/atoms';
 import { maquetadorAtom } from '../store/maquetadorAtoms';
 import { getCatalogItem } from '../lib/catalog';
-import { bucketDesignToItem, findBucketDesign } from '../lib/bucketCatalog';
+import { enrichBucketDesign, findBucketDesign } from '../lib/bucketCatalog';
 import { useR2Labels } from '../hooks/useR2Labels';
 
 /**
@@ -50,8 +50,9 @@ export function MaquetadorPage() {
         // ya muestra su propio estado vacío.
         const entry = findBucketDesign(tree, designSlug);
         if (!entry) return;
-        const item = await getCatalogItem(designSlug);
-        const design = bucketDesignToItem(entry, item);
+        // La fila solo enriquece: si falla, el design se monta con lo que dice
+        // el bucket (título derivado y sin precio).
+        const design = await enrichBucketDesign(entry, () => getCatalogItem(designSlug));
         if (!cancelled) {
           setMaquetador((prev) => ({
             ...prev,

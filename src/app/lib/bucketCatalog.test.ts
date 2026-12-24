@@ -62,6 +62,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
+  vi.restoreAllMocks();
 });
 
 describe('bucketDesignToItem', () => {
@@ -171,6 +172,42 @@ describe('mergeBucketCatalog', () => {
     const { mergeBucketCatalog } = await importBucketCatalog();
 
     expect(mergeBucketCatalog([], [FILA])).toEqual([]);
+  });
+});
+
+describe('enrichBucketDesign', () => {
+  it('enriquece el design con la fila que devuelve la lectura', async () => {
+    const { enrichBucketDesign } = await importBucketCatalog();
+
+    const item = await enrichBucketDesign(CON_FOTO, async () => FILA);
+
+    expect(item.title).toBe('Grinch con vestido');
+    expect(item.priceCents).toBe(1200);
+    expect(item.mockupUrl).toBe(`${BASE}/catalog/navidad/grinch/10.png`);
+  });
+
+  it('sin fila, el design se ve con título derivado y sin precio', async () => {
+    const { enrichBucketDesign } = await importBucketCatalog();
+
+    const item = await enrichBucketDesign(CON_FOTO, async () => null);
+
+    expect(item.title).toBe('Grinch 10');
+    expect(item.priceCents).toBeNull();
+  });
+
+  it('si la lectura de la fila falla, el design se queda con lo que dice el bucket', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { enrichBucketDesign } = await importBucketCatalog();
+
+    const item = await enrichBucketDesign(CON_FOTO, async () => {
+      throw new Error('Supabase caído');
+    });
+
+    expect(item.slug).toBe('navidad-10');
+    expect(item.title).toBe('Grinch 10');
+    expect(item.priceCents).toBeNull();
+    expect(item.mockupUrl).toBe(`${BASE}/catalog/navidad/grinch/10.png`);
+    expect(errorSpy).toHaveBeenCalled();
   });
 });
 

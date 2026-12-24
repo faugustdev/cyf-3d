@@ -79,7 +79,7 @@ const TREE = [
  * Cliente de Supabase simulado. Registra la consulta encadenada (select, eq,
  * order, limit) y responde por tabla y por tipo de consulta.
  */
-const { supabaseMock, queryLog, setResponse, resetResponses } = vi.hoisted(() => {
+const { supabaseMock, queryLog, setResponse, setGate, resetResponses } = vi.hoisted(() => {
   interface Call {
     method: string;
     args: unknown[];
@@ -104,6 +104,8 @@ const { supabaseMock, queryLog, setResponse, resetResponses } = vi.hoisted(() =>
 
   const queryLog: Call[] = [];
   const responses = new Map<string, Response>();
+  // Consultas retenidas: quien llama decide cuándo se resuelven.
+  const gates = new Map<string, { promise: Promise<void>; release: () => void }>();
 
   function createBuilder(table: string): QueryBuilder {
     let kind = 'rows';
@@ -128,8 +130,11 @@ const { supabaseMock, queryLog, setResponse, resetResponses } = vi.hoisted(() =>
       },
       then(onFulfilled?: (value: unknown) => unknown, onRejected?: (reason: unknown) => unknown) {
         queryLog.push({ method: 'then', args: [] });
-        const response = responses.get(`${table}|${kind}`) ?? { data: [], error: null, count: 0 };
-        return Promise.resolve(response).then(onFulfilled, onRejected);
+        const key = `${table}|${kind}`;
+        const response = responses.get(key) ?? { data: [], error: null, count: 0 };
+        const gate = gates.get(key);
+        const base = gate ? gate.promise.then(() => response) : Promise.resolve(response);
+        return base.then(onFulfilled, onRejected);
       },
     };
 
@@ -149,8 +154,25 @@ const { supabaseMock, queryLog, setResponse, resetResponses } = vi.hoisted(() =>
     setResponse(table: string, kind: string, response: Response): void {
       responses.set(`${table}|${kind}`, response);
     },
+    /**
+     * Retiene la consulta de esa tabla hasta que se llame a la función que
+     * devuelve: sirve para observar el estado intermedio de una carga.
+     */
+    setGate(table: string, kind: string): () => void {
+      let release!: () => void;
+      const promise = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const key = `${table}|${kind}`;
+      gates.set(key, { promise, release });
+      return () => {
+        gates.delete(key);
+        release();
+      };
+    },
     resetResponses(): void {
       responses.clear();
+      gates.clear();
     },
   };
 });
@@ -348,8 +370,8 @@ describe('useFeaturedCatalog', () => {
     probe.unmount();
   });
 
-  it('sin base de assets devuelve configured false y no consulta la base de datos', async () => {
-    fetchQueResponde({ tree: TREE });
+  it('sin base de assets devuelve configured false y no toca ni Supabase ni el Worker', async () => {
+    const fetchSpy = fetchQueResponde({ tree: TREE });
 
     const { useFeaturedCatalog } = await importHook('');
     const probe = renderHook(() => useFeaturedCatalog());
@@ -361,8 +383,55 @@ describe('useFeaturedCatalog', () => {
     expect(probe.current.categories).toEqual([]);
     expect(probe.current.total).toBe(0);
     expect(probe.current.loading).toBe(false);
+    expect(fetchSpy).not.toHaveBeenCalled();
     expect(callsOf('from')).toHaveLength(0);
 
     probe.unmount();
+  });
+
+  it('no deja de cargar entre la llegada del árbol y la de las filas', async () => {
+    fetchQueResponde({ tree: TREE });
+    setResponse('catalog_items', 'rows', { data: [ITEM_ROW], error: null, count: 292 });
+    setResponse('catalog_categories', 'rows', { data: [CATEGORY_ROW], error: null });
+    const soltarItems = setGate('catalog_items', 'rows');
+    const soltarCategorias = setGate('catalog_categories', 'rows');
+
+    const { useFeaturedCatalog } = await importHook();
+
+    // Se guardan todos los renders, no solo el último: el parpadeo que se
+    // quiere cazar es un render intermedio con la lista sin enriquecer.
+    const estados: { loading: boolean; titles: string[] }[] = [];
+    function Probe() {
+      const estado = useFeaturedCatalog();
+      estados.push({ loading: estado.loading, titles: estado.items.map((item) => item.title) });
+      return null;
+    }
+
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(createElement(Probe));
+    });
+
+    // El árbol ya llegó; las filas siguen retenidas.
+    await flush();
+
+    expect(estados.length).toBeGreaterThan(0);
+    expect(estados.every((estado) => estado.loading)).toBe(true);
+    expect(estados.every((estado) => estado.titles.length === 0)).toBe(true);
+
+    soltarItems();
+    soltarCategorias();
+    await flush();
+
+    const ultimo = estados[estados.length - 1];
+    expect(ultimo?.loading).toBe(false);
+    expect(ultimo?.titles).toEqual(['Reno con bufanda', 'Grinch 10']);
+
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
   });
 });

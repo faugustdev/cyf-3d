@@ -157,6 +157,50 @@ describe('useR2Labels', () => {
     probe.unmount();
   });
 
+  it('sin base de assets del catálogo no hace fetch y devuelve configured false', async () => {
+    const fetchSpy = fetchQueResponde({ tree: [ENTRADA] });
+
+    const { useR2Labels } = await importHook();
+    const probe = renderHook(() => useR2Labels({ enabled: false }));
+
+    await flush();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(probe.current.configured).toBe(false);
+    expect(probe.current.loading).toBe(false);
+    expect(probe.current.error).toBe(false);
+    expect(probe.current.tree).toBeNull();
+
+    probe.unmount();
+  });
+
+  it('tras un fallo, un segundo montaje reintenta y puede recuperarse', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const fetchSpy = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ tree: [ENTRADA] }) });
+    vi.stubGlobal('fetch', fetchSpy);
+
+    // El mismo módulo en los dos montajes: el fallo tiene que vaciar la caché
+    // de módulo, no valer para toda la sesión.
+    const { useR2Labels } = await importHook();
+    const primera = renderHook(() => useR2Labels());
+    await flush();
+
+    expect(primera.current.error).toBe(true);
+    primera.unmount();
+
+    const segunda = renderHook(() => useR2Labels());
+    await flush();
+
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(segunda.current.error).toBe(false);
+    expect(segunda.current.tree).toEqual([ENTRADA]);
+
+    segunda.unmount();
+  });
+
   it('el listado se pide una sola vez por sesión', async () => {
     const fetchSpy = fetchQueResponde({ tree: [ENTRADA] });
 
