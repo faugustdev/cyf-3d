@@ -9,6 +9,12 @@
 #
 # El bucket se ata por binding, no por credenciales: el Worker lee el bucket
 # sin conocer la clave de acceso.
+#
+# Caché: el Worker guarda el listado 60 s con la Cache API, pero esa API solo
+# tiene efecto en un dominio propio o una ruta. Desplegado en `*.workers.dev`
+# el listado se calcula en cada petición (correcto, sin ahorro). Para que la
+# caché sirva, hay que desplegarlo en un dominio propio (por ejemplo
+# `catalogo.cyfcustom.site`) o en una ruta de la zona.
 
 name = "cyf-r2-labels"
 main = "src/index.ts"

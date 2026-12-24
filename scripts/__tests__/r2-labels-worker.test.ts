@@ -129,6 +129,39 @@ describe('cyf-r2-labels', () => {
     expect(guardadas[0]?.headers.get('cache-control')).toBe('public, max-age=60');
   });
 
+  it('no cachea un HEAD: put solo acepta GET', async () => {
+    const put = vi.fn();
+    vi.stubGlobal('caches', { default: { match: async () => undefined, put } });
+
+    const worker = await cargarWorker();
+    const response = await worker.fetch(new Request('https://x/', { method: 'HEAD' }), {
+      CATALOG: bucketCon(['catalog/navidad/grinch/10.png']),
+    });
+
+    expect(put).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+  });
+
+  it('si el borde falla al guardar, la respuesta sigue siendo válida', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    vi.stubGlobal('caches', {
+      default: {
+        match: async () => undefined,
+        put: async () => {
+          throw new Error('put rechazado');
+        },
+      },
+    });
+
+    const worker = await cargarWorker();
+    const response = await worker.fetch(new Request('https://x/'), {
+      CATALOG: bucketCon(['catalog/navidad/grinch/10.png']),
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ count: 1 });
+  });
+
   it('si el borde ya tiene la respuesta, no lista el bucket', async () => {
     const guardada = new Response('{"count":0,"tree":[],"warnings":[],"legacy":[]}', {
       headers: { 'content-type': 'application/json; charset=utf-8' },

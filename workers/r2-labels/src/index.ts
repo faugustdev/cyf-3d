@@ -110,7 +110,14 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     // El listado no cambia entre peticiones seguidas y es el mismo para todo el
     // mundo: se guarda en el borde y se devuelve sin tocar el bucket.
-    const cache = typeof caches === 'undefined' ? undefined : caches.default;
+    //
+    // Solo se cachea un GET: `cache.put` rechaza cualquier otro método, y este
+    // Worker también responde a HEAD. Y la caché solo funciona si el Worker
+    // está en un dominio propio o una ruta: en `*.workers.dev` las operaciones
+    // de la Cache API no tienen efecto (el listado se calcula cada vez, que es
+    // correcto pero no ahorra nada).
+    const cacheable = request.method === 'GET';
+    const cache = cacheable && typeof caches !== 'undefined' ? caches.default : undefined;
     const cached = cache ? await cache.match(request) : undefined;
     if (cached) return cached;
 
@@ -134,8 +141,15 @@ export default {
       },
     });
 
-    // Se guarda una copia: el cuerpo de una Response solo se puede leer una vez.
-    if (cache) await cache.put(request, response.clone());
+    if (cache) {
+      try {
+        // Se guarda una copia: el cuerpo de una Response solo se puede leer una vez.
+        await cache.put(request, response.clone());
+      } catch (error) {
+        // Guardar en caché nunca puede tumbar una respuesta válida.
+        console.error('[cyf-r2-labels] no se pudo guardar el listado en caché', error);
+      }
+    }
 
     return response;
   },
