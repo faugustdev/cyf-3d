@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 
 /**
  * El Worker `cyf-r2-labels` es el único que puede listar el bucket (el dominio
@@ -107,4 +107,46 @@ describe('cyf-r2-labels', () => {
 
     expect(response.headers.get('access-control-allow-origin')).toBe('*');
   });
+
+  it('cachea la respuesta 60 s en el borde', async () => {
+    const guardadas: Response[] = [];
+    vi.stubGlobal('caches', {
+      default: {
+        match: async () => undefined,
+        put: async (_request: Request, response: Response) => {
+          guardadas.push(response);
+        },
+      },
+    });
+
+    const worker = await cargarWorker();
+    const response = await worker.fetch(new Request('https://x/'), {
+      CATALOG: bucketCon(['catalog/navidad/grinch/10.png']),
+    });
+
+    expect(guardadas).toHaveLength(1);
+    expect(response.headers.get('cache-control')).toBe('public, max-age=60');
+    expect(guardadas[0]?.headers.get('cache-control')).toBe('public, max-age=60');
+  });
+
+  it('si el borde ya tiene la respuesta, no lista el bucket', async () => {
+    const guardada = new Response('{"count":0,"tree":[],"warnings":[],"legacy":[]}', {
+      headers: { 'content-type': 'application/json; charset=utf-8' },
+    });
+    vi.stubGlobal('caches', {
+      default: { match: async () => guardada, put: async () => undefined },
+    });
+
+    const worker = await cargarWorker();
+    const bucket = bucketCon(['catalog/navidad/grinch/10.png']);
+    const response = await worker.fetch(new Request('https://x/'), { CATALOG: bucket });
+
+    expect(bucket.prefijos).toEqual([]);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ count: 0 });
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });

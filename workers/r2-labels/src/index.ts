@@ -38,6 +38,34 @@ interface Env {
   CATALOG: R2Bucket;
 }
 
+/**
+ * Caché del borde, tal y como la expone el runtime de Cloudflare.
+ *
+ * Se declara aquí porque este fichero no entra en el `tsconfig` del proyecto
+ * (que solo mira `src/`): sin la declaración, `caches` no existiría para quien
+ * lo lea. En Node —que es donde corren los tests— no hay `caches`, y el Worker
+ * tiene que funcionar igual sin ella.
+ */
+declare const caches:
+  | {
+      default: {
+        match(request: Request): Promise<Response | undefined>;
+        put(request: Request, response: Response): Promise<void>;
+      };
+    }
+  | undefined;
+
+/** Segundos que el borde guarda el listado del bucket. */
+const CACHE_TTL_SECONDS = 60;
+
+/**
+ * Cabecera de la respuesta que se guarda en el borde.
+ *
+ * Un cambio en el bucket tarda hasta este tiempo en verse, y a cambio cada
+ * visitante no paga un listado completo de R2.
+ */
+const CACHE_CONTROL = `public, max-age=${CACHE_TTL_SECONDS}`;
+
 /** Objetos por página del listado de R2. */
 const LIST_PAGE = 1000;
 
@@ -79,7 +107,13 @@ async function listAllRoots(bucket: R2Bucket): Promise<R2Object[]> {
 }
 
 export default {
-  async fetch(_request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    // El listado no cambia entre peticiones seguidas y es el mismo para todo el
+    // mundo: se guarda en el borde y se devuelve sin tocar el bucket.
+    const cache = typeof caches === 'undefined' ? undefined : caches.default;
+    const cached = cache ? await cache.match(request) : undefined;
+    if (cached) return cached;
+
     const objects = await listAllRoots(env.CATALOG);
 
     const body = {
@@ -89,15 +123,20 @@ export default {
       legacy: legacyKeys(objects),
     };
 
-    return new Response(JSON.stringify(body, null, 2), {
+    const response = new Response(JSON.stringify(body, null, 2), {
       headers: {
         'content-type': 'application/json; charset=utf-8',
         // Los datos son públicos (los assets del bucket lo son): se puede leer
         // desde la web en Vercel o desde cualquier otra página.
         'access-control-allow-origin': '*',
         'access-control-allow-methods': 'GET, HEAD',
-        'cache-control': 'no-store',
+        'cache-control': CACHE_CONTROL,
       },
     });
+
+    // Se guarda una copia: el cuerpo de una Response solo se puede leer una vez.
+    if (cache) await cache.put(request, response.clone());
+
+    return response;
   },
 };
