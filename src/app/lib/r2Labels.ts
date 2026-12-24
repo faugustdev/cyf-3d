@@ -89,3 +89,73 @@ export function applyR2Design(item: CatalogItem, designs: R2DesignMap | null): C
     artworkUrl: design.artworkKey ? bucketAsset(design.artworkKey) : null,
   };
 }
+
+/**
+ * Un design tal y como lo describe el bucket, con todo lo que hace falta para
+ * construir su ficha: el catálogo, la etiqueta (el nombre de su carpeta), el
+ * slug y las dos claves.
+ *
+ * `mockupKey` puede ser null: es el caso de un arte plano cuya foto de venta
+ * no está en el bucket. Ese design no llega a la lista pública, pero sí tiene
+ * que llegar aquí para que los avisos del Worker lo expliquen.
+ */
+export interface BucketDesign {
+  /** Catálogo del design (`navidad`). */
+  catalog: string;
+  /** Etiqueta: el nombre de la carpeta donde vive la foto. */
+  label: string;
+  /** Slug del design (`navidad-26389`). */
+  slug: string;
+  /** Clave de la foto de venta, o null si el bucket no la tiene. */
+  mockupKey: string | null;
+  /** Clave del arte plano, o null si el bucket no lo tiene. */
+  artworkKey: string | null;
+}
+
+/** Entrada del árbol del Worker, tal cual llega y sin validar. */
+interface BucketTreeEntry {
+  catalog?: unknown;
+  label?: unknown;
+  slug?: unknown;
+  mockupKey?: unknown;
+  artworkKey?: unknown;
+}
+
+/** Una cadena no vacía, o null. */
+function textoOpcional(value: unknown): string | null {
+  return typeof value === 'string' && value.length > 0 ? value : null;
+}
+
+/**
+ * Convierte la respuesta del Worker en la lista de designs del bucket.
+ *
+ * Es la fuente de la lista pública del catálogo. Si la respuesta no trae un
+ * `tree` que sea un array, no es un listado y se lanza: quien llame tiene que
+ * tratarlo como un fallo, no como un catálogo vacío.
+ *
+ * @param payload Respuesta JSON del Worker.
+ * @returns Los designs del bucket, en el orden del árbol.
+ */
+export function parseBucketListing(payload: unknown): BucketDesign[] {
+  const body = payload as { tree?: unknown } | null;
+  if (!body || !Array.isArray(body.tree)) {
+    throw new Error('La respuesta del Worker no es un listado de R2.');
+  }
+
+  const designs: BucketDesign[] = [];
+  for (const entry of body.tree as BucketTreeEntry[]) {
+    if (!entry || typeof entry !== 'object') continue;
+    const slug = textoOpcional(entry.slug);
+    const label = textoOpcional(entry.label);
+    if (!slug || !label) continue;
+    designs.push({
+      catalog: textoOpcional(entry.catalog) ?? '',
+      label,
+      slug,
+      mockupKey: textoOpcional(entry.mockupKey),
+      artworkKey: textoOpcional(entry.artworkKey),
+    });
+  }
+
+  return designs;
+}

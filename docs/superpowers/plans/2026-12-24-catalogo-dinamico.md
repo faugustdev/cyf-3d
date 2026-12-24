@@ -146,11 +146,11 @@ export interface BucketDesign {
 export function parseBucketListing(payload: unknown): BucketDesign[];
 ```
 
-Se eliminan `R2Design`, `R2DesignMap`, `parseR2Listing` y `applyR2Design`.
+Se eliminan `R2Design`, `R2DesignMap`, `parseR2Listing` y `applyR2Design` **en la Tarea 6**, cuando migre el último consumidor: quitarlos aquí rompería el tipado de `useFeaturedCatalog` y de las tres páginas que aún los usan.
 
 - [ ] **Paso 1: escribir los tests que fallan**
 
-Reescribir `src/app/lib/r2Labels.test.ts`: fuera los bloques de `parseR2Listing` y `applyR2Design`, y dentro:
+Añadir a `src/app/lib/r2Labels.test.ts` un bloque `describe('parseBucketListing', …)` con estos casos (los bloques de `parseR2Listing` y `applyR2Design` se quedan hasta la Tarea 6):
 
 ```ts
 it('convierte el árbol del Worker en una lista de designs', async () => {
@@ -187,9 +187,9 @@ Expected: FAIL — `parseBucketListing` no existe.
 
 - [ ] **Paso 3: implementar**
 
-`src/app/lib/r2Labels.ts` queda solo con `BucketDesign` y `parseBucketListing`: valida que `body.tree` sea un array (si no, `throw new Error('La respuesta del Worker no es un listado de R2.')`), y por cada entrada devuelve el objeto solo si `slug` y `label` son cadenas no vacías; `catalog` es cadena (vacía si falta), `mockupKey` y `artworkKey` son cadena o `null`.
+`src/app/lib/r2Labels.ts` añade `BucketDesign` y `parseBucketListing`: valida que `body.tree` sea un array (si no, `throw new Error('La respuesta del Worker no es un listado de R2.')`), y por cada entrada devuelve el objeto solo si `slug` y `label` son cadenas no vacías; `catalog` es cadena (vacía si falta), `mockupKey` y `artworkKey` son cadena o `null`.
 
-El módulo sigue sin importar nada de React: `bucketAsset` se mueve a `bucketCatalog.ts` (Tarea 3), porque aquí ya no hace falta.
+Lo viejo (`R2Design`, `R2DesignMap`, `parseR2Listing`, `applyR2Design`) se queda intacto hasta la Tarea 6.
 
 - [ ] **Paso 4: ejecutar y comprobar que pasa**
 
@@ -503,7 +503,11 @@ Mismo criterio en el efecto que carga `design` desde `?design=`.
 npm run typecheck && npm test && npm run build
 ```
 
-Expected: 0 errores de tipos, toda la suite en verde, build OK. Comprobar con `grep -rn "applyR2Design\|parseR2Listing" src` que no queda ninguna referencia.
+Expected: 0 errores de tipos, toda la suite en verde, build OK.
+
+- [ ] **Paso 4 bis: borrar la API vieja**
+
+Con las tres páginas y el hook ya migrados, en `src/app/lib/r2Labels.ts` se eliminan `R2Design`, `R2DesignMap`, `parseR2Listing` y `applyR2Design`, y en `src/app/lib/r2Labels.test.ts` los bloques `describe('parseR2Listing', …)` y `describe('applyR2Design', …)`. Comprobar con `grep -rn "applyR2Design\|parseR2Listing" src` que no queda ninguna referencia, y volver a pasar los gates.
 
 - [ ] **Paso 5: commit**
 
