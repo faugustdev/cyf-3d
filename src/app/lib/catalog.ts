@@ -229,6 +229,28 @@ async function countPublicCatalogItems(categoryId: string): Promise<number> {
   return count ?? 0;
 }
 
+/**
+ * Categorías activas, sin contador.
+ *
+ * El contador lo pone quien conoce la lista que se va a pintar: con el
+ * catálogo dinámico esa lista sale del bucket, y contar en la base de datos
+ * daría un número que no cuadra con las cards.
+ *
+ * @returns Las categorías activas, en el orden de `sort_order`.
+ */
+export async function listCatalogCategoryRefs(): Promise<Omit<CatalogCategory, 'count'>[]> {
+  const { data, error } = await supabase
+    .from('catalog_categories')
+    .select('*')
+    .eq('is_active', true)
+    .order('sort_order', { ascending: true });
+
+  if (error) throw new Error(`listCatalogCategoryRefs failed: ${error.message}`);
+
+  const rows: CatalogCategoryRow[] = data ?? [];
+  return rows.map((row) => ({ id: row.id, slug: row.slug, name: row.name }));
+}
+
 /** Devuelve un ítem publicado por su slug público, o null si no existe. */
 export async function getCatalogItem(slug: string): Promise<CatalogItem | null> {
   const { data, error } = await supabase

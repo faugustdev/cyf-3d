@@ -253,6 +253,40 @@ describe('listCatalogItems', () => {
   });
 });
 
+describe('listCatalogCategoryRefs', () => {
+  it('lista las categorías activas sin contar nada', async () => {
+    setResponse({
+      data: [
+        {
+          id: 'cat-1',
+          slug: 'regalos',
+          name: 'Regalos',
+          is_active: true,
+          sort_order: 0,
+          created_at: null,
+        },
+      ],
+      error: null,
+    });
+    const { listCatalogCategoryRefs } = await importCatalog();
+
+    const refs = await listCatalogCategoryRefs();
+
+    expect(refs).toEqual([{ id: 'cat-1', slug: 'regalos', name: 'Regalos' }]);
+    // El contador lo pone quien conoce la lista: aquí no se consulta
+    // catalog_items, y antes sí se hacía una consulta de conteo por categoría.
+    expect(callsOf('from').map((call) => call.args[0])).toEqual(['catalog_categories']);
+    expect(callsOf('eq')).toContainEqual({ method: 'eq', args: ['is_active', true] });
+  });
+
+  it('lanza un error explícito si la consulta falla', async () => {
+    setResponse({ data: null, error: { message: 'boom' } });
+    const { listCatalogCategoryRefs } = await importCatalog();
+
+    await expect(listCatalogCategoryRefs()).rejects.toThrow('listCatalogCategoryRefs failed: boom');
+  });
+});
+
 describe('getCatalogItem', () => {
   it('busca por slug entre los ítems publicados', async () => {
     setResponse({ data: ROW_BASE, error: null });

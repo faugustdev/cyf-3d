@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { parseR2Listing, type R2DesignMap } from '../lib/r2Labels';
+import { parseBucketListing, type BucketDesign } from '../lib/r2Labels';
 
 /**
  * Lectura del listado del bucket de R2 desde la web.
  *
- * El Worker `cyf-r2-labels` lista el bucket con su binding de R2 y devuelve
- * el árbol de carpetas: de ahí sale la etiqueta de cada design (el nombre de
- * su carpeta). Sin `VITE_R2_LABELS_URL` configurado, el catálogo usa lo que
- * hay en `catalog_items.label` y este hook no hace nada.
+ * El Worker `cyf-r2-labels` lista el bucket con su binding de R2 y devuelve el
+ * árbol de designs: de ahí sale la lista pública del catálogo, con la etiqueta
+ * (el nombre de la carpeta) y las claves de cada design. Sin
+ * `VITE_R2_LABELS_URL` configurado, o si el Worker falla, el catálogo no puede
+ * saber qué hay en el bucket y cae al estado «no se pudo cargar».
  */
 const RAW_URL = (import.meta.env.VITE_R2_LABELS_URL ?? '').trim();
 
@@ -19,16 +20,19 @@ export function isR2LabelsConfigured(): boolean {
   return R2_LABELS_URL.length > 0;
 }
 
+/** Lo que devuelve una lectura: el árbol, o el fallo. */
+type ListingResult = { tree: BucketDesign[] } | { error: true };
+
 // El listado no cambia entre renders y son cientos de objetos: se pide una
 // sola vez por sesión y se comparte entre todos los componentes.
-let cache: Promise<R2DesignMap | null> | null = null;
+let cache: Promise<ListingResult> | null = null;
 
 /**
  * Pide el listado al Worker (una sola vez por sesión).
  *
- * @returns Los designs del bucket, o null si no se pudo leer.
+ * @returns El árbol del bucket, o el fallo.
  */
-function fetchDesigns(): Promise<R2DesignMap | null> {
+function fetchListing(): Promise<ListingResult> {
   if (!cache) {
     cache = fetch(R2_LABELS_URL)
       .then((response) => {
@@ -37,25 +41,28 @@ function fetchDesigns(): Promise<R2DesignMap | null> {
         }
         return response.json();
       })
-      .then((payload) => parseR2Listing(payload))
+      .then((payload) => ({ tree: parseBucketListing(payload) }))
       .catch((error: unknown) => {
         console.error('[useR2Labels] no se pudo leer el listado de R2', error);
-        // Se reintenta la próxima vez: el respaldo es la base de datos.
+        // Se reintenta la próxima vez: un fallo puntual no puede dejar la
+        // sesión entera sin catálogo.
         cache = null;
-        return null;
+        return { error: true as const };
       });
   }
   return cache;
 }
 
-/**
- * Estado del listado de R2.
- */
-export interface R2LabelsState {
-  /** Designs del bucket indexados por slug. `null` si aún no está o no se pudo leer. */
-  designs: R2DesignMap | null;
+/** Estado del listado de R2. */
+export interface R2ListingState {
+  /** El árbol del bucket. `null` cuando no se pudo leer. */
+  tree: BucketDesign[] | null;
   /** Se está leyendo el listado. */
   loading: boolean;
+  /** `VITE_R2_LABELS_URL` está definida. */
+  configured: boolean;
+  /** La lectura falló (o la respuesta no era un listado). */
+  error: boolean;
 }
 
 /**
@@ -63,24 +70,31 @@ export interface R2LabelsState {
  *
  * @returns El estado del listado.
  */
-export function useR2Labels(): R2LabelsState {
-  const [designs, setDesigns] = useState<R2DesignMap | null>(null);
-  const [loading, setLoading] = useState(isR2LabelsConfigured());
+export function useR2Labels(): R2ListingState {
+  const configured = isR2LabelsConfigured();
+  const [tree, setTree] = useState<BucketDesign[] | null>(null);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(configured);
 
   useEffect(() => {
-    if (!isR2LabelsConfigured()) return;
+    if (!configured) return;
     let cancelled = false;
     (async () => {
-      const result = await fetchDesigns();
-      if (!cancelled) {
-        setDesigns(result);
-        setLoading(false);
+      const result = await fetchListing();
+      if (cancelled) return;
+      if ('error' in result) {
+        setError(true);
+        setTree(null);
+      } else {
+        setError(false);
+        setTree(result.tree);
       }
+      setLoading(false);
     })();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [configured]);
 
-  return { designs, loading };
+  return { tree, loading, configured, error };
 }

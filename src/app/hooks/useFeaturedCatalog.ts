@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isCatalogConfigured } from '../lib/catalogAssets';
-import { applyR2Design } from '../lib/r2Labels';
+import { mergeBucketCatalog } from '../lib/bucketCatalog';
 import { useR2Labels } from './useR2Labels';
 import {
-  listCatalogCategories,
+  listCatalogCategoryRefs,
   listCatalogItemsWithTotal,
   type CatalogCategory,
   type CatalogItem,
@@ -11,99 +11,101 @@ import {
 
 /** Estado del catálogo destacado de la home. */
 export interface FeaturedCatalogState {
-  /** Tira de designs destacados (los primeros por `sort_order`). */
+  /** Designs de la lista unida, recortados a `limit`. */
   items: CatalogItem[];
-  /** Categorías activas con su contador de designs públicos. */
+  /** Categorías activas con su contador sobre la lista unida. */
   categories: CatalogCategory[];
-  /** Total de designs públicos del catálogo, no solo los de la tira. */
+  /** Cards de la lista unida completa, no solo las de `items`. */
   total: number;
   loading: boolean;
+  /** El listado del bucket no se pudo leer (sin Worker o caído). */
   error: boolean;
   /** Hay base de assets del catálogo configurada. */
   configured: boolean;
 }
 
-/** designs por defecto de la tira de destacados. */
+/** Designs por defecto de la tira de destacados. */
 const DEFAULT_LIMIT = 12;
+
+/** Filas de `catalog_items` que se leen para enriquecer el árbol. */
+const ROWS_LIMIT = 500;
 
 /**
  * Fuente única de datos del catálogo para la home.
  *
- * El hero, la tira de destacados y los chips de categoría leen del mismo
- * hook: así el recuento del hero, el subtítulo de la sección y los chips no
- * pueden discrepar entre sí.
+ * La lista sale del árbol del bucket (que sirve el Worker `cyf-r2-labels`) y
+ * las filas de `catalog_items` solo la enriquecen con lo comercial. El hero,
+ * la tira de destacados y los chips leen del mismo hook: así el recuento del
+ * hero, el subtítulo de la sección y los chips no pueden discrepar entre sí.
  *
- * Las dos consultas (ítems y categorías) salen de un único `useEffect`: si
- *-salieran de dos- la home pediría el catálogo dos veces y los contadores
- * podrían no cuadrar.
- *
- * Aplica el mismo guardián que `CatalogPage`: sin `VITE_CATALOG_ASSET_BASE`
- * no hay imágenes que enseñar, así que `configured` es `false` y los ítems
- * vuelven vacíos para que la home caiga al estado degradado en vez de
- * mostrar cards mudas.
+ * Sin base de assets, sin Worker o con el Worker caído, el catálogo no se puede
+ * pintar y el hook devuelve `error` (o `configured: false`) con la lista vacía:
+ * la home cae al estado degradado en vez de mostrar cards mudas.
  */
 export function useFeaturedCatalog(limit: number = DEFAULT_LIMIT): FeaturedCatalogState {
-  const [rawItems, setRawItems] = useState<CatalogItem[]>([]);
-  const [categories, setCategories] = useState<CatalogCategory[]>([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [configured, setConfigured] = useState(isCatalogConfigured());
-  const { designs } = useR2Labels();
+  const catalogConfigured = isCatalogConfigured();
+  const listing = useR2Labels();
+  const [rows, setRows] = useState<CatalogItem[]>([]);
+  const [categoryRefs, setCategoryRefs] = useState<Omit<CatalogCategory, 'count'>[]>([]);
+  const [rowsLoading, setRowsLoading] = useState(false);
 
-  // La etiqueta de cada design sale del bucket: el nombre de su carpeta ES la
-  // etiqueta. Cuando el Worker está desplegado, manda R2; si no, la base de
-  // datos (que el sincronizador mantiene al día con el mismo listado).
-  const items = useMemo(
-    () => rawItems.map((item) => applyR2Design(item, designs)),
-    [rawItems, designs],
-  );
+  const listingUnavailable = !listing.configured || listing.error;
+  const unavailable = !catalogConfigured || listingUnavailable;
 
+  // Las filas solo hacen falta cuando hay un árbol que enriquecer.
   useEffect(() => {
+    if (!catalogConfigured || !listing.tree) return;
     let cancelled = false;
-    setLoading(true);
-    setError(false);
-
+    setRowsLoading(true);
     (async () => {
-      if (!isCatalogConfigured()) {
-        if (!cancelled) {
-          setRawItems([]);
-          setCategories([]);
-          setTotal(0);
-          setConfigured(false);
-          setLoading(false);
-        }
-        return;
-      }
-
       try {
-        const [page, catalogCategories] = await Promise.all([
-          listCatalogItemsWithTotal({ limit, includeCategory: true }),
-          listCatalogCategories(),
+        const [page, refs] = await Promise.all([
+          listCatalogItemsWithTotal({ limit: ROWS_LIMIT, includeCategory: true }),
+          listCatalogCategoryRefs(),
         ]);
-
         if (cancelled) return;
-        setRawItems(page.items);
-        setCategories(catalogCategories);
-        setTotal(page.total);
-        setConfigured(true);
+        setRows(page.items);
+        setCategoryRefs(refs);
       } catch (e) {
-        console.error('[useFeaturedCatalog] no se pudo cargar el catálogo', e);
-        if (!cancelled) {
-          setRawItems([]);
-          setCategories([]);
-          setTotal(0);
-          setError(true);
-        }
+        // Sin filas, la lista sale del bucket sin enriquecer (título derivado
+        // y sin precio): se sigue vendiendo por WhatsApp en vez de enseñar un
+        // error al visitante.
+        console.error('[useFeaturedCatalog] no se pudieron leer las filas del catálogo', e);
+        if (cancelled) return;
+        setRows([]);
+        setCategoryRefs([]);
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setRowsLoading(false);
       }
     })();
-
     return () => {
       cancelled = true;
     };
-  }, [limit]);
+  }, [catalogConfigured, listing.tree]);
 
-  return { items, categories, total, loading, error, configured };
+  const all = useMemo(
+    () =>
+      catalogConfigured && listing.tree ? mergeBucketCatalog(listing.tree, rows) : [],
+    [catalogConfigured, listing.tree, rows],
+  );
+
+  // El contador sale de la lista unida: un chip que promete 83 y enseña 5 es
+  // peor que no enseñar chip.
+  const categories = useMemo(
+    () =>
+      categoryRefs.map((ref) => ({
+        ...ref,
+        count: all.filter((item) => item.categorySlug === ref.slug).length,
+      })),
+    [categoryRefs, all],
+  );
+
+  return {
+    items: all.slice(0, limit),
+    categories,
+    total: all.length,
+    loading: !unavailable && (listing.loading || rowsLoading),
+    error: listingUnavailable,
+    configured: catalogConfigured,
+  };
 }

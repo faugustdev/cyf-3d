@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Palette, PenTool, ShoppingCart } from 'lucide-react';
 import { getCatalogItem } from '../lib/catalog';
 import { catalogPriceUsd, humanizeLabel } from '../lib/catalogCode';
-import { applyR2Design } from '../lib/r2Labels';
+import { bucketDesignToItem, findBucketDesign } from '../lib/bucketCatalog';
 import { PriceTag } from '../components/PriceTag';
 import type { CatalogItem } from '../lib/catalog';
 import { useCompanyInfo } from '../hooks/useCompanyInfo';
@@ -27,22 +27,68 @@ import { useR2Labels } from '../hooks/useR2Labels';
 /** Slug del modelo 3D al que lleva el CTA de personalización. */
 const PERSONALIZE_MODEL_SLUG = 'franela-sencilla';
 
+/**
+ * Estado sin diseño que mostrar: el catálogo no se pudo cargar, o el diseño no
+ * existe. Los dos comparten los mismos dos caminos de salida.
+ */
+function DetalleVacio({
+  titulo,
+  texto,
+  whatsappUrl,
+}: {
+  titulo: string;
+  texto: string;
+  whatsappUrl: string;
+}) {
+  return (
+    <div className="min-h-[60vh] bg-background font-urbanist text-foreground flex flex-col items-center justify-center px-4 text-center">
+      <h1 className="text-2xl font-bold">{titulo}</h1>
+      <p className="mt-2 text-muted-foreground">{texto}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Link
+          to="/catalogo"
+          className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 font-semibold transition-colors hover:bg-muted"
+        >
+          <ArrowLeft size={16} />
+          Volver al catálogo
+        </Link>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
+          style={{ backgroundColor: 'var(--vibrant-orange)', color: 'var(--dark-text)' }}
+        >
+          <MessageCircle size={16} />
+          Consultar
+        </a>
+      </div>
+    </div>
+  );
+}
+
 export function CatalogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { info } = useCompanyInfo();
   const { authUser } = useAuth();
   const [rawItem, setRawItem] = useState<CatalogItem | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { designs } = useR2Labels();
+  const [rowLoading, setRowLoading] = useState(false);
+  const { tree, configured, error: listingError, loading: listingLoading } = useR2Labels();
 
-  // La etiqueta sale de R2 (el nombre de la carpeta del design) cuando el
-  // Worker está desplegado; si no, de la base de datos.
-  const item = useMemo(() => (rawItem ? applyR2Design(rawItem, designs) : null), [rawItem, designs]);
+  // El design sale del bucket (su etiqueta es el nombre de la carpeta y sus
+  // rutas son las claves reales); la fila de la base de datos solo lo enriquece.
+  const entry = useMemo(() => findBucketDesign(tree, slug ?? ''), [tree, slug]);
+  const item = useMemo(() => (entry ? bucketDesignToItem(entry, rawItem) : null), [entry, rawItem]);
+
+  // Sin Worker configurado o con el Worker caído no se puede saber si el
+  // diseño existe: no se consulta la base de datos y se explica el motivo.
+  const unavailable = !configured || listingError;
+  const loading = !unavailable && (listingLoading || rowLoading);
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || !entry) return;
     let cancelled = false;
-    setLoading(true);
+    setRowLoading(true);
     // Al cambiar de diseño se vacía el anterior: si la carga del nuevo
     // falla, la página no puede quedarse mostrando el diseño anterior con
     // el slug nuevo en la URL.
@@ -54,13 +100,13 @@ export function CatalogDetailPage() {
       } catch (err) {
         console.error('[CatalogDetail] error cargando el diseño:', err);
       } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setRowLoading(false);
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, entry]);
 
   const whatsappUrl = useMemo(() => {
     const message = encodeURIComponent(
@@ -84,33 +130,23 @@ export function CatalogDetailPage() {
     );
   }
 
+  if (unavailable) {
+    return (
+      <DetalleVacio
+        titulo="No pudimos cargar el catálogo"
+        texto="Inténtalo de nuevo en un momento, o escríbenos y te atendemos por WhatsApp."
+        whatsappUrl={whatsappUrl}
+      />
+    );
+  }
+
   if (!item) {
     return (
-      <div className="min-h-[60vh] bg-background font-urbanist text-foreground flex flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-2xl font-bold">No encontramos ese diseño</h1>
-        <p className="mt-2 text-muted-foreground">
-          Puede que se haya retirado del catálogo. Escríbenos y lo buscamos.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link
-            to="/catalogo"
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 font-semibold transition-colors hover:bg-muted"
-          >
-            <ArrowLeft size={16} />
-            Volver al catálogo
-          </Link>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
-            style={{ backgroundColor: 'var(--vibrant-orange)', color: 'var(--dark-text)' }}
-          >
-            <MessageCircle size={16} />
-            Consultar
-          </a>
-        </div>
-      </div>
+      <DetalleVacio
+        titulo="No encontramos ese diseño"
+        texto="Puede que se haya retirado del catálogo. Escríbenos y lo buscamos."
+        whatsappUrl={whatsappUrl}
+      />
     );
   }
 

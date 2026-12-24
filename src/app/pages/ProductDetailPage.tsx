@@ -16,7 +16,7 @@ import {
 import { supabase } from '../lib/supabase';
 import { getCatalogItem, type CatalogItem } from '../lib/catalog';
 import { catalogCode } from '../lib/catalogCode';
-import { applyR2Design } from '../lib/r2Labels';
+import { bucketDesignToItem, findBucketDesign } from '../lib/bucketCatalog';
 import { useR2Labels } from '../hooks/useR2Labels';
 import { Database } from '../types/supabase';
 import { cartAtom, type CartItem } from '../store/atoms';
@@ -212,7 +212,7 @@ export function ProductDetailPage() {
   const [searchParams] = useSearchParams();
   const designSlug = searchParams.get('design');
   const [design, setDesign] = useState<CatalogItem | null>(null);
-  const { designs } = useR2Labels();
+  const { tree } = useR2Labels();
 
   useEffect(() => {
     if (!designSlug) {
@@ -222,10 +222,15 @@ export function ProductDetailPage() {
     let cancelled = false;
     (async () => {
       try {
+        // El design sale del bucket; la fila de la base de datos solo lo
+        // enriquece. Si no está en el bucket, no hay diseño que mostrar.
+        const entry = findBucketDesign(tree, designSlug);
+        if (!entry) {
+          if (!cancelled) setDesign(null);
+          return;
+        }
         const found = await getCatalogItem(designSlug);
-        // El diseño del catálogo puede haberlo subido el estudio al bucket
-        // sin que nadie haya sincronizado la base de datos: manda R2.
-        if (!cancelled) setDesign(found ? applyR2Design(found, designs) : null);
+        if (!cancelled) setDesign(bucketDesignToItem(entry, found));
       } catch (error) {
         console.error('[ProductDetail] no se pudo leer el diseño del catálogo:', error);
         if (!cancelled) setDesign(null);
@@ -234,7 +239,7 @@ export function ProductDetailPage() {
     return () => {
       cancelled = true;
     };
-  }, [designSlug, designs]);
+  }, [designSlug, tree]);
 
   // Fetch product — PERF-1: use module-level cache
   useEffect(() => {

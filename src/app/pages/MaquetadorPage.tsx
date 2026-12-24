@@ -11,7 +11,7 @@ import { MaquetadorFooterCta } from '../components/maquetador/MaquetadorFooterCt
 import { layersAtom } from '../store/atoms';
 import { maquetadorAtom } from '../store/maquetadorAtoms';
 import { getCatalogItem } from '../lib/catalog';
-import { applyR2Design } from '../lib/r2Labels';
+import { bucketDesignToItem, findBucketDesign } from '../lib/bucketCatalog';
 import { useR2Labels } from '../hooks/useR2Labels';
 
 /**
@@ -34,7 +34,7 @@ export function MaquetadorPage() {
   const setMaquetador = useSetAtom(maquetadorAtom);
   const [searchParams] = useSearchParams();
   const designSlug = searchParams.get('design');
-  const { designs } = useR2Labels();
+  const { tree } = useR2Labels();
 
   useEffect(() => {
     setLayers([]);
@@ -45,11 +45,14 @@ export function MaquetadorPage() {
     let cancelled = false;
     (async () => {
       try {
+        // El design sale del bucket; la fila de la base de datos solo lo
+        // enriquece. Sin design en el bucket no se toca el átomo: el panel
+        // ya muestra su propio estado vacío.
+        const entry = findBucketDesign(tree, designSlug);
+        if (!entry) return;
         const item = await getCatalogItem(designSlug);
-        // El arte plano puede haberlo subido el estudio al bucket sin que
-        // nadie haya sincronizado la base de datos: manda R2.
-        const design = item ? applyR2Design(item, designs) : null;
-        if (!cancelled && design) {
+        const design = bucketDesignToItem(entry, item);
+        if (!cancelled) {
           setMaquetador((prev) => ({
             ...prev,
             design: {
@@ -69,7 +72,7 @@ export function MaquetadorPage() {
     return () => {
       cancelled = true;
     };
-  }, [designSlug, designs, setMaquetador]);
+  }, [designSlug, tree, setMaquetador]);
 
   return (
     <div className="min-h-screen flex flex-col">
