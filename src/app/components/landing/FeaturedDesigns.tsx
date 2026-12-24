@@ -67,10 +67,11 @@ export function FeaturedDesigns() {
     return items.filter((item) => item.categorySlug === activeCategory).slice(0, STRIP_SIZE);
   }, [items, activeCategory]);
 
-  // El catálogo no está disponible si falta la base de assets, si la consulta
-  // falló o si no hay designs publicados: en los tres casos se enseña el
-  // estado vacío, no una tira de cards mudas.
-  const hasCatalog = configured && !error && items.length > 0;
+  // El catálogo no está disponible si falta la base de assets, si el listado
+  // del bucket no se pudo leer o si no hay designs publicados: en los tres
+  // casos se enseña el estado vacío, no una tira de cards mudas.
+  const catalogUnavailable = !configured || error;
+  const hasCatalog = !catalogUnavailable && items.length > 0;
   const showEmptyState = !loading && (!hasCatalog || visibleItems.length === 0);
 
   return (
@@ -98,8 +99,12 @@ export function FeaturedDesigns() {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
               <PackageOpen size={24} style={{ color: 'var(--primary)' }} aria-hidden />
             </div>
-            <h3 className="mt-5 text-xl font-bold text-foreground">{t('designs.emptyTitle')}</h3>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base">{t('designs.emptyText')}</p>
+            <h3 className="mt-5 text-xl font-bold text-foreground">
+              {catalogUnavailable ? t('designs.unavailableTitle') : t('designs.emptyTitle')}
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+              {catalogUnavailable ? t('designs.unavailableText') : t('designs.emptyText')}
+            </p>
             <Link
               to="/configurator/franela-sencilla"
               className="mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"

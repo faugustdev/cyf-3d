@@ -80,13 +80,17 @@ export function CatalogFilters({ categories, items, value, onChange }: CatalogFi
       >
         {categories.map((category) => {
           const active = value.categorySlug === category.slug;
+          // Una categoría sin designs no puede filtrar nada: el chip se
+          // deshabilita en vez de prometer una lista que saldría vacía.
+          const empty = category.count === 0;
           return (
             <button
               key={category.id}
               type="button"
               aria-pressed={active}
+              disabled={empty}
               onClick={() => onChange({ ...value, categorySlug: active ? '' : category.slug })}
-              className={`${CHIP_BASE} ${
+              className={`${CHIP_BASE} disabled:cursor-not-allowed disabled:opacity-50 ${
                 active
                   ? 'bg-primary text-primary-foreground'
                   : 'border border-border text-foreground hover:bg-muted'

@@ -38,7 +38,8 @@ export function MaquetadorDesignsPanel() {
     return items.filter((item) => item.categorySlug === activeCategory).slice(0, PANEL_SIZE);
   }, [items, activeCategory]);
 
-  const hasCatalog = configured && !error && items.length > 0;
+  const catalogUnavailable = !configured || error;
+  const hasCatalog = !catalogUnavailable && items.length > 0;
   const showEmptyState = !loading && (!hasCatalog || visibleItems.length === 0);
 
   function elegir(item: (typeof items)[number]) {
@@ -72,7 +73,9 @@ export function MaquetadorDesignsPanel() {
         </div>
       ) : showEmptyState ? (
         <div className="mt-6 rounded-2xl border border-border p-6 text-center">
-          <p className="text-sm text-muted-foreground">{t('designs.empty')}</p>
+          <p className="text-sm text-muted-foreground">
+            {catalogUnavailable ? t('designs.unavailable') : t('designs.empty')}
+          </p>
           <Link
             to="/catalogo"
             className="mt-4 inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

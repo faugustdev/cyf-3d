@@ -23,7 +23,9 @@
     "ctaAll": "Ver todos los diseños",
     "emptyTitle": "El catálogo se está preparando",
     "emptyText": "Estamos imprimiendo los primeros diseños. Mientras tanto, puedes diseñar tu franela en 3D desde cero.",
-    "emptyCta": "Diseñar en 3D desde cero"
+    "emptyCta": "Diseñar en 3D desde cero",
+    "unavailableTitle": "No pudimos cargar el catálogo",
+    "unavailableText": "Inténtalo de nuevo en un momento, o escríbenos y te atendemos por WhatsApp."
   },
   "how": {
     "title": "¿Cómo funciona?",

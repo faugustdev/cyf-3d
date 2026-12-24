@@ -50,6 +50,7 @@
   "designs": {
     "title": "Diseños de Navidad",
     "empty": "No hay diseños publicados ahora mismo.",
+    "unavailable": "No pudimos cargar el catálogo. Inténtalo de nuevo en un momento.",
     "emptyCta": "Ver el catálogo",
     "selected": "Elegido",
     "choose": "Elegir",
