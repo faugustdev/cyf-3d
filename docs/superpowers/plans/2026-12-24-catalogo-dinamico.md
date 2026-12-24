@@ -217,18 +217,23 @@ git commit -m "refactor(catalogo): el listado de R2 es una lista de designs"
 - Produces:
 
 ```ts
+/** Un design del bucket que tiene foto de venta: los únicos que llegan a la web. */
+export type BucketDesignConFoto = BucketDesign & { mockupKey: string };
+
 /** Título de un design que no tiene fila: «Grinch 10». */
 export function derivedTitle(entry: BucketDesign): string;
 
 /** El design del árbol como CatalogItem, enriquecido con la fila si la hay. */
-export function bucketDesignToItem(entry: BucketDesign, row: CatalogItem | null): CatalogItem;
+export function bucketDesignToItem(entry: BucketDesignConFoto, row: CatalogItem | null): CatalogItem;
 
 /** La entrada con foto de ese slug, o null. */
-export function findBucketDesign(tree: BucketDesign[] | null, slug: string): BucketDesign | null;
+export function findBucketDesign(tree: BucketDesign[] | null, slug: string): BucketDesignConFoto | null;
 
 /** La lista pública: solo entradas con foto, unidas con las filas. */
 export function mergeBucketCatalog(tree: BucketDesign[], rows: CatalogItem[]): CatalogItem[];
 ```
+
+El tipo `BucketDesignConFoto` es lo que hace imposible pintar una card sin foto: quien llama tiene que narrowingarlo antes, y `findBucketDesign` y `mergeBucketCatalog` ya lo hacen.
 
 - [ ] **Paso 1: escribir los tests que fallan**
 
