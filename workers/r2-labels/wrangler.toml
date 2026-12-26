@@ -21,11 +21,11 @@ name = "cyf-r2-labels"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Dominio propio: el Worker es el origen de `catalogo.cyfcustom.site`. Cloudflare
+# Dominio propio: el Worker es el origen de `leftover.cyfcustom.site`. Cloudflare
 # crea el registro DNS y el certificado al desplegar. El subdominio no puede
 # tener ya un CNAME.
 [[routes]]
-pattern = "catalogo.cyfcustom.site"
+pattern = "leftover.cyfcustom.site"
 custom_domain = true
 
 [[r2_buckets]]

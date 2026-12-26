@@ -27,7 +27,7 @@
  * en la cuenta y `Zone > Workers Routes > Write` en `cyfcustom.site`; el token
  * de la cuenta solo tiene R2 y no puede desplegar):
  *   wrangler deploy --config workers/r2-labels/wrangler.toml
- * Queda en `https://catalogo.cyfcustom.site`.
+ * Queda en `https://leftover.cyfcustom.site`.
  */
 import {
   groupListingByEtiqueta,
