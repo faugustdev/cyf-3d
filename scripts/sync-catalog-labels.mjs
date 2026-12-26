@@ -28,7 +28,7 @@
  * manifiesto se calculan aquí.
  *
  * Uso:
- *   node scripts/sync-catalog-labels.mjs --url https://cyf-r2-labels.<sub>.workers.dev
+ *   node scripts/sync-catalog-labels.mjs --url https://catalogo.cyfcustom.site
  *   node scripts/sync-catalog-labels.mjs --from-r2 --dry-run
  *
  * Solo lee el bucket: nunca sube, borra ni mueve nada. Lo único que escribe

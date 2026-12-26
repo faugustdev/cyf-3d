@@ -3,22 +3,30 @@
 # Despliegue:
 #   wrangler deploy --config workers/r2-labels/wrangler.toml
 #
-# Necesita un token de Cloudflare con "Workers Scripts: Edit" (el token de la
-# cuenta `aiyou-dev` solo tiene permisos de R2: `GET /zones` devuelve `[]` y
-# `wrangler deploy` falla con "No access to the specified resource").
+# Necesita un token de Cloudflare con permiso para crear Workers en la cuenta
+# (el Worker todavía no existe: Workers Admin) y, para el dominio propio,
+# `Zone > Workers Routes > Write` en `cyfcustom.site`. El token de la cuenta
+# `aiyou-dev` solo tiene permisos de R2: `GET /zones` devuelve `[]` y
+# `wrangler deploy` falla con "No access to the specified resource".
 #
 # El bucket se ata por binding, no por credenciales: el Worker lee el bucket
 # sin conocer la clave de acceso.
 #
-# Caché: el Worker guarda el listado 60 s con la Cache API, pero esa API solo
-# tiene efecto en un dominio propio o una ruta. Desplegado en `*.workers.dev`
-# el listado se calcula en cada petición (correcto, sin ahorro). Para que la
-# caché sirva, hay que desplegarlo en un dominio propio (por ejemplo
-# `catalogo.cyfcustom.site`) o en una ruta de la zona.
+# Caché: el Worker guarda el listado 60 s con la Cache API, y esa API solo
+# tiene efecto en un dominio propio o una ruta. Por eso se despliega en el
+# dominio propio de abajo: en `*.workers.dev` el listado se calcularía en cada
+# petición (correcto, pero sin ahorro).
 
 name = "cyf-r2-labels"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
+
+# Dominio propio: el Worker es el origen de `catalogo.cyfcustom.site`. Cloudflare
+# crea el registro DNS y el certificado al desplegar. El subdominio no puede
+# tener ya un CNAME.
+[[routes]]
+pattern = "catalogo.cyfcustom.site"
+custom_domain = true
 
 [[r2_buckets]]
 binding = "CATALOG"

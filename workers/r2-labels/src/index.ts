@@ -23,9 +23,11 @@
  * máquina del estudio). La web también puede leer este JSON directamente
  * (`VITE_R2_LABELS_URL`), sin pasar por la base de datos.
  *
- * Despliegue (necesita un token de Cloudflare con permiso de Workers Scripts:
- * el token de la cuenta solo tiene R2 y no puede desplegar):
+ * Despliegue (necesita un token de Cloudflare con permiso para crear Workers
+ * en la cuenta y `Zone > Workers Routes > Write` en `cyfcustom.site`; el token
+ * de la cuenta solo tiene R2 y no puede desplegar):
  *   wrangler deploy --config workers/r2-labels/wrangler.toml
+ * Queda en `https://catalogo.cyfcustom.site`.
  */
 import {
   groupListingByEtiqueta,
